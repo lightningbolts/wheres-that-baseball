@@ -19,8 +19,9 @@ function shouldSkip(absPath) {
   if (rel[0] === "nerd-stats" && rel.includes("games")) return true;
   // Statically imported by the app (`@/data/ballparks/index.json`,
   // `@/data/breakouts/<season>.json`, `@/data/newstats/respect-<season>.json`,
-  // `@/data/game/rosters.json`, `@/data/projections/<season>.json`) — must stay plain JSON.
-  if (["ballparks", "breakouts", "newstats", "game", "projections"].includes(rel[0])) return true;
+  // `@/data/game/rosters.json`, `@/data/projections/<season>.json`,
+  // `@/data/matchup/{params,rates}.json`) — must stay plain JSON.
+  if (["ballparks", "breakouts", "newstats", "game", "projections", "matchup"].includes(rel[0])) return true;
   return false;
 }
 

@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -42,12 +43,11 @@ def prepare_features(df: pd.DataFrame) -> pd.DataFrame:
 def baseline_log_loss(y: pd.Series, train_y: pd.Series) -> float:
     """Naive baseline: predict training-set class proportions for every row."""
     counts = train_y.value_counts(normalize=True)
-    present_labels = [label for label in OUTCOME_KEYS if label in counts.index]
-    uniform = pd.DataFrame(
-        {label: counts.get(label, 0.0) for label in present_labels},
-        index=y.index,
-    )
-    return float(log_loss(y, uniform, labels=present_labels))
+    # log_loss reads probability columns in sorted label order, so build them
+    # in that order (OUTCOME_KEYS order silently scored the wrong columns).
+    labels = sorted(counts.index)
+    probs = np.tile([counts[label] for label in labels], (len(y), 1))
+    return float(log_loss(y, probs, labels=labels))
 
 
 def train() -> dict:
@@ -76,7 +76,9 @@ def train() -> dict:
             max_depth=6,
             learning_rate=0.1,
             max_iter=200,
-            class_weight="balanced",
+            # No class_weight: "balanced" inflated rare outcomes (predicted
+            # P(hit) 0.28 vs 0.19 actual). The site shows probabilities, so
+            # they need to be calibrated, not tuned for macro F1.
             random_state=42,
         )),
     ])

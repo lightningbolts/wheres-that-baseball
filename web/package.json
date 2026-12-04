@@ -16,6 +16,7 @@
     "compact-game-feeds": "tsx scripts/compact-game-feeds.ts",
     "aggregate-ballpark-hits": "tsx scripts/aggregate-ballpark-hits.ts",
     "aggregate-nerd-stats": "tsx scripts/aggregate-nerd-stats.ts",
+    "build-matchup-rates": "tsx scripts/build-matchup-rates.ts",
     "refresh-nerd-stats-local": "tsx scripts/refresh-nerd-stats-local.ts",
     "refresh-ballpark-bip-local": "tsx scripts/refresh-ballpark-bip-local.ts",
     "slim-bip-json": "tsx scripts/slim-bip-json.ts",

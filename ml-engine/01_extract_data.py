@@ -96,16 +96,24 @@ def unwrap_game_state(state: dict) -> dict:
 
 
 def _situation_fields(play: dict, situation: dict) -> dict:
-    outs = play.get("outs") if play.get("outs") is not None else situation.get("outs", 0)
+    """Game state at the START of the plate appearance.
+
+    Play-level outs/runners/score are the state AFTER the play (a walk always
+    shows a runner on first, a double play always shows 2 outs), so they must
+    not be used as features. Use `situationBefore`, which the live ingestor
+    also sends at inference time.
+    """
+    if not situation:
+        raise ValueError("play is missing situationBefore")
     return {
         "inning": play.get("inning") or play.get("detail", {}).get("inning"),
         "half_inning": play.get("halfInning") or play.get("detail", {}).get("halfInning"),
-        "outs": min(int(outs or 0), 2),
-        "on_first": bool(play.get("onFirst") or situation.get("onFirst")),
-        "on_second": bool(play.get("onSecond") or situation.get("onSecond")),
-        "on_third": bool(play.get("onThird") or situation.get("onThird")),
-        "away_score": play.get("awayScore") if play.get("awayScore") is not None else situation.get("awayScore", 0),
-        "home_score": play.get("homeScore") if play.get("homeScore") is not None else situation.get("homeScore", 0),
+        "outs": min(int(situation.get("outs") or 0), 2),
+        "on_first": bool(situation.get("onFirst")),
+        "on_second": bool(situation.get("onSecond")),
+        "on_third": bool(situation.get("onThird")),
+        "away_score": situation.get("awayScore") or 0,
+        "home_score": situation.get("homeScore") or 0,
     }
 
 def _hands_lookup() -> pd.DataFrame:
@@ -138,6 +146,11 @@ def enrich_platoon(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["batter_hand"] = df["batter_hand"].fillna("").str.upper()
     df["pitcher_hand"] = df["pitcher_hand"].fillna("").str.upper()
+    # Switch hitters bat opposite the pitcher; resolve them the same way
+    # inference._resolve_batter_hand does so the features match at serve time.
+    switch = df["batter_hand"] == "S"
+    df.loc[switch & (df["pitcher_hand"] == "R"), "batter_hand"] = "L"
+    df.loc[switch & (df["pitcher_hand"] == "L"), "batter_hand"] = "R"
     df["batter_hand_L"] = (df["batter_hand"] == "L").astype(int)
     df["batter_hand_R"] = (df["batter_hand"] == "R").astype(int)
     df["pitcher_hand_L"] = (df["pitcher_hand"] == "L").astype(int)
@@ -157,6 +170,10 @@ def _join_player_stats(df: pd.DataFrame) -> pd.DataFrame:
 
     stats = pd.read_parquet(PLAYER_STATS_PATH)
     df["season"] = pd.to_datetime(df["game_date"]).dt.year
+    # Join each row to the PREVIOUS season's rates. Same-season totals include
+    # the very at-bats being predicted (leakage), and inference looks up the
+    # previous season the same way (inference._lookup_player_rates).
+    stats = stats.assign(season=stats["season"] + 1)
 
     bat_cols = {
         "k_rate": "batter_k_rate",

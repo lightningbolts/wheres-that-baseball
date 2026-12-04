@@ -4,6 +4,8 @@ import {
   applySituationConstraints,
   impossibleOutcomeKeys,
 } from "./situationConstraints";
+import { countWithMatchup, type ClassVector, type MatchupParams } from "./matchupModel";
+import matchupParamsJson from "@/data/matchup/params.json";
 
 export interface ClientPredictorSituation {
   outs?: number;
@@ -20,174 +22,36 @@ function seededUnit(seed: number): number {
   return x - Math.floor(x);
 }
 
-/**
- * Empirical-ish eventual PA outcome rates by count (league-average priors).
- * Tuned toward Baseball Savant / FanGraphs count-split tendencies rather than
- * a few hard-coded switch cases.
- */
-const COUNT_PRIORS: Record<string, OutcomeWeights> = {
-  "0-0": {
-    strikeout: 0.187,
-    walk: 0.083,
-    hit_by_pitch: 0.009,
-    single: 0.143,
-    double: 0.045,
-    triple: 0.004,
-    home_run: 0.031,
-    field_out: 0.498,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "0-1": {
-    strikeout: 0.252,
-    walk: 0.055,
-    hit_by_pitch: 0.007,
-    single: 0.132,
-    double: 0.041,
-    triple: 0.004,
-    home_run: 0.027,
-    field_out: 0.482,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "0-2": {
-    strikeout: 0.396,
-    walk: 0.035,
-    hit_by_pitch: 0.005,
-    single: 0.105,
-    double: 0.032,
-    triple: 0.003,
-    home_run: 0.02,
-    field_out: 0.404,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "1-0": {
-    strikeout: 0.152,
-    walk: 0.125,
-    hit_by_pitch: 0.011,
-    single: 0.15,
-    double: 0.047,
-    triple: 0.004,
-    home_run: 0.035,
-    field_out: 0.476,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "1-1": {
-    strikeout: 0.213,
-    walk: 0.078,
-    hit_by_pitch: 0.008,
-    single: 0.14,
-    double: 0.044,
-    triple: 0.004,
-    home_run: 0.03,
-    field_out: 0.483,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "1-2": {
-    strikeout: 0.348,
-    walk: 0.049,
-    hit_by_pitch: 0.006,
-    single: 0.112,
-    double: 0.035,
-    triple: 0.003,
-    home_run: 0.022,
-    field_out: 0.425,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "2-0": {
-    strikeout: 0.116,
-    walk: 0.204,
-    hit_by_pitch: 0.013,
-    single: 0.148,
-    double: 0.047,
-    triple: 0.004,
-    home_run: 0.038,
-    field_out: 0.43,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "2-1": {
-    strikeout: 0.168,
-    walk: 0.125,
-    hit_by_pitch: 0.01,
-    single: 0.145,
-    double: 0.046,
-    triple: 0.004,
-    home_run: 0.034,
-    field_out: 0.468,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "2-2": {
-    strikeout: 0.286,
-    walk: 0.081,
-    hit_by_pitch: 0.007,
-    single: 0.122,
-    double: 0.038,
-    triple: 0.003,
-    home_run: 0.026,
-    field_out: 0.437,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "3-0": {
-    strikeout: 0.057,
-    walk: 0.533,
-    hit_by_pitch: 0.014,
-    single: 0.1,
-    double: 0.032,
-    triple: 0.003,
-    home_run: 0.028,
-    field_out: 0.233,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "3-1": {
-    strikeout: 0.094,
-    walk: 0.316,
-    hit_by_pitch: 0.012,
-    single: 0.13,
-    double: 0.041,
-    triple: 0.004,
-    home_run: 0.035,
-    field_out: 0.368,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-  "3-2": {
-    strikeout: 0.205,
-    walk: 0.164,
-    hit_by_pitch: 0.009,
-    single: 0.14,
-    double: 0.044,
-    triple: 0.004,
-    home_run: 0.033,
-    field_out: 0.401,
-    gidp: 0,
-    sac_fly: 0,
-    sac_bunt: 0,
-  },
-};
+const MATCHUP_PARAMS = matchupParamsJson as MatchupParams;
 
-function countKey(balls: number, strikes: number): string {
-  const b = Math.max(0, Math.min(3, balls));
-  const s = Math.max(0, Math.min(2, strikes));
-  return `${b}-${s}`;
+/**
+ * Count prior (fitted from 2025-26 pitches, ml-engine/matchup/fit_matchup.py)
+ * times the batter/pitcher log5 + platoon ratio when one is known.
+ */
+function countMatchupWeights(
+  balls: number,
+  strikes: number,
+  matchupRatio: ClassVector | null | undefined,
+): OutcomeWeights {
+  const [strikeout, walk, hit_by_pitch, single, double, triple, home_run, out] = countWithMatchup(
+    MATCHUP_PARAMS,
+    balls,
+    strikes,
+    matchupRatio,
+  ) as [number, number, number, number, number, number, number, number];
+  return {
+    strikeout,
+    walk,
+    hit_by_pitch,
+    single,
+    double,
+    triple,
+    home_run,
+    field_out: out,
+    gidp: 0,
+    sac_fly: 0,
+    sac_bunt: 0,
+  };
 }
 
 function applySituationModifiers(
@@ -268,8 +132,9 @@ function normalize(weights: OutcomeWeights): OutcomeProbabilities {
 }
 
 /**
- * Count-aware client fallback when ML / ingestor odds are unavailable.
- * Uses league-average count priors with light situation + foul-count drift.
+ * Count-aware client odds when ML / ingestor odds are unavailable.
+ * Fitted count priors × the batter/pitcher matchup ratio (when known), with
+ * light situation + foul-count drift.
  */
 export function predictClientOutcomeOdds(
   balls: number,
@@ -277,9 +142,10 @@ export function predictClientOutcomeOdds(
   pitchCount: number,
   seed: number,
   situation: ClientPredictorSituation = {},
+  matchupRatio?: ClassVector | null,
 ): OutcomeProbabilities {
   const frozen = impossibleOutcomeKeys(situation);
-  const prior = COUNT_PRIORS[countKey(balls, strikes)] ?? COUNT_PRIORS["0-0"]!;
+  const prior = countMatchupWeights(balls, strikes, matchupRatio);
   let weights = applySituationModifiers(prior, situation);
 
   for (const key of frozen) {

@@ -162,11 +162,14 @@ def fetch_stats(df: pd.DataFrame) -> None:
     if STATS_PATH.exists():
         rows = pd.read_parquet(STATS_PATH).to_dict("records")
 
+    # Training joins each row to the previous season's rates, so fetch both.
     tasks: list[tuple[str, int, int]] = []
     for _, row in batter_pairs.iterrows():
-        tasks.append(("batter", int(row["batter_id"]), int(row["season"])))
+        for season in (int(row["season"]) - 1, int(row["season"])):
+            tasks.append(("batter", int(row["batter_id"]), season))
     for _, row in pitcher_pairs.iterrows():
-        tasks.append(("pitcher", int(row["pitcher_id"]), int(row["season"])))
+        for season in (int(row["season"]) - 1, int(row["season"])):
+            tasks.append(("pitcher", int(row["pitcher_id"]), season))
 
     for role, player_id, season in tasks:
         key = f"{role}:{player_id}:{season}"
