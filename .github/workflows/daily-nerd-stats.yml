@@ -89,14 +89,11 @@ jobs:
           echo "Aggregating ballpark hits for season ${SEASON} since ${SINCE}"
           npm run aggregate-ballpark-hits -- --season="$SEASON" --since="$SINCE"
 
+      # Live rates always use the current season (and last season), even when a
+      # backfill of an older season is requested; consumers don't pick by season.
       - name: Build matchup rates
         working-directory: web
-        run: |
-          SEASON="${{ github.event.inputs.season }}"
-          if [ -z "$SEASON" ]; then
-            SEASON=$(date +%Y)
-          fi
-          npm run build-matchup-rates -- --season="$SEASON"
+        run: npm run build-matchup-rates
 
       - name: Commit updated data
         run: |

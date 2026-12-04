@@ -200,14 +200,24 @@ def main() -> None:
         "old hard-coded count table": log_loss(old, yp),
         "fitted count table": log_loss(fitted, yp),
     }
-    best_alpha = None
-    for alpha in (0.6, 0.8, 1.0, 1.2):
-        x = fitted * r ** alpha
-        score = log_loss(x / x.sum(1, keepdims=True), yp)
-        pitch_report[f"fitted count table x matchup^{alpha}"] = score
-        if best_alpha is None or score < best_alpha[0]:
-            best_alpha = (score, alpha)
-    alpha = best_alpha[1]
+    # alpha is chosen on the fit months, then frozen; the test-month scores
+    # for the other values are reported only for reference.
+    fit_pitches = pitches[pitches.month.isin(FIT_MONTHS)]
+    fit_matchup = apply_hand(fit_probs.loc[fit_pa.index].values, fit_pa.hand.values, factors)
+    fit_league = monthly_log5(pa, FIT_MONTHS, w, mb, mp)[1].loc[fit_pa.index].values
+    fit_ratio = pd.DataFrame(fit_matchup / fit_league, index=fit_pa.set_index(["game_pk", "ab_idx"]).index)
+    fr = fit_ratio.reindex(pd.MultiIndex.from_frame(fit_pitches[["game_pk", "ab_idx"]])).values
+    fit_base = count_prior.reindex(fit_pitches["count"]).values
+    alphas = (0.6, 0.8, 1.0, 1.2)
+
+    def blend(base: np.ndarray, ratio: np.ndarray, a: float) -> np.ndarray:
+        x = base * ratio ** a
+        return x / x.sum(1, keepdims=True)
+
+    alpha = min(alphas, key=lambda a: log_loss(blend(fit_base, fr, a), fit_pitches.yi.values))
+    print(f"chosen on fit months: alpha {alpha}")
+    for a in alphas:
+        pitch_report[f"fitted count table x matchup^{a}"] = log_loss(blend(fitted, r, a), yp)
 
     print("\nPA start, log loss (test PAs):")
     for k, v in pa_report.items():

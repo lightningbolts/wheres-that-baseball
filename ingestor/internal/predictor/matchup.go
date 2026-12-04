@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -53,6 +54,8 @@ type MatchupModel struct {
 	source  string
 	refresh time.Duration
 	client  *http.Client
+
+	refreshing atomic.Bool
 
 	mu       sync.RWMutex
 	params   *MatchupParams
@@ -112,8 +115,8 @@ func (m *MatchupModel) load(ctx context.Context) error {
 	if err := json.Unmarshal(raw, &rates); err != nil {
 		return fmt.Errorf("matchup rates: %w", err)
 	}
-	if len(rates.League) != matchupClassCount || len(params.CountPriors) == 0 {
-		return fmt.Errorf("matchup files are incomplete")
+	if err := validateMatchup(&params, &rates); err != nil {
+		return err
 	}
 	m.mu.Lock()
 	m.params, m.rates, m.loadedAt = &params, &rates, time.Now()
@@ -121,19 +124,43 @@ func (m *MatchupModel) load(ctx context.Context) error {
 	return nil
 }
 
-// maybeRefresh reloads stale files; on failure the previous copy stays in use.
-func (m *MatchupModel) maybeRefresh(ctx context.Context) {
+// validateMatchup rejects files that would make CountWeights divide by zero
+// or index a missing count prior.
+func validateMatchup(params *MatchupParams, rates *MatchupRates) error {
+	if len(rates.League) != matchupClassCount {
+		return fmt.Errorf("matchup rates: league has %d classes, want %d", len(rates.League), matchupClassCount)
+	}
+	for i, v := range rates.League {
+		if !(v > 0) || math.IsInf(v, 0) {
+			return fmt.Errorf("matchup rates: league[%d]=%v must be positive and finite", i, v)
+		}
+	}
+	if len(params.CountPriors["0-0"]) != matchupClassCount {
+		return fmt.Errorf("matchup params: missing 0-0 count prior")
+	}
+	return nil
+}
+
+// maybeRefresh starts one background reload of stale files and returns at
+// once; callers keep using the cached copy, which also stays in use if the
+// reload fails.
+func (m *MatchupModel) maybeRefresh() {
 	m.mu.RLock()
 	stale := time.Since(m.loadedAt) > m.refresh
 	m.mu.RUnlock()
-	if !stale {
+	if !stale || !m.refreshing.CompareAndSwap(false, true) {
 		return
 	}
-	if err := m.load(ctx); err != nil {
-		m.mu.Lock()
-		m.loadedAt = time.Now() // back off until the next interval
-		m.mu.Unlock()
-	}
+	go func() {
+		defer m.refreshing.Store(false)
+		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+		defer cancel()
+		if err := m.load(ctx); err != nil {
+			m.mu.Lock()
+			m.loadedAt = time.Now() // back off until the next interval
+			m.mu.Unlock()
+		}
+	}()
 }
 
 func resolveSide(batSide, pitchHand string) string {
@@ -156,7 +183,7 @@ func resolveSide(batSide, pitchHand string) string {
 // CountWeights returns the fitted count prior times the matchup ratio,
 // normalized, in matchup class order.
 func (m *MatchupModel) CountWeights(ctx context.Context, balls, strikes, batterID, pitcherID int, batSide, pitchHand string) []float64 {
-	m.maybeRefresh(ctx)
+	m.maybeRefresh()
 	m.mu.RLock()
 	params, rates := m.params, m.rates
 	m.mu.RUnlock()

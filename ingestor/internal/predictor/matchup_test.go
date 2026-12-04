@@ -17,7 +17,10 @@ func TestMatchupModelLoadsRepoFiles(t *testing.T) {
 	}
 	w := model.CountWeights(context.Background(), 0, 0, 0, 0, "", "")
 	var sum float64
-	for _, v := range w {
+	for i, v := range w {
+		if math.IsNaN(v) || math.IsInf(v, 0) || v < 0 {
+			t.Fatalf("weight %d is %v", i, v)
+		}
 		sum += v
 	}
 	if math.Abs(sum-1) > 1e-9 {
@@ -54,6 +57,24 @@ func TestMatchupPredictorUsesPlayers(t *testing.T) {
 	}
 	if withPlayers.Strikeout <= unknown.Strikeout {
 		t.Fatalf("strikeout hitter vs strikeout pitcher should raise K: %v <= %v", withPlayers.Strikeout, unknown.Strikeout)
+	}
+}
+
+func TestValidateMatchupRejectsBadFiles(t *testing.T) {
+	prior := []float64{0.2, 0.1, 0.01, 0.14, 0.05, 0.004, 0.03, 0.466}
+	league := []float64{0.22, 0.09, 0.01, 0.14, 0.045, 0.004, 0.031, 0.46}
+	good := &MatchupParams{CountPriors: map[string][]float64{"0-0": prior}}
+	if err := validateMatchup(good, &MatchupRates{League: league}); err != nil {
+		t.Fatalf("valid files rejected: %v", err)
+	}
+	noBase := &MatchupParams{CountPriors: map[string][]float64{"1-1": prior}}
+	if validateMatchup(noBase, &MatchupRates{League: league}) == nil {
+		t.Fatal("accepted params without a 0-0 prior")
+	}
+	zero := append([]float64(nil), league...)
+	zero[5] = 0
+	if validateMatchup(good, &MatchupRates{League: zero}) == nil {
+		t.Fatal("accepted a zero league rate")
 	}
 }
 

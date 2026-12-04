@@ -146,6 +146,11 @@ def enrich_platoon(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["batter_hand"] = df["batter_hand"].fillna("").str.upper()
     df["pitcher_hand"] = df["pitcher_hand"].fillna("").str.upper()
+    # Switch hitters bat opposite the pitcher; resolve them the same way
+    # inference._resolve_batter_hand does so the features match at serve time.
+    switch = df["batter_hand"] == "S"
+    df.loc[switch & (df["pitcher_hand"] == "R"), "batter_hand"] = "L"
+    df.loc[switch & (df["pitcher_hand"] == "L"), "batter_hand"] = "R"
     df["batter_hand_L"] = (df["batter_hand"] == "L").astype(int)
     df["batter_hand_R"] = (df["batter_hand"] == "R").astype(int)
     df["pitcher_hand_L"] = (df["pitcher_hand"] == "L").astype(int)

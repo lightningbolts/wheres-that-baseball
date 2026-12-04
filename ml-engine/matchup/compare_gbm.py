@@ -49,7 +49,8 @@ def main() -> None:
         art = joblib.load(path)
         X = train.prepare_features(test)[art["feature_cols"]]
         probs = collapse(art["pipeline"].predict_proba(X), art["outcome_keys"])
-        scores[f"GBM {path.relative_to(ROOT)}"] = fm.log_loss(probs, y)
+        label = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+        scores[f"GBM {label}"] = fm.log_loss(probs, y)
         hit = probs[:, 3:7].sum(1).mean()
         scores[f"  mean P(hit) {path.parent.name}"] = round(float(hit), 3)
 
