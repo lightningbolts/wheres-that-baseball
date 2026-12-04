@@ -37,7 +37,9 @@ export function buildPredictRequest(state: LiveGameState): MlPredictRequest {
     on_third: state.onThird,
     inning_half: state.inningHalf,
     pitch_count: state.atBatPitches.length,
-    batter_hand: "",
+    // Side for this PA (switch hitters already resolved by the feed); the
+    // ml-engine fills the pitcher's hand from its roster lookup.
+    batter_hand: state.batSide ?? "",
     pitcher_hand: "",
     batter_id: state.batterId ?? 0,
     pitcher_id: state.pitcherId ?? 0,

@@ -49,6 +49,21 @@ def _load_player_stats() -> pd.DataFrame:
     return _PLAYER_STATS if _PLAYER_STATS is not None else pd.DataFrame()
 
 
+_HANDS_PATH = Path(__file__).parent / "data" / "player_hands.parquet"
+_HANDS: dict[int, tuple[str, str]] | None = None
+
+
+def _known_hands(player_id: int) -> tuple[str, str]:
+    """(bat_side, pitch_hand) from 04_fetch_player_stats output, or blanks."""
+    global _HANDS
+    if _HANDS is None:
+        _HANDS = {}
+        if _HANDS_PATH.exists():
+            for row in pd.read_parquet(_HANDS_PATH).itertuples(index=False):
+                _HANDS[int(row.player_id)] = (str(row.bat_side or ""), str(row.pitch_hand or ""))
+    return _HANDS.get(int(player_id or 0), ("", ""))
+
+
 def _resolve_batter_hand(batter_hand: str, pitcher_hand: str) -> str:
     b = (batter_hand or "").upper()
     p = (pitcher_hand or "").upper()
@@ -73,10 +88,12 @@ def _hands_to_features(batter_hand: str, pitcher_hand: str) -> dict[str, int]:
 
 
 def _lookup_player_rates(batter_id: int, pitcher_id: int, season: int) -> dict[str, float]:
+    """Previous-season rates, matching how 01_extract_data joins training rows."""
     out = _league_defaults()
     stats = _load_player_stats()
     if stats.empty or season <= 0:
         return out
+    season -= 1
 
     bat = stats[
         (stats["player_id"] == batter_id)
@@ -182,6 +199,10 @@ def game_state_to_features(
 ) -> dict:
     """Map ingestor GameState fields to model feature dict."""
     runners_code = int(on_first) * 1 + int(on_second) * 2 + int(on_third) * 4
+    # Callers may omit hands (the web request doesn't know the pitcher's);
+    # training rows always have them, so fill from the roster lookup.
+    batter_hand = batter_hand or _known_hands(batter_id)[0]
+    pitcher_hand = pitcher_hand or _known_hands(pitcher_id)[1]
     hands = _hands_to_features(batter_hand, pitcher_hand)
     rates = _lookup_player_rates(batter_id, pitcher_id, season)
     situational = _situational_features(

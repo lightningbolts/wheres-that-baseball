@@ -20,6 +20,7 @@ import {
   type StealProbabilities,
 } from "@/types/database";
 import type { MlPredictionSnapshot } from "@/hooks/useMlPredictions";
+import { useMatchupRatio } from "@/hooks/useMatchupRatio";
 import type { LiveGameState } from "@/types/mlb-live";
 
 export interface UseOutcomeOddsResult {
@@ -54,14 +55,19 @@ function finalizeOdds(
 /**
  * Instant per-pitch outcome odds derived from the live feed count, with
  * on-demand ML (Render) and ingestor rows preferred when available.
- * Falls back to the client-side heuristic model for all counts including 0-0
- * so that baseline odds are always visible while ML cold-starts.
+ * Falls back to the client-side count × log5/platoon matchup model for all
+ * counts including 0-0 so that odds are always visible while ML cold-starts.
  */
 export function useOutcomeOdds(
   atBatViewState: LiveGameState | null,
   predictions: Prediction[],
   ml?: MlPredictionSnapshot | null,
 ): UseOutcomeOddsResult {
+  const matchupRatio = useMatchupRatio(
+    atBatViewState?.batterId,
+    atBatViewState?.pitcherId,
+    atBatViewState?.batSide,
+  );
   return useMemo(() => {
     if (!atBatViewState) {
       return {
@@ -133,7 +139,7 @@ export function useOutcomeOdds(
     }
 
     const finalized = finalizeOdds(
-      predictClientOutcomeOdds(balls, strikes, pitchCount, seed, situation),
+      predictClientOutcomeOdds(balls, strikes, pitchCount, seed, situation, matchupRatio),
       predictClientStealOdds(situation),
       situation,
     );
@@ -143,5 +149,5 @@ export function useOutcomeOdds(
       oddsKey,
       source: ingestorMatch ? "ingestor" as const : "client" as const,
     };
-  }, [atBatViewState, predictions, ml]);
+  }, [atBatViewState, predictions, ml, matchupRatio]);
 }
