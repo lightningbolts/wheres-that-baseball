@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   PLAYER_POINTS_PER_RUN,
   TEAM_POINTS_PER_RUN,
+  applyParkFactor,
   blendRunValues,
   buildAspectRating,
   computePlayRe24Delta,
@@ -11,6 +12,7 @@ import {
   eventLinearRunValue,
   expectedBipRunValue,
   extractGameRatingsFromRawFeed,
+  getParkFactor,
   pitchLocationRunValue,
   pitchStuffRunValue,
   ratingToRuns,
@@ -114,6 +116,19 @@ describe("SofaScore 0-100 rating math", () => {
     );
     expect(grandSlam.re24).toBeGreaterThan(soloHr.re24);
     expect(grandSlam.re24).toBeGreaterThan(2.0);
+  });
+
+  it("applies venue park factors symmetrically to hitter- and pitcher-friendly parks", () => {
+    const coors = getParkFactor(19);
+    const seattle = getParkFactor(680);
+    expect(coors).toBeGreaterThan(1.05);
+    expect(seattle).toBeLessThan(0.95);
+    expect(getParkFactor(99999)).toBe(1.0);
+    // Same +1.00 run event is worth less at Coors than in neutral or Seattle
+    expect(applyParkFactor(1.0, coors)).toBeLessThan(1.0);
+    expect(applyParkFactor(1.0, seattle)).toBeGreaterThan(1.0);
+    // Out (-0.30 R) is punished more at Coors than at T-Mobile
+    expect(applyParkFactor(-0.3, coors)).toBeLessThan(applyParkFactor(-0.3, seattle));
   });
 });
 
