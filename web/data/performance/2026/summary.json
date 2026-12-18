@@ -1,0 +1,3688 @@
+{
+  "season": 2026,
+  "scoringVersion": "v1.0",
+  "generatedAt": "2026-12-18T03:51:15.158Z",
+  "gameCount": 2419,
+  "teams": [
+    {
+      "teamId": 158,
+      "teamAbbrev": "MIL",
+      "teamName": "Milwaukee Brewers",
+      "games": 161,
+      "wins": 102,
+      "losses": 59,
+      "avgOverall": 52.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 50.9,
+        "pitching": 54.2,
+        "discipline": 52,
+        "defense": 51.5,
+        "baserunning": 48.7,
+        "clutch": 59.5
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 2,
+        "B": 8,
+        "C": 129,
+        "D": 22,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 823749,
+        "gameDate": "2026-08-18",
+        "opponentAbbrev": "SEA",
+        "score": 76.5,
+        "grade": "A",
+        "result": "W 22-0"
+      },
+      "worstGame": {
+        "gamePk": 824635,
+        "gameDate": "2026-08-31",
+        "opponentAbbrev": "CHC",
+        "score": 31.3,
+        "grade": "D",
+        "result": "L 3-17"
+      },
+      "recentForm": [
+        45.5,
+        53.9,
+        45.1,
+        54.5,
+        39.3,
+        51.4,
+        57,
+        57.9,
+        60.6,
+        50.7
+      ]
+    },
+    {
+      "teamId": 119,
+      "teamAbbrev": "LAD",
+      "teamName": "Los Angeles Dodgers",
+      "games": 162,
+      "wins": 100,
+      "losses": 62,
+      "avgOverall": 52.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 51.5,
+        "pitching": 54.5,
+        "discipline": 51.3,
+        "defense": 51.3,
+        "baserunning": 47,
+        "clutch": 57.3
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 8,
+        "C": 123,
+        "D": 31,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 823900,
+        "gameDate": "2026-09-09",
+        "opponentAbbrev": "CIN",
+        "score": 73,
+        "grade": "B",
+        "result": "W 14-1"
+      },
+      "worstGame": {
+        "gamePk": 823934,
+        "gameDate": "2026-06-21",
+        "opponentAbbrev": "BAL",
+        "score": 32.2,
+        "grade": "D",
+        "result": "L 1-12"
+      },
+      "recentForm": [
+        60.7,
+        69,
+        61.9,
+        57.6,
+        59.8,
+        45.7,
+        49.3,
+        58.2,
+        52.5,
+        61.8
+      ]
+    },
+    {
+      "teamId": 147,
+      "teamAbbrev": "NYY",
+      "teamName": "New York Yankees",
+      "games": 159,
+      "wins": 92,
+      "losses": 67,
+      "avgOverall": 51.8,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.5,
+        "pitching": 53.5,
+        "discipline": 50.7,
+        "defense": 50.1,
+        "baserunning": 48.7,
+        "clutch": 57.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 1,
+        "B": 6,
+        "C": 119,
+        "D": 33,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 823502,
+        "gameDate": "2026-08-30",
+        "opponentAbbrev": "BOS",
+        "score": 75.3,
+        "grade": "A",
+        "result": "W 16-1"
+      },
+      "worstGame": {
+        "gamePk": 823982,
+        "gameDate": "2026-08-31",
+        "opponentAbbrev": "LAA",
+        "score": 34.4,
+        "grade": "D",
+        "result": "L 1-10"
+      },
+      "recentForm": [
+        60.6,
+        47.8,
+        58.1,
+        46.1,
+        43.6,
+        38,
+        60.8,
+        54.6,
+        52.8,
+        38.3
+      ]
+    },
+    {
+      "teamId": 112,
+      "teamAbbrev": "CHC",
+      "teamName": "Chicago Cubs",
+      "games": 161,
+      "wins": 88,
+      "losses": 73,
+      "avgOverall": 51.5,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 52.2,
+        "pitching": 49.2,
+        "discipline": 50.8,
+        "defense": 52.5,
+        "baserunning": 49.2,
+        "clutch": 57.8
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 6,
+        "C": 118,
+        "D": 37,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824635,
+        "gameDate": "2026-08-31",
+        "opponentAbbrev": "MIL",
+        "score": 72.7,
+        "grade": "B",
+        "result": "W 17-3"
+      },
+      "worstGame": {
+        "gamePk": 823379,
+        "gameDate": "2026-05-26",
+        "opponentAbbrev": "PIT",
+        "score": 34,
+        "grade": "D",
+        "result": "L 1-12"
+      },
+      "recentForm": [
+        61.9,
+        47.2,
+        56.1,
+        63.4,
+        41.2,
+        46,
+        51.4,
+        46.1,
+        44.9,
+        59.8
+      ]
+    },
+    {
+      "teamId": 144,
+      "teamAbbrev": "ATL",
+      "teamName": "Atlanta Braves",
+      "games": 160,
+      "wins": 93,
+      "losses": 67,
+      "avgOverall": 51.1,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.3,
+        "pitching": 51.8,
+        "discipline": 48.9,
+        "defense": 52.2,
+        "baserunning": 47.5,
+        "clutch": 58.5
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 1,
+        "B": 6,
+        "C": 120,
+        "D": 33,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824901,
+        "gameDate": "2026-07-17",
+        "opponentAbbrev": "TEX",
+        "score": 75.1,
+        "grade": "A",
+        "result": "W 15-1"
+      },
+      "worstGame": {
+        "gamePk": 823597,
+        "gameDate": "2026-07-27",
+        "opponentAbbrev": "NYM",
+        "score": 31.5,
+        "grade": "D",
+        "result": "L 3-14"
+      },
+      "recentForm": [
+        41.5,
+        60.5,
+        56.7,
+        48.9,
+        41.9,
+        55.5,
+        55.1,
+        33.1,
+        57.3,
+        45.5
+      ]
+    },
+    {
+      "teamId": 139,
+      "teamAbbrev": "TB",
+      "teamName": "Tampa Bay Rays",
+      "games": 160,
+      "wins": 98,
+      "losses": 62,
+      "avgOverall": 51,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.4,
+        "pitching": 52.1,
+        "discipline": 48.2,
+        "defense": 50.6,
+        "baserunning": 49,
+        "clutch": 57.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 1,
+        "C": 120,
+        "D": 39,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 822961,
+        "gameDate": "2026-06-25",
+        "opponentAbbrev": "KC",
+        "score": 72.4,
+        "grade": "B",
+        "result": "W 13-2"
+      },
+      "worstGame": {
+        "gamePk": 824019,
+        "gameDate": "2026-06-13",
+        "opponentAbbrev": "LAA",
+        "score": 34.9,
+        "grade": "D",
+        "result": "L 0-8"
+      },
+      "recentForm": [
+        58.7,
+        47.1,
+        45.8,
+        53.2,
+        59.6,
+        38.7,
+        45,
+        51.1,
+        64.2,
+        45.7
+      ]
+    },
+    {
+      "teamId": 116,
+      "teamAbbrev": "DET",
+      "teamName": "Detroit Tigers",
+      "games": 161,
+      "wins": 76,
+      "losses": 85,
+      "avgOverall": 50.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.2,
+        "pitching": 51.7,
+        "discipline": 51,
+        "defense": 51.3,
+        "baserunning": 45.9,
+        "clutch": 56.4
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 8,
+        "C": 121,
+        "D": 32,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824243,
+        "gameDate": "2026-07-28",
+        "opponentAbbrev": "BAL",
+        "score": 73.3,
+        "grade": "B",
+        "result": "W 14-0"
+      },
+      "worstGame": {
+        "gamePk": 823663,
+        "gameDate": "2026-08-31",
+        "opponentAbbrev": "MIN",
+        "score": 33.1,
+        "grade": "D",
+        "result": "L 1-11"
+      },
+      "recentForm": [
+        49.5,
+        60.2,
+        49.1,
+        39.9,
+        66.9,
+        47.2,
+        50.7,
+        54.4,
+        53.4,
+        48.4
+      ]
+    },
+    {
+      "teamId": 135,
+      "teamAbbrev": "SD",
+      "teamName": "San Diego Padres",
+      "games": 162,
+      "wins": 91,
+      "losses": 71,
+      "avgOverall": 50.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.6,
+        "pitching": 50.5,
+        "discipline": 49.2,
+        "defense": 51.9,
+        "baserunning": 50.2,
+        "clutch": 58.6
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 122,
+        "D": 36,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824086,
+        "gameDate": "2026-07-19",
+        "opponentAbbrev": "KC",
+        "score": 72.5,
+        "grade": "B",
+        "result": "W 19-2"
+      },
+      "worstGame": {
+        "gamePk": 824400,
+        "gameDate": "2026-08-15",
+        "opponentAbbrev": "CLE",
+        "score": 33.8,
+        "grade": "D",
+        "result": "L 1-6"
+      },
+      "recentForm": [
+        61,
+        59.1,
+        52.9,
+        58.3,
+        36.2,
+        50.7,
+        50.8,
+        41.4,
+        55,
+        56.6
+      ]
+    },
+    {
+      "teamId": 134,
+      "teamAbbrev": "PIT",
+      "teamName": "Pittsburgh Pirates",
+      "games": 162,
+      "wins": 82,
+      "losses": 80,
+      "avgOverall": 50.5,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.8,
+        "pitching": 51.3,
+        "discipline": 48,
+        "defense": 49.1,
+        "baserunning": 49.6,
+        "clutch": 56.2
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 5,
+        "C": 116,
+        "D": 41,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 823829,
+        "gameDate": "2026-08-13",
+        "opponentAbbrev": "MIA",
+        "score": 73.7,
+        "grade": "B",
+        "result": "W 13-1"
+      },
+      "worstGame": {
+        "gamePk": 823355,
+        "gameDate": "2026-07-25",
+        "opponentAbbrev": "CHC",
+        "score": 31.6,
+        "grade": "D",
+        "result": "L 0-11"
+      },
+      "recentForm": [
+        52.3,
+        59.1,
+        53.2,
+        52,
+        59,
+        47.9,
+        54,
+        49.7,
+        48.9,
+        54.6
+      ]
+    },
+    {
+      "teamId": 111,
+      "teamAbbrev": "BOS",
+      "teamName": "Boston Red Sox",
+      "games": 160,
+      "wins": 85,
+      "losses": 75,
+      "avgOverall": 50.5,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.5,
+        "pitching": 52.7,
+        "discipline": 46.8,
+        "defense": 49.7,
+        "baserunning": 47.2,
+        "clutch": 57.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 5,
+        "C": 121,
+        "D": 33,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 824727,
+        "gameDate": "2026-08-07",
+        "opponentAbbrev": "ATH",
+        "score": 74,
+        "grade": "B",
+        "result": "W 13-1"
+      },
+      "worstGame": {
+        "gamePk": 823502,
+        "gameDate": "2026-08-30",
+        "opponentAbbrev": "NYY",
+        "score": 28.3,
+        "grade": "F",
+        "result": "L 1-16"
+      },
+      "recentForm": [
+        52.9,
+        50.3,
+        47.4,
+        45.7,
+        48.7,
+        49.7,
+        46.4,
+        51.6,
+        51.4,
+        38.5
+      ]
+    },
+    {
+      "teamId": 145,
+      "teamAbbrev": "CWS",
+      "teamName": "Chicago White Sox",
+      "games": 161,
+      "wins": 84,
+      "losses": 77,
+      "avgOverall": 50.4,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 50.1,
+        "pitching": 49.9,
+        "discipline": 49.5,
+        "defense": 50,
+        "baserunning": 46.8,
+        "clutch": 56.4
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 2,
+        "B": 3,
+        "C": 125,
+        "D": 31,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824575,
+        "gameDate": "2026-07-10",
+        "opponentAbbrev": "ATH",
+        "score": 78.8,
+        "grade": "A",
+        "result": "W 14-1"
+      },
+      "worstGame": {
+        "gamePk": 823889,
+        "gameDate": "2026-04-01",
+        "opponentAbbrev": "MIA",
+        "score": 30.4,
+        "grade": "D",
+        "result": "L 0-10"
+      },
+      "recentForm": [
+        48.5,
+        43.9,
+        51.2,
+        62.4,
+        55.8,
+        48.8,
+        60.6,
+        58.5,
+        48.2,
+        55
+      ]
+    },
+    {
+      "teamId": 143,
+      "teamAbbrev": "PHI",
+      "teamName": "Philadelphia Phillies",
+      "games": 162,
+      "wins": 88,
+      "losses": 74,
+      "avgOverall": 50.3,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.4,
+        "pitching": 52.3,
+        "discipline": 48.1,
+        "defense": 48.2,
+        "baserunning": 49.1,
+        "clutch": 56.1
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 5,
+        "C": 111,
+        "D": 46,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 823469,
+        "gameDate": "2026-05-05",
+        "opponentAbbrev": "ATH",
+        "score": 68.9,
+        "grade": "B",
+        "result": "W 9-1"
+      },
+      "worstGame": {
+        "gamePk": 824089,
+        "gameDate": "2026-07-06",
+        "opponentAbbrev": "KC",
+        "score": 31.9,
+        "grade": "D",
+        "result": "L 1-15"
+      },
+      "recentForm": [
+        54.2,
+        47.3,
+        40.7,
+        55.1,
+        59.3,
+        47.8,
+        42.7,
+        44,
+        36.7,
+        59.4
+      ]
+    },
+    {
+      "teamId": 114,
+      "teamAbbrev": "CLE",
+      "teamName": "Cleveland Guardians",
+      "games": 161,
+      "wins": 84,
+      "losses": 77,
+      "avgOverall": 50.2,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.3,
+        "pitching": 52.6,
+        "discipline": 47.8,
+        "defense": 49.3,
+        "baserunning": 50.2,
+        "clutch": 56.6
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 5,
+        "C": 113,
+        "D": 43,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824410,
+        "gameDate": "2026-07-20",
+        "opponentAbbrev": "MIN",
+        "score": 70.1,
+        "grade": "B",
+        "result": "W 13-4"
+      },
+      "worstGame": {
+        "gamePk": 822890,
+        "gameDate": "2026-06-07",
+        "opponentAbbrev": "TEX",
+        "score": 33.4,
+        "grade": "D",
+        "result": "L 0-10"
+      },
+      "recentForm": [
+        53.2,
+        57.8,
+        59.3,
+        51.2,
+        50.5,
+        43.3,
+        52,
+        52.6,
+        66.6,
+        45.8
+      ]
+    },
+    {
+      "teamId": 146,
+      "teamAbbrev": "MIA",
+      "teamName": "Miami Marlins",
+      "games": 162,
+      "wins": 80,
+      "losses": 82,
+      "avgOverall": 50.2,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.9,
+        "pitching": 50.2,
+        "discipline": 48.7,
+        "defense": 49.3,
+        "baserunning": 49.5,
+        "clutch": 57.4
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 114,
+        "D": 45,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 824338,
+        "gameDate": "2026-06-30",
+        "opponentAbbrev": "COL",
+        "score": 70.2,
+        "grade": "B",
+        "result": "W 14-3"
+      },
+      "worstGame": {
+        "gamePk": 823829,
+        "gameDate": "2026-08-13",
+        "opponentAbbrev": "PIT",
+        "score": 29,
+        "grade": "F",
+        "result": "L 1-13"
+      },
+      "recentForm": [
+        50.9,
+        44.5,
+        49.2,
+        42.5,
+        59.2,
+        51.2,
+        44.7,
+        62.9,
+        44.4,
+        56.4
+      ]
+    },
+    {
+      "teamId": 109,
+      "teamAbbrev": "AZ",
+      "teamName": "Arizona Diamondbacks",
+      "games": 161,
+      "wins": 85,
+      "losses": 76,
+      "avgOverall": 50.1,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49,
+        "pitching": 48.7,
+        "discipline": 49.6,
+        "defense": 52.3,
+        "baserunning": 48.1,
+        "clutch": 57.2
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 116,
+        "D": 41,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 825045,
+        "gameDate": "2026-08-21",
+        "opponentAbbrev": "CIN",
+        "score": 68.7,
+        "grade": "B",
+        "result": "W 9-0"
+      },
+      "worstGame": {
+        "gamePk": 823795,
+        "gameDate": "2026-04-30",
+        "opponentAbbrev": "MIL",
+        "score": 30.4,
+        "grade": "D",
+        "result": "L 1-13"
+      },
+      "recentForm": [
+        50.5,
+        37.5,
+        50.3,
+        58.4,
+        61.5,
+        50,
+        56.3,
+        60.8,
+        46.7,
+        44.1
+      ]
+    },
+    {
+      "teamId": 121,
+      "teamAbbrev": "NYM",
+      "teamName": "New York Mets",
+      "games": 162,
+      "wins": 74,
+      "losses": 88,
+      "avgOverall": 49.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.7,
+        "pitching": 50.7,
+        "discipline": 50.5,
+        "defense": 48.6,
+        "baserunning": 46.3,
+        "clutch": 56.1
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 3,
+        "C": 114,
+        "D": 45,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 823597,
+        "gameDate": "2026-07-27",
+        "opponentAbbrev": "ATL",
+        "score": 73.6,
+        "grade": "B",
+        "result": "W 14-3"
+      },
+      "worstGame": {
+        "gamePk": 823348,
+        "gameDate": "2026-08-08",
+        "opponentAbbrev": "PIT",
+        "score": 31.1,
+        "grade": "D",
+        "result": "L 0-9"
+      },
+      "recentForm": [
+        39.6,
+        56.6,
+        60.9,
+        44.9,
+        60.2,
+        61.2,
+        43.8,
+        48.2,
+        64.4,
+        47.8
+      ]
+    },
+    {
+      "teamId": 117,
+      "teamAbbrev": "HOU",
+      "teamName": "Houston Astros",
+      "games": 162,
+      "wins": 81,
+      "losses": 81,
+      "avgOverall": 49.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.7,
+        "pitching": 49.2,
+        "discipline": 47.6,
+        "defense": 51.3,
+        "baserunning": 45.6,
+        "clutch": 56.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 7,
+        "C": 112,
+        "D": 43,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824522,
+        "gameDate": "2026-05-08",
+        "opponentAbbrev": "CIN",
+        "score": 70.4,
+        "grade": "B",
+        "result": "W 10-0"
+      },
+      "worstGame": {
+        "gamePk": 824153,
+        "gameDate": "2026-08-20",
+        "opponentAbbrev": "LAA",
+        "score": 33,
+        "grade": "D",
+        "result": "L 3-18"
+      },
+      "recentForm": [
+        63.3,
+        38.8,
+        45,
+        47.8,
+        63.6,
+        48.3,
+        56.6,
+        50.3,
+        69.2,
+        61
+      ]
+    },
+    {
+      "teamId": 120,
+      "teamAbbrev": "WSH",
+      "teamName": "Washington Nationals",
+      "games": 162,
+      "wins": 77,
+      "losses": 85,
+      "avgOverall": 49.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 51.3,
+        "pitching": 47.1,
+        "discipline": 49.7,
+        "defense": 48.9,
+        "baserunning": 51.2,
+        "clutch": 54.5
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 1,
+        "B": 9,
+        "C": 104,
+        "D": 46,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 822740,
+        "gameDate": "2026-05-06",
+        "opponentAbbrev": "MIN",
+        "score": 76.4,
+        "grade": "A",
+        "result": "W 15-2"
+      },
+      "worstGame": {
+        "gamePk": 824517,
+        "gameDate": "2026-05-14",
+        "opponentAbbrev": "CIN",
+        "score": 29.1,
+        "grade": "F",
+        "result": "L 1-15"
+      },
+      "recentForm": [
+        41.5,
+        58.9,
+        48.8,
+        45.1,
+        40.3,
+        53.4,
+        50.9,
+        52.7,
+        31.9,
+        56.4
+      ]
+    },
+    {
+      "teamId": 140,
+      "teamAbbrev": "TEX",
+      "teamName": "Texas Rangers",
+      "games": 162,
+      "wins": 80,
+      "losses": 82,
+      "avgOverall": 49.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.9,
+        "pitching": 50.2,
+        "discipline": 49.1,
+        "defense": 50.3,
+        "baserunning": 47,
+        "clutch": 55
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 5,
+        "C": 109,
+        "D": 47,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 824356,
+        "gameDate": "2026-05-19",
+        "opponentAbbrev": "COL",
+        "score": 71.4,
+        "grade": "B",
+        "result": "W 10-0"
+      },
+      "worstGame": {
+        "gamePk": 824901,
+        "gameDate": "2026-07-17",
+        "opponentAbbrev": "ATL",
+        "score": 28.4,
+        "grade": "F",
+        "result": "L 1-15"
+      },
+      "recentForm": [
+        44.2,
+        58.2,
+        53.3,
+        41.3,
+        40.6,
+        37,
+        53.2,
+        41.8,
+        58.3,
+        45.2
+      ]
+    },
+    {
+      "teamId": 110,
+      "teamAbbrev": "BAL",
+      "teamName": "Baltimore Orioles",
+      "games": 161,
+      "wins": 79,
+      "losses": 82,
+      "avgOverall": 49.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.9,
+        "pitching": 49.3,
+        "discipline": 50.8,
+        "defense": 48.2,
+        "baserunning": 46.1,
+        "clutch": 55.2
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 125,
+        "D": 32,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 823934,
+        "gameDate": "2026-06-21",
+        "opponentAbbrev": "LAD",
+        "score": 69.3,
+        "grade": "B",
+        "result": "W 12-1"
+      },
+      "worstGame": {
+        "gamePk": 824243,
+        "gameDate": "2026-07-28",
+        "opponentAbbrev": "DET",
+        "score": 25.2,
+        "grade": "F",
+        "result": "L 0-14"
+      },
+      "recentForm": [
+        50.2,
+        61.9,
+        48.6,
+        53.1,
+        45.4,
+        55.3,
+        51.4,
+        46,
+        47.5,
+        61.8
+      ]
+    },
+    {
+      "teamId": 138,
+      "teamAbbrev": "STL",
+      "teamName": "St. Louis Cardinals",
+      "games": 159,
+      "wins": 76,
+      "losses": 83,
+      "avgOverall": 49.6,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.7,
+        "pitching": 49,
+        "discipline": 50.3,
+        "defense": 50.3,
+        "baserunning": 48.2,
+        "clutch": 55.8
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 1,
+        "C": 117,
+        "D": 41,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 824659,
+        "gameDate": "2026-07-03",
+        "opponentAbbrev": "CHC",
+        "score": 68.3,
+        "grade": "B",
+        "result": "W 17-1"
+      },
+      "worstGame": {
+        "gamePk": 823035,
+        "gameDate": "2026-07-07",
+        "opponentAbbrev": "MIL",
+        "score": 33.2,
+        "grade": "D",
+        "result": "L 2-10"
+      },
+      "recentForm": [
+        44.8,
+        37.6,
+        42.8,
+        54.9,
+        38.8,
+        54.2,
+        44.1,
+        43.7,
+        43.5,
+        48
+      ]
+    },
+    {
+      "teamId": 142,
+      "teamAbbrev": "MIN",
+      "teamName": "Minnesota Twins",
+      "games": 162,
+      "wins": 77,
+      "losses": 85,
+      "avgOverall": 49.6,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.4,
+        "pitching": 48.7,
+        "discipline": 48.7,
+        "defense": 49.6,
+        "baserunning": 46.5,
+        "clutch": 55.2
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 3,
+        "C": 116,
+        "D": 41,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 823663,
+        "gameDate": "2026-08-31",
+        "opponentAbbrev": "DET",
+        "score": 67.1,
+        "grade": "B",
+        "result": "W 11-1"
+      },
+      "worstGame": {
+        "gamePk": 822740,
+        "gameDate": "2026-05-06",
+        "opponentAbbrev": "WSH",
+        "score": 29.1,
+        "grade": "F",
+        "result": "L 2-15"
+      },
+      "recentForm": [
+        49.3,
+        53.1,
+        46.1,
+        63.3,
+        46.3,
+        49.6,
+        53.8,
+        62.5,
+        46.2,
+        54.6
+      ]
+    },
+    {
+      "teamId": 141,
+      "teamAbbrev": "TOR",
+      "teamName": "Toronto Blue Jays",
+      "games": 161,
+      "wins": 79,
+      "losses": 82,
+      "avgOverall": 49.3,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 46.9,
+        "pitching": 51,
+        "discipline": 46.1,
+        "defense": 49,
+        "baserunning": 47.5,
+        "clutch": 57.1
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 5,
+        "C": 109,
+        "D": 45,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 822820,
+        "gameDate": "2026-05-09",
+        "opponentAbbrev": "LAA",
+        "score": 68.8,
+        "grade": "B",
+        "result": "W 14-1"
+      },
+      "worstGame": {
+        "gamePk": 824663,
+        "gameDate": "2026-06-19",
+        "opponentAbbrev": "CHC",
+        "score": 28.6,
+        "grade": "F",
+        "result": "L 2-16"
+      },
+      "recentForm": [
+        50.4,
+        37.8,
+        46.6,
+        56.9,
+        46.7,
+        49.7,
+        48.8,
+        57.9,
+        43.5,
+        55.6
+      ]
+    },
+    {
+      "teamId": 136,
+      "teamAbbrev": "SEA",
+      "teamName": "Seattle Mariners",
+      "games": 162,
+      "wins": 76,
+      "losses": 86,
+      "avgOverall": 49.2,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 46.9,
+        "pitching": 50.9,
+        "discipline": 47.6,
+        "defense": 49.3,
+        "baserunning": 47.6,
+        "clutch": 53.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 116,
+        "D": 41,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 824955,
+        "gameDate": "2026-09-12",
+        "opponentAbbrev": "ATH",
+        "score": 74.7,
+        "grade": "B",
+        "result": "W 19-1"
+      },
+      "worstGame": {
+        "gamePk": 823749,
+        "gameDate": "2026-08-18",
+        "opponentAbbrev": "MIL",
+        "score": 23.5,
+        "grade": "F",
+        "result": "L 0-22"
+      },
+      "recentForm": [
+        56.6,
+        53.7,
+        42.7,
+        48,
+        36.9,
+        50.7,
+        46.3,
+        48.6,
+        57.3,
+        55.4
+      ]
+    },
+    {
+      "teamId": 118,
+      "teamAbbrev": "KC",
+      "teamName": "Kansas City Royals",
+      "games": 162,
+      "wins": 69,
+      "losses": 93,
+      "avgOverall": 49.2,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.7,
+        "pitching": 46.7,
+        "discipline": 50.7,
+        "defense": 50.5,
+        "baserunning": 49.2,
+        "clutch": 54.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 119,
+        "D": 38,
+        "F": 3
+      },
+      "bestGame": {
+        "gamePk": 824089,
+        "gameDate": "2026-07-06",
+        "opponentAbbrev": "PHI",
+        "score": 68.8,
+        "grade": "B",
+        "result": "W 15-1"
+      },
+      "worstGame": {
+        "gamePk": 824582,
+        "gameDate": "2026-06-26",
+        "opponentAbbrev": "CWS",
+        "score": 26.8,
+        "grade": "F",
+        "result": "L 1-22"
+      },
+      "recentForm": [
+        39.2,
+        42.5,
+        48.1,
+        48.4,
+        51.4,
+        53.2,
+        42.2,
+        48.2,
+        42.2,
+        52.2
+      ]
+    },
+    {
+      "teamId": 137,
+      "teamAbbrev": "SF",
+      "teamName": "San Francisco Giants",
+      "games": 161,
+      "wins": 64,
+      "losses": 97,
+      "avgOverall": 48.6,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.3,
+        "pitching": 48.3,
+        "discipline": 47.7,
+        "defense": 49.4,
+        "baserunning": 47.4,
+        "clutch": 54.8
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 103,
+        "D": 51,
+        "F": 3
+      },
+      "bestGame": {
+        "gamePk": 824673,
+        "gameDate": "2026-06-05",
+        "opponentAbbrev": "CHC",
+        "score": 67.5,
+        "grade": "B",
+        "result": "W 18-3"
+      },
+      "worstGame": {
+        "gamePk": 823202,
+        "gameDate": "2026-07-08",
+        "opponentAbbrev": "TOR",
+        "score": 24.7,
+        "grade": "F",
+        "result": "L 0-10"
+      },
+      "recentForm": [
+        50.1,
+        35.2,
+        40.9,
+        39.9,
+        55.7,
+        48.7,
+        40.8,
+        37.7,
+        51,
+        39.1
+      ]
+    },
+    {
+      "teamId": 108,
+      "teamAbbrev": "LAA",
+      "teamName": "Los Angeles Angels",
+      "games": 162,
+      "wins": 62,
+      "losses": 100,
+      "avgOverall": 48.5,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 46.3,
+        "pitching": 50.1,
+        "discipline": 46,
+        "defense": 49,
+        "baserunning": 47.6,
+        "clutch": 53.8
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 101,
+        "D": 57,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 822880,
+        "gameDate": "2026-07-08",
+        "opponentAbbrev": "TEX",
+        "score": 69.2,
+        "grade": "B",
+        "result": "W 13-1"
+      },
+      "worstGame": {
+        "gamePk": 822820,
+        "gameDate": "2026-05-09",
+        "opponentAbbrev": "TOR",
+        "score": 30.2,
+        "grade": "D",
+        "result": "L 1-14"
+      },
+      "recentForm": [
+        51.1,
+        42,
+        54.4,
+        34.1,
+        47.6,
+        43.5,
+        49.7,
+        53.8,
+        36.8,
+        41.9
+      ]
+    },
+    {
+      "teamId": 113,
+      "teamAbbrev": "CIN",
+      "teamName": "Cincinnati Reds",
+      "games": 161,
+      "wins": 75,
+      "losses": 86,
+      "avgOverall": 48.3,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.5,
+        "pitching": 46.8,
+        "discipline": 50.2,
+        "defense": 49.1,
+        "baserunning": 47.4,
+        "clutch": 52.4
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 3,
+        "C": 103,
+        "D": 53,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 824517,
+        "gameDate": "2026-05-14",
+        "opponentAbbrev": "WSH",
+        "score": 70.1,
+        "grade": "B",
+        "result": "W 15-1"
+      },
+      "worstGame": {
+        "gamePk": 823736,
+        "gameDate": "2026-09-11",
+        "opponentAbbrev": "MIL",
+        "score": 21.3,
+        "grade": "F",
+        "result": "L 0-20"
+      },
+      "recentForm": [
+        41.6,
+        48.7,
+        40.9,
+        38.9,
+        56.3,
+        44.1,
+        49.1,
+        46.8,
+        53.9,
+        45.7
+      ]
+    },
+    {
+      "teamId": 133,
+      "teamAbbrev": "ATH",
+      "teamName": "Athletics",
+      "games": 162,
+      "wins": 64,
+      "losses": 98,
+      "avgOverall": 48.1,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.6,
+        "pitching": 45.4,
+        "discipline": 48,
+        "defense": 48.8,
+        "baserunning": 47,
+        "clutch": 54.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 102,
+        "D": 54,
+        "F": 4
+      },
+      "bestGame": {
+        "gamePk": 824979,
+        "gameDate": "2026-07-18",
+        "opponentAbbrev": "WSH",
+        "score": 72,
+        "grade": "B",
+        "result": "W 15-1"
+      },
+      "worstGame": {
+        "gamePk": 824955,
+        "gameDate": "2026-09-12",
+        "opponentAbbrev": "SEA",
+        "score": 23.9,
+        "grade": "F",
+        "result": "L 1-19"
+      },
+      "recentForm": [
+        36.3,
+        43.7,
+        44.4,
+        43.7,
+        60.8,
+        57,
+        48.9,
+        50,
+        30.3,
+        33.2
+      ]
+    },
+    {
+      "teamId": 115,
+      "teamAbbrev": "COL",
+      "teamName": "Colorado Rockies",
+      "games": 162,
+      "wins": 58,
+      "losses": 104,
+      "avgOverall": 47.4,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.9,
+        "pitching": 43.4,
+        "discipline": 44.6,
+        "defense": 47.1,
+        "baserunning": 47.1,
+        "clutch": 56.1
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 3,
+        "C": 93,
+        "D": 66,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 822692,
+        "gameDate": "2026-08-26",
+        "opponentAbbrev": "WSH",
+        "score": 68.3,
+        "grade": "B",
+        "result": "W 13-1"
+      },
+      "worstGame": {
+        "gamePk": 824356,
+        "gameDate": "2026-05-19",
+        "opponentAbbrev": "TEX",
+        "score": 30.9,
+        "grade": "D",
+        "result": "L 0-10"
+      },
+      "recentForm": [
+        41.6,
+        51.6,
+        50.4,
+        49.4,
+        35.8,
+        46.7,
+        51.2,
+        38,
+        55.8,
+        42.9
+      ]
+    }
+  ],
+  "topGames": [
+    {
+      "gamePk": 824575,
+      "gameDate": "2026-07-10",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 145,
+      "homeAbbrev": "CWS",
+      "awayRuns": 1,
+      "homeRuns": 14,
+      "awayOverall": 29.5,
+      "awayGrade": "F",
+      "homeOverall": 78.8,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 32.9,
+        "pitching": 22.2,
+        "discipline": 41.8,
+        "defense": 28.7,
+        "baserunning": 45,
+        "clutch": 15.9
+      },
+      "homeCats": {
+        "offense": 93.9,
+        "pitching": 67.5,
+        "discipline": 71.5,
+        "defense": 69.7,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 823749,
+      "gameDate": "2026-08-18",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 0,
+      "homeRuns": 22,
+      "awayOverall": 23.5,
+      "awayGrade": "F",
+      "homeOverall": 76.5,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 32.4,
+        "pitching": 9.7,
+        "discipline": 48,
+        "defense": 6.3,
+        "baserunning": 28.6,
+        "clutch": 15.9
+      },
+      "homeCats": {
+        "offense": 92.7,
+        "pitching": 66,
+        "discipline": 66.2,
+        "defense": 54.8,
+        "baserunning": 72.9,
+        "clutch": 97.9
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 822740,
+      "gameDate": "2026-05-06",
+      "awayId": 142,
+      "awayAbbrev": "MIN",
+      "homeId": 120,
+      "homeAbbrev": "WSH",
+      "awayRuns": 2,
+      "homeRuns": 15,
+      "awayOverall": 29.1,
+      "awayGrade": "F",
+      "homeOverall": 76.4,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 30.5,
+        "pitching": 14.1,
+        "discipline": 43.4,
+        "defense": 45.4,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "homeCats": {
+        "offense": 98.3,
+        "pitching": 60.3,
+        "discipline": 65,
+        "defense": 54.3,
+        "baserunning": 72.9,
+        "clutch": 99.6
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 824582,
+      "gameDate": "2026-06-26",
+      "awayId": 118,
+      "awayAbbrev": "KC",
+      "homeId": 145,
+      "homeAbbrev": "CWS",
+      "awayRuns": 1,
+      "homeRuns": 22,
+      "awayOverall": 26.8,
+      "awayGrade": "F",
+      "homeOverall": 76,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 33.6,
+        "pitching": 8.9,
+        "discipline": 42,
+        "defense": 30.6,
+        "baserunning": 45,
+        "clutch": 24
+      },
+      "homeCats": {
+        "offense": 99.3,
+        "pitching": 66.6,
+        "discipline": 55.6,
+        "defense": 66.6,
+        "baserunning": 45,
+        "clutch": 89.5
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 823736,
+      "gameDate": "2026-09-11",
+      "awayId": 113,
+      "awayAbbrev": "CIN",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 0,
+      "homeRuns": 20,
+      "awayOverall": 21.3,
+      "awayGrade": "F",
+      "homeOverall": 75.4,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 19.6,
+        "pitching": 10.6,
+        "discipline": 39.8,
+        "defense": 16.5,
+        "baserunning": 45,
+        "clutch": 23.5
+      },
+      "homeCats": {
+        "offense": 97.4,
+        "pitching": 69.5,
+        "discipline": 62.6,
+        "defense": 53.2,
+        "baserunning": 45,
+        "clutch": 83.8
+      },
+      "competitiveness": 9
+    },
+    {
+      "gamePk": 823502,
+      "gameDate": "2026-08-30",
+      "awayId": 111,
+      "awayAbbrev": "BOS",
+      "homeId": 147,
+      "homeAbbrev": "NYY",
+      "awayRuns": 1,
+      "homeRuns": 16,
+      "awayOverall": 28.3,
+      "awayGrade": "F",
+      "homeOverall": 75.3,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 35.8,
+        "pitching": 5.1,
+        "discipline": 44.8,
+        "defense": 43.6,
+        "baserunning": 45,
+        "clutch": 26.8
+      },
+      "homeCats": {
+        "offense": 93.6,
+        "pitching": 61.9,
+        "discipline": 65.2,
+        "defense": 65.7,
+        "baserunning": 47.1,
+        "clutch": 99.6
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824901,
+      "gameDate": "2026-07-17",
+      "awayId": 140,
+      "awayAbbrev": "TEX",
+      "homeId": 144,
+      "homeAbbrev": "ATL",
+      "awayRuns": 1,
+      "homeRuns": 15,
+      "awayOverall": 28.4,
+      "awayGrade": "F",
+      "homeOverall": 75.1,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 30.2,
+        "pitching": 11.4,
+        "discipline": 43.9,
+        "defense": 43.2,
+        "baserunning": 45,
+        "clutch": 27.3
+      },
+      "homeCats": {
+        "offense": 95.2,
+        "pitching": 65.5,
+        "discipline": 62.5,
+        "defense": 57.5,
+        "baserunning": 45,
+        "clutch": 94.8
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824955,
+      "gameDate": "2026-09-12",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 133,
+      "homeAbbrev": "ATH",
+      "awayRuns": 19,
+      "homeRuns": 1,
+      "awayOverall": 74.7,
+      "awayGrade": "B",
+      "homeOverall": 23.9,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 99,
+        "pitching": 61.2,
+        "discipline": 62.9,
+        "defense": 49.2,
+        "baserunning": 45,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 27.7,
+        "pitching": 6.3,
+        "discipline": 32.4,
+        "defense": 42.1,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824106,
+      "gameDate": "2026-05-26",
+      "awayId": 147,
+      "awayAbbrev": "NYY",
+      "homeId": 118,
+      "homeAbbrev": "KC",
+      "awayRuns": 15,
+      "homeRuns": 1,
+      "awayOverall": 74.6,
+      "awayGrade": "B",
+      "homeOverall": 29.9,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 99.9,
+        "pitching": 59.3,
+        "discipline": 67,
+        "defense": 58.1,
+        "baserunning": 45,
+        "clutch": 87
+      },
+      "homeCats": {
+        "offense": 36.9,
+        "pitching": 7,
+        "discipline": 47.6,
+        "defense": 38.9,
+        "baserunning": 45,
+        "clutch": 34.9
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824727,
+      "gameDate": "2026-08-07",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 111,
+      "homeAbbrev": "BOS",
+      "awayRuns": 1,
+      "homeRuns": 13,
+      "awayOverall": 25.7,
+      "awayGrade": "F",
+      "homeOverall": 74,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 24,
+        "pitching": 21.3,
+        "discipline": 31.2,
+        "defense": 19.7,
+        "baserunning": 45,
+        "clutch": 32.3
+      },
+      "homeCats": {
+        "offense": 83.8,
+        "pitching": 80.4,
+        "discipline": 55.5,
+        "defense": 65.8,
+        "baserunning": 45,
+        "clutch": 75.8
+      },
+      "competitiveness": 6
+    },
+    {
+      "gamePk": 823829,
+      "gameDate": "2026-08-13",
+      "awayId": 134,
+      "awayAbbrev": "PIT",
+      "homeId": 146,
+      "homeAbbrev": "MIA",
+      "awayRuns": 13,
+      "homeRuns": 1,
+      "awayOverall": 73.7,
+      "awayGrade": "B",
+      "homeOverall": 29,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 83.7,
+        "pitching": 69.1,
+        "discipline": 59.7,
+        "defense": 64.2,
+        "baserunning": 54.3,
+        "clutch": 97.6
+      },
+      "homeCats": {
+        "offense": 28.4,
+        "pitching": 21.6,
+        "discipline": 54.7,
+        "defense": 43.3,
+        "baserunning": 28.6,
+        "clutch": 0
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 823597,
+      "gameDate": "2026-07-27",
+      "awayId": 144,
+      "awayAbbrev": "ATL",
+      "homeId": 121,
+      "homeAbbrev": "NYM",
+      "awayRuns": 3,
+      "homeRuns": 14,
+      "awayOverall": 31.5,
+      "awayGrade": "D",
+      "homeOverall": 73.6,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 37.7,
+        "pitching": 13.9,
+        "discipline": 51.8,
+        "defense": 36.2,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "homeCats": {
+        "offense": 89.9,
+        "pitching": 59.1,
+        "discipline": 63.6,
+        "defense": 68.7,
+        "baserunning": 54.3,
+        "clutch": 97.6
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 824243,
+      "gameDate": "2026-07-28",
+      "awayId": 110,
+      "awayAbbrev": "BAL",
+      "homeId": 116,
+      "homeAbbrev": "DET",
+      "awayRuns": 0,
+      "homeRuns": 14,
+      "awayOverall": 25.2,
+      "awayGrade": "F",
+      "homeOverall": 73.3,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 22.2,
+        "pitching": 16.3,
+        "discipline": 45.7,
+        "defense": 31.1,
+        "baserunning": 45,
+        "clutch": 14.6
+      },
+      "homeCats": {
+        "offense": 91.5,
+        "pitching": 67.3,
+        "discipline": 51.2,
+        "defense": 71.4,
+        "baserunning": 45,
+        "clutch": 85.9
+      },
+      "competitiveness": 12
+    },
+    {
+      "gamePk": 823900,
+      "gameDate": "2026-09-09",
+      "awayId": 113,
+      "awayAbbrev": "CIN",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 1,
+      "homeRuns": 14,
+      "awayOverall": 29.9,
+      "awayGrade": "F",
+      "homeOverall": 73,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 32.2,
+        "pitching": 18.8,
+        "discipline": 35.5,
+        "defense": 47,
+        "baserunning": 45,
+        "clutch": 23.5
+      },
+      "homeCats": {
+        "offense": 91.5,
+        "pitching": 68.8,
+        "discipline": 67.6,
+        "defense": 52,
+        "baserunning": 45,
+        "clutch": 72.7
+      },
+      "competitiveness": 9
+    },
+    {
+      "gamePk": 824981,
+      "gameDate": "2026-07-17",
+      "awayId": 120,
+      "awayAbbrev": "WSH",
+      "homeId": 133,
+      "homeAbbrev": "ATH",
+      "awayRuns": 23,
+      "homeRuns": 4,
+      "awayOverall": 72.8,
+      "awayGrade": "B",
+      "homeOverall": 35.2,
+      "homeGrade": "D",
+      "awayCats": {
+        "offense": 97.3,
+        "pitching": 57.9,
+        "discipline": 58.4,
+        "defense": 42.8,
+        "baserunning": 63.6,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 54,
+        "pitching": 16.1,
+        "discipline": 47.9,
+        "defense": 23.9,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824635,
+      "gameDate": "2026-08-31",
+      "awayId": 158,
+      "awayAbbrev": "MIL",
+      "homeId": 112,
+      "homeAbbrev": "CHC",
+      "awayRuns": 3,
+      "homeRuns": 17,
+      "awayOverall": 31.3,
+      "awayGrade": "D",
+      "homeOverall": 72.7,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 49.2,
+        "pitching": 1.2,
+        "discipline": 47.1,
+        "defense": 41.1,
+        "baserunning": 28.6,
+        "clutch": 36.2
+      },
+      "homeCats": {
+        "offense": 100,
+        "pitching": 57.2,
+        "discipline": 62.2,
+        "defense": 55.7,
+        "baserunning": 45,
+        "clutch": 83.7
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824086,
+      "gameDate": "2026-07-19",
+      "awayId": 135,
+      "awayAbbrev": "SD",
+      "homeId": 118,
+      "homeAbbrev": "KC",
+      "awayRuns": 19,
+      "homeRuns": 2,
+      "awayOverall": 72.5,
+      "awayGrade": "B",
+      "homeOverall": 31.6,
+      "homeGrade": "D",
+      "awayCats": {
+        "offense": 93.7,
+        "pitching": 55.4,
+        "discipline": 62,
+        "defense": 54.3,
+        "baserunning": 63.6,
+        "clutch": 98.4
+      },
+      "homeCats": {
+        "offense": 44.5,
+        "pitching": 8.9,
+        "discipline": 46.1,
+        "defense": 36,
+        "baserunning": 54.3,
+        "clutch": 23.7
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 822961,
+      "gameDate": "2026-06-25",
+      "awayId": 118,
+      "awayAbbrev": "KC",
+      "homeId": 139,
+      "homeAbbrev": "TB",
+      "awayRuns": 2,
+      "homeRuns": 13,
+      "awayOverall": 27.8,
+      "awayGrade": "F",
+      "homeOverall": 72.4,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 27.1,
+        "pitching": 18,
+        "discipline": 40,
+        "defense": 45.7,
+        "baserunning": 45,
+        "clutch": 14.6
+      },
+      "homeCats": {
+        "offense": 87.3,
+        "pitching": 65.7,
+        "discipline": 56.4,
+        "defense": 71.7,
+        "baserunning": 54.3,
+        "clutch": 81.4
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824851,
+      "gameDate": "2026-04-25",
+      "awayId": 111,
+      "awayAbbrev": "BOS",
+      "homeId": 110,
+      "homeAbbrev": "BAL",
+      "awayRuns": 17,
+      "homeRuns": 1,
+      "awayOverall": 72.3,
+      "awayGrade": "B",
+      "homeOverall": 27.4,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 91.1,
+        "pitching": 64.2,
+        "discipline": 56.4,
+        "defense": 49.2,
+        "baserunning": 47.1,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 31.4,
+        "pitching": 14.8,
+        "discipline": 54.5,
+        "defense": 13.8,
+        "baserunning": 45,
+        "clutch": 17.5
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 823755,
+      "gameDate": "2026-07-26",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 2,
+      "homeRuns": 11,
+      "awayOverall": 32.1,
+      "awayGrade": "D",
+      "homeOverall": 72.3,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 36.8,
+        "pitching": 25.2,
+        "discipline": 27.8,
+        "defense": 38.9,
+        "baserunning": 45,
+        "clutch": 32.3
+      },
+      "homeCats": {
+        "offense": 89.1,
+        "pitching": 69.5,
+        "discipline": 61.6,
+        "defense": 57.5,
+        "baserunning": 54.3,
+        "clutch": 70.4
+      },
+      "competitiveness": 12
+    }
+  ],
+  "bottomGames": [
+    {
+      "gamePk": 823736,
+      "gameDate": "2026-09-11",
+      "awayId": 113,
+      "awayAbbrev": "CIN",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 0,
+      "homeRuns": 20,
+      "awayOverall": 21.3,
+      "awayGrade": "F",
+      "homeOverall": 75.4,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 19.6,
+        "pitching": 10.6,
+        "discipline": 39.8,
+        "defense": 16.5,
+        "baserunning": 45,
+        "clutch": 23.5
+      },
+      "homeCats": {
+        "offense": 97.4,
+        "pitching": 69.5,
+        "discipline": 62.6,
+        "defense": 53.2,
+        "baserunning": 45,
+        "clutch": 83.8
+      },
+      "competitiveness": 9
+    },
+    {
+      "gamePk": 823749,
+      "gameDate": "2026-08-18",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 0,
+      "homeRuns": 22,
+      "awayOverall": 23.5,
+      "awayGrade": "F",
+      "homeOverall": 76.5,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 32.4,
+        "pitching": 9.7,
+        "discipline": 48,
+        "defense": 6.3,
+        "baserunning": 28.6,
+        "clutch": 15.9
+      },
+      "homeCats": {
+        "offense": 92.7,
+        "pitching": 66,
+        "discipline": 66.2,
+        "defense": 54.8,
+        "baserunning": 72.9,
+        "clutch": 97.9
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824955,
+      "gameDate": "2026-09-12",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 133,
+      "homeAbbrev": "ATH",
+      "awayRuns": 19,
+      "homeRuns": 1,
+      "awayOverall": 74.7,
+      "awayGrade": "B",
+      "homeOverall": 23.9,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 99,
+        "pitching": 61.2,
+        "discipline": 62.9,
+        "defense": 49.2,
+        "baserunning": 45,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 27.7,
+        "pitching": 6.3,
+        "discipline": 32.4,
+        "defense": 42.1,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 823202,
+      "gameDate": "2026-07-08",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 137,
+      "homeAbbrev": "SF",
+      "awayRuns": 10,
+      "homeRuns": 0,
+      "awayOverall": 66.2,
+      "awayGrade": "B",
+      "homeOverall": 24.7,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 64.7,
+        "pitching": 73.7,
+        "discipline": 48.7,
+        "defense": 67.5,
+        "baserunning": 54.3,
+        "clutch": 79.1
+      },
+      "homeCats": {
+        "offense": 19.3,
+        "pitching": 26.5,
+        "discipline": 37.8,
+        "defense": 24.3,
+        "baserunning": 45,
+        "clutch": 5.8
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824243,
+      "gameDate": "2026-07-28",
+      "awayId": 110,
+      "awayAbbrev": "BAL",
+      "homeId": 116,
+      "homeAbbrev": "DET",
+      "awayRuns": 0,
+      "homeRuns": 14,
+      "awayOverall": 25.2,
+      "awayGrade": "F",
+      "homeOverall": 73.3,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 22.2,
+        "pitching": 16.3,
+        "discipline": 45.7,
+        "defense": 31.1,
+        "baserunning": 45,
+        "clutch": 14.6
+      },
+      "homeCats": {
+        "offense": 91.5,
+        "pitching": 67.3,
+        "discipline": 51.2,
+        "defense": 71.4,
+        "baserunning": 45,
+        "clutch": 85.9
+      },
+      "competitiveness": 12
+    },
+    {
+      "gamePk": 824727,
+      "gameDate": "2026-08-07",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 111,
+      "homeAbbrev": "BOS",
+      "awayRuns": 1,
+      "homeRuns": 13,
+      "awayOverall": 25.7,
+      "awayGrade": "F",
+      "homeOverall": 74,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 24,
+        "pitching": 21.3,
+        "discipline": 31.2,
+        "defense": 19.7,
+        "baserunning": 45,
+        "clutch": 32.3
+      },
+      "homeCats": {
+        "offense": 83.8,
+        "pitching": 80.4,
+        "discipline": 55.5,
+        "defense": 65.8,
+        "baserunning": 45,
+        "clutch": 75.8
+      },
+      "competitiveness": 6
+    },
+    {
+      "gamePk": 824582,
+      "gameDate": "2026-06-26",
+      "awayId": 118,
+      "awayAbbrev": "KC",
+      "homeId": 145,
+      "homeAbbrev": "CWS",
+      "awayRuns": 1,
+      "homeRuns": 22,
+      "awayOverall": 26.8,
+      "awayGrade": "F",
+      "homeOverall": 76,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 33.6,
+        "pitching": 8.9,
+        "discipline": 42,
+        "defense": 30.6,
+        "baserunning": 45,
+        "clutch": 24
+      },
+      "homeCats": {
+        "offense": 99.3,
+        "pitching": 66.6,
+        "discipline": 55.6,
+        "defense": 66.6,
+        "baserunning": 45,
+        "clutch": 89.5
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824851,
+      "gameDate": "2026-04-25",
+      "awayId": 111,
+      "awayAbbrev": "BOS",
+      "homeId": 110,
+      "homeAbbrev": "BAL",
+      "awayRuns": 17,
+      "homeRuns": 1,
+      "awayOverall": 72.3,
+      "awayGrade": "B",
+      "homeOverall": 27.4,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 91.1,
+        "pitching": 64.2,
+        "discipline": 56.4,
+        "defense": 49.2,
+        "baserunning": 47.1,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 31.4,
+        "pitching": 14.8,
+        "discipline": 54.5,
+        "defense": 13.8,
+        "baserunning": 45,
+        "clutch": 17.5
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 822961,
+      "gameDate": "2026-06-25",
+      "awayId": 118,
+      "awayAbbrev": "KC",
+      "homeId": 139,
+      "homeAbbrev": "TB",
+      "awayRuns": 2,
+      "homeRuns": 13,
+      "awayOverall": 27.8,
+      "awayGrade": "F",
+      "homeOverall": 72.4,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 27.1,
+        "pitching": 18,
+        "discipline": 40,
+        "defense": 45.7,
+        "baserunning": 45,
+        "clutch": 14.6
+      },
+      "homeCats": {
+        "offense": 87.3,
+        "pitching": 65.7,
+        "discipline": 56.4,
+        "defense": 71.7,
+        "baserunning": 54.3,
+        "clutch": 81.4
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824975,
+      "gameDate": "2026-07-31",
+      "awayId": 116,
+      "awayAbbrev": "DET",
+      "homeId": 133,
+      "homeAbbrev": "ATH",
+      "awayRuns": 13,
+      "homeRuns": 1,
+      "awayOverall": 68.9,
+      "awayGrade": "B",
+      "homeOverall": 27.9,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 81.4,
+        "pitching": 63.4,
+        "discipline": 49.4,
+        "defense": 62,
+        "baserunning": 54.3,
+        "clutch": 91.8
+      },
+      "homeCats": {
+        "offense": 29.2,
+        "pitching": 19.9,
+        "discipline": 38.6,
+        "defense": 41.7,
+        "baserunning": 28.6,
+        "clutch": 17.5
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 823502,
+      "gameDate": "2026-08-30",
+      "awayId": 111,
+      "awayAbbrev": "BOS",
+      "homeId": 147,
+      "homeAbbrev": "NYY",
+      "awayRuns": 1,
+      "homeRuns": 16,
+      "awayOverall": 28.3,
+      "awayGrade": "F",
+      "homeOverall": 75.3,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 35.8,
+        "pitching": 5.1,
+        "discipline": 44.8,
+        "defense": 43.6,
+        "baserunning": 45,
+        "clutch": 26.8
+      },
+      "homeCats": {
+        "offense": 93.6,
+        "pitching": 61.9,
+        "discipline": 65.2,
+        "defense": 65.7,
+        "baserunning": 47.1,
+        "clutch": 99.6
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824901,
+      "gameDate": "2026-07-17",
+      "awayId": 140,
+      "awayAbbrev": "TEX",
+      "homeId": 144,
+      "homeAbbrev": "ATL",
+      "awayRuns": 1,
+      "homeRuns": 15,
+      "awayOverall": 28.4,
+      "awayGrade": "F",
+      "homeOverall": 75.1,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 30.2,
+        "pitching": 11.4,
+        "discipline": 43.9,
+        "defense": 43.2,
+        "baserunning": 45,
+        "clutch": 27.3
+      },
+      "homeCats": {
+        "offense": 95.2,
+        "pitching": 65.5,
+        "discipline": 62.5,
+        "defense": 57.5,
+        "baserunning": 45,
+        "clutch": 94.8
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 824663,
+      "gameDate": "2026-06-19",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 112,
+      "homeAbbrev": "CHC",
+      "awayRuns": 2,
+      "homeRuns": 16,
+      "awayOverall": 28.6,
+      "awayGrade": "F",
+      "homeOverall": 70.5,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 36.9,
+        "pitching": 10.9,
+        "discipline": 42.5,
+        "defense": 21.2,
+        "baserunning": 45,
+        "clutch": 34.9
+      },
+      "homeCats": {
+        "offense": 85.2,
+        "pitching": 60.9,
+        "discipline": 52,
+        "defense": 59.9,
+        "baserunning": 82.1,
+        "clutch": 87.4
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 823829,
+      "gameDate": "2026-08-13",
+      "awayId": 134,
+      "awayAbbrev": "PIT",
+      "homeId": 146,
+      "homeAbbrev": "MIA",
+      "awayRuns": 13,
+      "homeRuns": 1,
+      "awayOverall": 73.7,
+      "awayGrade": "B",
+      "homeOverall": 29,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 83.7,
+        "pitching": 69.1,
+        "discipline": 59.7,
+        "defense": 64.2,
+        "baserunning": 54.3,
+        "clutch": 97.6
+      },
+      "homeCats": {
+        "offense": 28.4,
+        "pitching": 21.6,
+        "discipline": 54.7,
+        "defense": 43.3,
+        "baserunning": 28.6,
+        "clutch": 0
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 822740,
+      "gameDate": "2026-05-06",
+      "awayId": 142,
+      "awayAbbrev": "MIN",
+      "homeId": 120,
+      "homeAbbrev": "WSH",
+      "awayRuns": 2,
+      "homeRuns": 15,
+      "awayOverall": 29.1,
+      "awayGrade": "F",
+      "homeOverall": 76.4,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 30.5,
+        "pitching": 14.1,
+        "discipline": 43.4,
+        "defense": 45.4,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "homeCats": {
+        "offense": 98.3,
+        "pitching": 60.3,
+        "discipline": 65,
+        "defense": 54.3,
+        "baserunning": 72.9,
+        "clutch": 99.6
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 824517,
+      "gameDate": "2026-05-14",
+      "awayId": 120,
+      "awayAbbrev": "WSH",
+      "homeId": 113,
+      "homeAbbrev": "CIN",
+      "awayRuns": 1,
+      "homeRuns": 15,
+      "awayOverall": 29.1,
+      "awayGrade": "F",
+      "homeOverall": 70.1,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 30.4,
+        "pitching": 17,
+        "discipline": 39.2,
+        "defense": 47,
+        "baserunning": 37.9,
+        "clutch": 24
+      },
+      "homeCats": {
+        "offense": 92.7,
+        "pitching": 67.4,
+        "discipline": 51.6,
+        "defense": 31,
+        "baserunning": 45,
+        "clutch": 90.1
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 823781,
+      "gameDate": "2026-06-01",
+      "awayId": 137,
+      "awayAbbrev": "SF",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 2,
+      "homeRuns": 16,
+      "awayOverall": 29.2,
+      "awayGrade": "F",
+      "homeOverall": 72.2,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 41.6,
+        "pitching": 12.7,
+        "discipline": 49.5,
+        "defense": 32.7,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 92.4,
+        "pitching": 58.2,
+        "discipline": 60.2,
+        "defense": 62.4,
+        "baserunning": 45,
+        "clutch": 94.8
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 824265,
+      "gameDate": "2026-06-11",
+      "awayId": 142,
+      "awayAbbrev": "MIN",
+      "homeId": 116,
+      "homeAbbrev": "DET",
+      "awayRuns": 0,
+      "homeRuns": 11,
+      "awayOverall": 29.3,
+      "awayGrade": "F",
+      "homeOverall": 70.4,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 23.6,
+        "pitching": 18.8,
+        "discipline": 41.2,
+        "defense": 51.8,
+        "baserunning": 45,
+        "clutch": 30
+      },
+      "homeCats": {
+        "offense": 87.1,
+        "pitching": 66.2,
+        "discipline": 57.5,
+        "defense": 57.5,
+        "baserunning": 54.3,
+        "clutch": 73.5
+      },
+      "competitiveness": 12
+    },
+    {
+      "gamePk": 823118,
+      "gameDate": "2026-07-04",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 136,
+      "homeAbbrev": "SEA",
+      "awayRuns": 0,
+      "homeRuns": 11,
+      "awayOverall": 29.3,
+      "awayGrade": "F",
+      "homeOverall": 66.9,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 14.7,
+        "pitching": 30.5,
+        "discipline": 31.1,
+        "defense": 38.2,
+        "baserunning": 45,
+        "clutch": 50
+      },
+      "homeCats": {
+        "offense": 75.4,
+        "pitching": 74.8,
+        "discipline": 42.4,
+        "defense": 68.2,
+        "baserunning": 45,
+        "clutch": 64.2
+      },
+      "competitiveness": 0
+    },
+    {
+      "gamePk": 824575,
+      "gameDate": "2026-07-10",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 145,
+      "homeAbbrev": "CWS",
+      "awayRuns": 1,
+      "homeRuns": 14,
+      "awayOverall": 29.5,
+      "awayGrade": "F",
+      "homeOverall": 78.8,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 32.9,
+        "pitching": 22.2,
+        "discipline": 41.8,
+        "defense": 28.7,
+        "baserunning": 45,
+        "clutch": 15.9
+      },
+      "homeCats": {
+        "offense": 93.9,
+        "pitching": 67.5,
+        "discipline": 71.5,
+        "defense": 69.7,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "competitiveness": 15
+    }
+  ],
+  "mostCompetitiveGames": [
+    {
+      "gamePk": 822838,
+      "gameDate": "2026-03-28",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 141,
+      "homeAbbrev": "TOR",
+      "awayRuns": 7,
+      "homeRuns": 8,
+      "awayOverall": 45.1,
+      "awayGrade": "C",
+      "homeOverall": 56,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 49.9,
+        "pitching": 34.1,
+        "discipline": 35.5,
+        "defense": 49.5,
+        "baserunning": 72.9,
+        "clutch": 59.5
+      },
+      "homeCats": {
+        "offense": 60.3,
+        "pitching": 54.1,
+        "discipline": 44.1,
+        "defense": 56.7,
+        "baserunning": 54.3,
+        "clutch": 67
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 823082,
+      "gameDate": "2026-03-28",
+      "awayId": 139,
+      "awayAbbrev": "TB",
+      "homeId": 138,
+      "homeAbbrev": "STL",
+      "awayRuns": 5,
+      "homeRuns": 6,
+      "awayOverall": 47.6,
+      "awayGrade": "C",
+      "homeOverall": 49.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 38.7,
+        "pitching": 51.8,
+        "discipline": 50.8,
+        "defense": 45.1,
+        "baserunning": 28.6,
+        "clutch": 69.4
+      },
+      "homeCats": {
+        "offense": 43.4,
+        "pitching": 51.8,
+        "discipline": 52.7,
+        "defense": 43.5,
+        "baserunning": 63.6,
+        "clutch": 57.2
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 823483,
+      "gameDate": "2026-04-01",
+      "awayId": 120,
+      "awayAbbrev": "WSH",
+      "homeId": 143,
+      "homeAbbrev": "PHI",
+      "awayRuns": 5,
+      "homeRuns": 6,
+      "awayOverall": 42.8,
+      "awayGrade": "D",
+      "homeOverall": 57,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 48.9,
+        "pitching": 36.5,
+        "discipline": 47.8,
+        "defense": 34.5,
+        "baserunning": 37.9,
+        "clutch": 46.9
+      },
+      "homeCats": {
+        "offense": 60.9,
+        "pitching": 49.7,
+        "discipline": 53.6,
+        "defense": 52,
+        "baserunning": 54.3,
+        "clutch": 78.2
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824621,
+      "gameDate": "2026-04-03",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 145,
+      "homeAbbrev": "CWS",
+      "awayRuns": 4,
+      "homeRuns": 5,
+      "awayOverall": 46.3,
+      "awayGrade": "C",
+      "homeOverall": 49.2,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 45.1,
+        "pitching": 51.8,
+        "discipline": 42.3,
+        "defense": 26.1,
+        "baserunning": 54.3,
+        "clutch": 56
+      },
+      "homeCats": {
+        "offense": 44.4,
+        "pitching": 57.9,
+        "discipline": 39.1,
+        "defense": 47.9,
+        "baserunning": 56.4,
+        "clutch": 50.8
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 822754,
+      "gameDate": "2026-04-07",
+      "awayId": 138,
+      "awayAbbrev": "STL",
+      "homeId": 120,
+      "homeAbbrev": "WSH",
+      "awayRuns": 7,
+      "homeRuns": 6,
+      "awayOverall": 55.5,
+      "awayGrade": "C",
+      "homeOverall": 47.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 61.7,
+        "pitching": 48,
+        "discipline": 55.6,
+        "defense": 43.1,
+        "baserunning": 47.1,
+        "clutch": 75.4
+      },
+      "homeCats": {
+        "offense": 52.4,
+        "pitching": 36.1,
+        "discipline": 53.1,
+        "defense": 44.7,
+        "baserunning": 91.4,
+        "clutch": 41.3
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 822996,
+      "gameDate": "2026-04-11",
+      "awayId": 147,
+      "awayAbbrev": "NYY",
+      "homeId": 139,
+      "homeAbbrev": "TB",
+      "awayRuns": 4,
+      "homeRuns": 5,
+      "awayOverall": 51.4,
+      "awayGrade": "C",
+      "homeOverall": 48.4,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 49.5,
+        "pitching": 52.4,
+        "discipline": 54.9,
+        "defense": 40,
+        "baserunning": 63.6,
+        "clutch": 53.8
+      },
+      "homeCats": {
+        "offense": 44,
+        "pitching": 48.6,
+        "discipline": 42.5,
+        "defense": 54,
+        "baserunning": 54.3,
+        "clutch": 61.6
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824683,
+      "gameDate": "2026-05-06",
+      "awayId": 113,
+      "awayAbbrev": "CIN",
+      "homeId": 112,
+      "homeAbbrev": "CHC",
+      "awayRuns": 6,
+      "homeRuns": 7,
+      "awayOverall": 48.2,
+      "awayGrade": "C",
+      "homeOverall": 48.5,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 51.8,
+        "pitching": 42.5,
+        "discipline": 47.4,
+        "defense": 57.8,
+        "baserunning": 28.6,
+        "clutch": 55.4
+      },
+      "homeCats": {
+        "offense": 58,
+        "pitching": 42.7,
+        "discipline": 41.4,
+        "defense": 46.7,
+        "baserunning": 54.3,
+        "clutch": 47.2
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824599,
+      "gameDate": "2026-05-17",
+      "awayId": 112,
+      "awayAbbrev": "CHC",
+      "homeId": 145,
+      "homeAbbrev": "CWS",
+      "awayRuns": 8,
+      "homeRuns": 9,
+      "awayOverall": 49.1,
+      "awayGrade": "C",
+      "homeOverall": 52.9,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 60.1,
+        "pitching": 36.6,
+        "discipline": 57,
+        "defense": 36.6,
+        "baserunning": 63.6,
+        "clutch": 46.6
+      },
+      "homeCats": {
+        "offense": 67.6,
+        "pitching": 33.7,
+        "discipline": 54.3,
+        "defense": 48.8,
+        "baserunning": 54.3,
+        "clutch": 68.1
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824922,
+      "gameDate": "2026-05-22",
+      "awayId": 120,
+      "awayAbbrev": "WSH",
+      "homeId": 144,
+      "homeAbbrev": "ATL",
+      "awayRuns": 4,
+      "homeRuns": 5,
+      "awayOverall": 48.3,
+      "awayGrade": "C",
+      "homeOverall": 50.8,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 46.5,
+        "pitching": 48.8,
+        "discipline": 41.2,
+        "defense": 53.6,
+        "baserunning": 72.9,
+        "clutch": 45
+      },
+      "homeCats": {
+        "offense": 44.3,
+        "pitching": 49.4,
+        "discipline": 48.3,
+        "defense": 54.5,
+        "baserunning": 54.3,
+        "clutch": 72.6
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824998,
+      "gameDate": "2026-06-08",
+      "awayId": 158,
+      "awayAbbrev": "MIL",
+      "homeId": 133,
+      "homeAbbrev": "ATH",
+      "awayRuns": 15,
+      "homeRuns": 14,
+      "awayOverall": 56.6,
+      "awayGrade": "C",
+      "homeOverall": 52.6,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 82.7,
+        "pitching": 25.4,
+        "discipline": 55.9,
+        "defense": 45.1,
+        "baserunning": 54.3,
+        "clutch": 85.8
+      },
+      "homeCats": {
+        "offense": 86.3,
+        "pitching": 21.5,
+        "discipline": 60.3,
+        "defense": 42.5,
+        "baserunning": 45,
+        "clutch": 47.3
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824990,
+      "gameDate": "2026-06-19",
+      "awayId": 108,
+      "awayAbbrev": "LAA",
+      "homeId": 133,
+      "homeAbbrev": "ATH",
+      "awayRuns": 11,
+      "homeRuns": 12,
+      "awayOverall": 45.3,
+      "awayGrade": "C",
+      "homeOverall": 58.4,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 78.6,
+        "pitching": 22.9,
+        "discipline": 46.1,
+        "defense": 44.1,
+        "baserunning": 12.1,
+        "clutch": 28.8
+      },
+      "homeCats": {
+        "offense": 82.7,
+        "pitching": 29,
+        "discipline": 53.9,
+        "defense": 56.3,
+        "baserunning": 47.1,
+        "clutch": 87.9
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824260,
+      "gameDate": "2026-06-21",
+      "awayId": 145,
+      "awayAbbrev": "CWS",
+      "homeId": 116,
+      "homeAbbrev": "DET",
+      "awayRuns": 4,
+      "homeRuns": 5,
+      "awayOverall": 42.1,
+      "awayGrade": "D",
+      "homeOverall": 56.1,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 38.3,
+        "pitching": 43.2,
+        "discipline": 42.5,
+        "defense": 45.2,
+        "baserunning": 45,
+        "clutch": 45
+      },
+      "homeCats": {
+        "offense": 54.9,
+        "pitching": 55.3,
+        "discipline": 46.6,
+        "defense": 58.6,
+        "baserunning": 54.3,
+        "clutch": 75.1
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824018,
+      "gameDate": "2026-06-24",
+      "awayId": 110,
+      "awayAbbrev": "BAL",
+      "homeId": 108,
+      "homeAbbrev": "LAA",
+      "awayRuns": 6,
+      "homeRuns": 7,
+      "awayOverall": 46.8,
+      "awayGrade": "C",
+      "homeOverall": 52.5,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 55.9,
+        "pitching": 49.2,
+        "discipline": 48.8,
+        "defense": 12.9,
+        "baserunning": 45,
+        "clutch": 43.9
+      },
+      "homeCats": {
+        "offense": 52.5,
+        "pitching": 46.5,
+        "discipline": 41.4,
+        "defense": 61.6,
+        "baserunning": 45,
+        "clutch": 81.9
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 823688,
+      "gameDate": "2026-06-26",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 142,
+      "homeAbbrev": "MIN",
+      "awayRuns": 8,
+      "homeRuns": 9,
+      "awayOverall": 50.5,
+      "awayGrade": "C",
+      "homeOverall": 52.1,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 66.3,
+        "pitching": 30.5,
+        "discipline": 45.8,
+        "defense": 40.6,
+        "baserunning": 45,
+        "clutch": 82.7
+      },
+      "homeCats": {
+        "offense": 71.2,
+        "pitching": 37.9,
+        "discipline": 53.5,
+        "defense": 50.4,
+        "baserunning": 45,
+        "clutch": 40.9
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824744,
+      "gameDate": "2026-06-28",
+      "awayId": 147,
+      "awayAbbrev": "NYY",
+      "homeId": 111,
+      "homeAbbrev": "BOS",
+      "awayRuns": 4,
+      "homeRuns": 5,
+      "awayOverall": 44.7,
+      "awayGrade": "D",
+      "homeOverall": 50.2,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 29.1,
+        "pitching": 51.5,
+        "discipline": 44.8,
+        "defense": 52,
+        "baserunning": 63.6,
+        "clutch": 54.4
+      },
+      "homeCats": {
+        "offense": 41.6,
+        "pitching": 63.8,
+        "discipline": 35.2,
+        "defense": 44.3,
+        "baserunning": 63.6,
+        "clutch": 57.2
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 823930,
+      "gameDate": "2026-07-06",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 7,
+      "homeRuns": 8,
+      "awayOverall": 48.2,
+      "awayGrade": "C",
+      "homeOverall": 51.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 57.8,
+        "pitching": 37,
+        "discipline": 37.9,
+        "defense": 45.5,
+        "baserunning": 54.3,
+        "clutch": 67.9
+      },
+      "homeCats": {
+        "offense": 57.8,
+        "pitching": 38.9,
+        "discipline": 61,
+        "defense": 61.9,
+        "baserunning": 45,
+        "clutch": 50.6
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824900,
+      "gameDate": "2026-07-06",
+      "awayId": 121,
+      "awayAbbrev": "NYM",
+      "homeId": 144,
+      "homeAbbrev": "ATL",
+      "awayRuns": 7,
+      "homeRuns": 6,
+      "awayOverall": 52.4,
+      "awayGrade": "C",
+      "homeOverall": 51.1,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 61.2,
+        "pitching": 45.3,
+        "discipline": 50.1,
+        "defense": 33.5,
+        "baserunning": 54.3,
+        "clutch": 68.3
+      },
+      "homeCats": {
+        "offense": 61.2,
+        "pitching": 39.9,
+        "discipline": 48,
+        "defense": 57.8,
+        "baserunning": 54.3,
+        "clutch": 50.6
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 823847,
+      "gameDate": "2026-07-07",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 146,
+      "homeAbbrev": "MIA",
+      "awayRuns": 5,
+      "homeRuns": 6,
+      "awayOverall": 46.1,
+      "awayGrade": "C",
+      "homeOverall": 51.1,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 51.4,
+        "pitching": 41.9,
+        "discipline": 48.8,
+        "defense": 39.2,
+        "baserunning": 28.6,
+        "clutch": 54.4
+      },
+      "homeCats": {
+        "offense": 55.4,
+        "pitching": 48.2,
+        "discipline": 51.5,
+        "defense": 44.5,
+        "baserunning": 54.3,
+        "clutch": 51.4
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 824090,
+      "gameDate": "2026-07-17",
+      "awayId": 135,
+      "awayAbbrev": "SD",
+      "homeId": 118,
+      "homeAbbrev": "KC",
+      "awayRuns": 6,
+      "homeRuns": 7,
+      "awayOverall": 48.4,
+      "awayGrade": "C",
+      "homeOverall": 52.2,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 52.5,
+        "pitching": 40.4,
+        "discipline": 65.9,
+        "defense": 30.5,
+        "baserunning": 45,
+        "clutch": 53.9
+      },
+      "homeCats": {
+        "offense": 59.4,
+        "pitching": 43.5,
+        "discipline": 43.5,
+        "defense": 52.1,
+        "baserunning": 63.6,
+        "clutch": 64.2
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 825056,
+      "gameDate": "2026-07-21",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 109,
+      "homeAbbrev": "AZ",
+      "awayRuns": 5,
+      "homeRuns": 6,
+      "awayOverall": 50.8,
+      "awayGrade": "C",
+      "homeOverall": 51.4,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 54.9,
+        "pitching": 42.3,
+        "discipline": 53.7,
+        "defense": 50.7,
+        "baserunning": 45,
+        "clutch": 62.7
+      },
+      "homeCats": {
+        "offense": 51.9,
+        "pitching": 47.6,
+        "discipline": 46.1,
+        "defense": 61.6,
+        "baserunning": 54.3,
+        "clutch": 57.2
+      },
+      "competitiveness": 88
+    }
+  ],
+  "categoryLeaders": {
+    "offense": [
+      {
+        "teamId": 112,
+        "teamAbbrev": "CHC",
+        "teamName": "Chicago Cubs",
+        "avgScore": 52.2
+      },
+      {
+        "teamId": 119,
+        "teamAbbrev": "LAD",
+        "teamName": "Los Angeles Dodgers",
+        "avgScore": 51.5
+      },
+      {
+        "teamId": 120,
+        "teamAbbrev": "WSH",
+        "teamName": "Washington Nationals",
+        "avgScore": 51.3
+      },
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 50.9
+      },
+      {
+        "teamId": 145,
+        "teamAbbrev": "CWS",
+        "teamName": "Chicago White Sox",
+        "avgScore": 50.1
+      }
+    ],
+    "pitching": [
+      {
+        "teamId": 119,
+        "teamAbbrev": "LAD",
+        "teamName": "Los Angeles Dodgers",
+        "avgScore": 54.5
+      },
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 54.2
+      },
+      {
+        "teamId": 147,
+        "teamAbbrev": "NYY",
+        "teamName": "New York Yankees",
+        "avgScore": 53.5
+      },
+      {
+        "teamId": 111,
+        "teamAbbrev": "BOS",
+        "teamName": "Boston Red Sox",
+        "avgScore": 52.7
+      },
+      {
+        "teamId": 114,
+        "teamAbbrev": "CLE",
+        "teamName": "Cleveland Guardians",
+        "avgScore": 52.6
+      }
+    ],
+    "discipline": [
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 52
+      },
+      {
+        "teamId": 119,
+        "teamAbbrev": "LAD",
+        "teamName": "Los Angeles Dodgers",
+        "avgScore": 51.3
+      },
+      {
+        "teamId": 116,
+        "teamAbbrev": "DET",
+        "teamName": "Detroit Tigers",
+        "avgScore": 51
+      },
+      {
+        "teamId": 112,
+        "teamAbbrev": "CHC",
+        "teamName": "Chicago Cubs",
+        "avgScore": 50.8
+      },
+      {
+        "teamId": 110,
+        "teamAbbrev": "BAL",
+        "teamName": "Baltimore Orioles",
+        "avgScore": 50.8
+      }
+    ],
+    "defense": [
+      {
+        "teamId": 112,
+        "teamAbbrev": "CHC",
+        "teamName": "Chicago Cubs",
+        "avgScore": 52.5
+      },
+      {
+        "teamId": 109,
+        "teamAbbrev": "AZ",
+        "teamName": "Arizona Diamondbacks",
+        "avgScore": 52.3
+      },
+      {
+        "teamId": 144,
+        "teamAbbrev": "ATL",
+        "teamName": "Atlanta Braves",
+        "avgScore": 52.2
+      },
+      {
+        "teamId": 135,
+        "teamAbbrev": "SD",
+        "teamName": "San Diego Padres",
+        "avgScore": 51.9
+      },
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 51.5
+      }
+    ],
+    "baserunning": [
+      {
+        "teamId": 120,
+        "teamAbbrev": "WSH",
+        "teamName": "Washington Nationals",
+        "avgScore": 51.2
+      },
+      {
+        "teamId": 135,
+        "teamAbbrev": "SD",
+        "teamName": "San Diego Padres",
+        "avgScore": 50.2
+      },
+      {
+        "teamId": 114,
+        "teamAbbrev": "CLE",
+        "teamName": "Cleveland Guardians",
+        "avgScore": 50.2
+      },
+      {
+        "teamId": 134,
+        "teamAbbrev": "PIT",
+        "teamName": "Pittsburgh Pirates",
+        "avgScore": 49.6
+      },
+      {
+        "teamId": 146,
+        "teamAbbrev": "MIA",
+        "teamName": "Miami Marlins",
+        "avgScore": 49.5
+      }
+    ],
+    "clutch": [
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 59.5
+      },
+      {
+        "teamId": 135,
+        "teamAbbrev": "SD",
+        "teamName": "San Diego Padres",
+        "avgScore": 58.6
+      },
+      {
+        "teamId": 144,
+        "teamAbbrev": "ATL",
+        "teamName": "Atlanta Braves",
+        "avgScore": 58.5
+      },
+      {
+        "teamId": 147,
+        "teamAbbrev": "NYY",
+        "teamName": "New York Yankees",
+        "avgScore": 57.9
+      },
+      {
+        "teamId": 139,
+        "teamAbbrev": "TB",
+        "teamName": "Tampa Bay Rays",
+        "avgScore": 57.9
+      }
+    ]
+  }
+}

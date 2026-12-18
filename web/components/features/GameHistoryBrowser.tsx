@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
+import { SeasonSelector } from "@/components/features/SeasonSelector";
 import { TeamLogo, TeamLogoWithAbbrev } from "@/components/ui/TeamLogo";
+import { DEFAULT_SEASON, defaultDateForSeason, parseSeason } from "@/lib/seasons";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useGamesByDate, useGamesByTeam } from "@/hooks/useGames";
 import {
@@ -150,6 +152,9 @@ export function GameHistoryBrowser({
   const [view, setView] = useState<ViewMode>(initialView);
   const [selectedDate, setSelectedDate] = useState(initialDate ?? today);
   const [selectedTeamId, setSelectedTeamId] = useState<number | null>(initialTeamId);
+  const [season, setSeason] = useState<number>(() =>
+    initialDate ? parseSeason(initialDate.slice(0, 4), DEFAULT_SEASON) : DEFAULT_SEASON,
+  );
 
   const syncUrl = useCallback(
     (next: { date?: string; teamId?: number | null; view?: ViewMode }) => {
@@ -174,7 +179,18 @@ export function GameHistoryBrowser({
 
   const handleDateChange = (date: string) => {
     setSelectedDate(date);
+    const parsedYear = parseSeason(date.slice(0, 4), season);
+    if (parsedYear !== season) setSeason(parsedYear);
     syncUrl({ view: "date", date });
+  };
+
+  const handleSeasonChange = (nextSeason: number) => {
+    setSeason(nextSeason);
+    if (view === "date") {
+      const nextDate = defaultDateForSeason(nextSeason);
+      setSelectedDate(nextDate);
+      syncUrl({ view: "date", date: nextDate });
+    }
   };
 
   const handleTeamChange = (teamId: number | null) => {
@@ -188,7 +204,7 @@ export function GameHistoryBrowser({
   );
 
   const dateQuery = useGamesByDate(selectedDate);
-  const teamQuery = useGamesByTeam(selectedTeamId);
+  const teamQuery = useGamesByTeam(selectedTeamId, season);
 
   const activeQuery = view === "date" ? dateQuery : teamQuery;
 
@@ -234,11 +250,15 @@ export function GameHistoryBrowser({
       <AppNav />
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6">
-        <div className="mb-6">
-          <h1 className="text-xl font-medium text-foreground">Season History</h1>
-          <p className="mt-1 text-sm text-muted">
-            Browse games by date or team, then open any game for full play-by-play replay.
-          </p>
+        <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-medium text-foreground">Season History</h1>
+            <p className="mt-1 text-sm text-muted">
+              Browse 2024–2026 games by date or team, then open any game for full play-by-play
+              replay and performance grades.
+            </p>
+          </div>
+          <SeasonSelector season={season} onChange={handleSeasonChange} />
         </div>
 
         <div className="mb-4 flex flex-wrap items-center gap-2">

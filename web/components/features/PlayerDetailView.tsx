@@ -2,12 +2,15 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
 import { GameHitsSprayChart } from "@/components/features/GameHitsSprayChart";
 import { PlayDetailDialog } from "@/components/features/PlayDetailDialog";
 import { PlayerNerdContributionPanel } from "@/components/features/PlayerNerdContributionPanel";
+import { SeasonSelector } from "@/components/features/SeasonSelector";
+import { DEFAULT_SEASON } from "@/lib/seasons";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { Skeleton } from "@/components/ui/Skeleton";
 import {
@@ -46,7 +49,6 @@ const GameHitsTrajectory3D = dynamic(
   },
 );
 
-const CURRENT_SEASON = new Date().getFullYear();
 const HIT_TYPES: HitType[] = ["Single", "Double", "Triple", "Home Run"];
 
 type ProfileMode = "hitting" | "pitching";
@@ -455,13 +457,25 @@ function BipExplorer({
 
 interface PlayerDetailViewProps {
   playerId: number;
+  initialSeason?: number;
 }
 
-export function PlayerDetailView({ playerId }: PlayerDetailViewProps) {
-  const batting = usePlayerBip(playerId, CURRENT_SEASON);
-  const hittingLine = usePlayerHittingLine(playerId, CURRENT_SEASON);
-  const pitchingBip = usePlayerPitchBip(playerId, CURRENT_SEASON);
-  const pitchingLine = usePlayerPitchingLine(playerId, CURRENT_SEASON);
+export function PlayerDetailView({
+  playerId,
+  initialSeason = DEFAULT_SEASON,
+}: PlayerDetailViewProps) {
+  const router = useRouter();
+  const [season, setSeason] = useState(initialSeason);
+  const batting = usePlayerBip(playerId, season);
+  const hittingLine = usePlayerHittingLine(playerId, season);
+  const pitchingBip = usePlayerPitchBip(playerId, season);
+  const pitchingLine = usePlayerPitchingLine(playerId, season);
+
+  const handleSeasonChange = (nextSeason: number) => {
+    setSeason(nextSeason);
+    setModeReady(false);
+    router.replace(`/players/${playerId}?season=${nextSeason}`, { scroll: false });
+  };
 
   const hasHittingBip = Boolean(batting.data && batting.data.bipCount > 0);
   const hasHittingLine = hittingLine.data?.source === "mlb";
@@ -592,13 +606,16 @@ export function PlayerDetailView({ playerId }: PlayerDetailViewProps) {
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-3 py-4 sm:gap-4 sm:px-4 sm:py-6">
         <div>
-          <Link
-            href="/players"
-            scroll={false}
-            className="text-xs text-muted transition-colors hover:text-foreground"
-          >
-            ← All players
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Link
+              href={`/players?season=${season}`}
+              scroll={false}
+              className="text-xs text-muted transition-colors hover:text-foreground"
+            >
+              ← All players
+            </Link>
+            <SeasonSelector season={season} onChange={handleSeasonChange} />
+          </div>
 
           {isLoading && !activeData && !pitchingLine.data && !hittingLine.data ? (
             <div className="mt-3">
@@ -618,7 +635,7 @@ export function PlayerDetailView({ playerId }: PlayerDetailViewProps) {
                   {displayName}
                 </h1>
                 <p className="mt-0.5 text-[12px] text-muted sm:mt-1 sm:text-sm">
-                  {displayTeamAbbrev ?? "—"} · {CURRENT_SEASON}
+                  {displayTeamAbbrev ?? "—"} · {season}
                   {mode === "pitching"
                     ? ` · ${pitchingBip.data?.bipCount ?? 0} BIP allowed · ${
                         pitchingBip.data?.parks.length ?? 0
@@ -696,7 +713,7 @@ export function PlayerDetailView({ playerId }: PlayerDetailViewProps) {
                 No balls in play allowed indexed for this pitcher yet.
               </p>
             )}
-            <PlayerNerdContributionPanel playerId={playerId} season={CURRENT_SEASON} />
+            <PlayerNerdContributionPanel playerId={playerId} season={season} />
           </>
         ) : hasHitting ? (
           <>
@@ -728,7 +745,7 @@ export function PlayerDetailView({ playerId }: PlayerDetailViewProps) {
                 No balls in play indexed for this batter yet.
               </p>
             )}
-            <PlayerNerdContributionPanel playerId={playerId} season={CURRENT_SEASON} />
+            <PlayerNerdContributionPanel playerId={playerId} season={season} />
           </>
         ) : hasPitching ? (
           <p className="py-6 text-center text-sm text-muted">

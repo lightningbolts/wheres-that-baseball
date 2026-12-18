@@ -37,7 +37,7 @@ export function buildPredictRequest(state: LiveGameState): MlPredictRequest {
     on_third: state.onThird,
     inning_half: state.inningHalf,
     pitch_count: state.atBatPitches.length,
-    batter_hand: "",
+    batter_hand: state.batSide ?? "",
     pitcher_hand: "",
     batter_id: state.batterId ?? 0,
     pitcher_id: state.pitcherId ?? 0,
@@ -53,8 +53,12 @@ export function buildPredictRequest(state: LiveGameState): MlPredictRequest {
 export function oddsStateKey(state: LiveGameState): string {
   const pitchCount = state.atBatPitches.length;
   const last = state.atBatPitches[pitchCount - 1];
+  const season =
+    (state.observedAt ? new Date(state.observedAt).getFullYear() : 0) || new Date().getFullYear();
   return [
     state.batterId ?? 0,
+    state.pitcherId ?? 0,
+    state.batSide ?? "",
     state.balls,
     state.strikes,
     pitchCount,
@@ -66,5 +70,8 @@ export function oddsStateKey(state: LiveGameState): string {
     state.outs,
     state.inning,
     state.inningHalf,
+    state.awayRuns,
+    state.homeRuns,
+    season,
   ].join("-");
 }

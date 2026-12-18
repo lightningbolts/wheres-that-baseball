@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { getSeasonStartDate } from "@/lib/games/format";
 import {
   ACTIVE_CARRYOVER_STATUSES,
   getBrowserTimeZone,
@@ -91,7 +90,14 @@ export function useGamesByDate(date: string): UseGamesByDateResult {
             const data = (await response.json()) as { games?: Game[] };
             return data.games ?? [];
           })()
-        : await fetchGamesFromDb(date);
+        : await (async () => {
+            const dbGames = await fetchGamesFromDb(date).catch(() => []);
+            if (dbGames.length > 0) return dbGames;
+            const res = await fetch(`/api/games/history?date=${encodeURIComponent(date)}`);
+            if (!res.ok) return dbGames;
+            const body = (await res.json()) as { games?: Game[] };
+            return body.games ?? dbGames;
+          })();
 
       if (requestId !== requestIdRef.current) return;
 
@@ -145,7 +151,10 @@ export interface UseGamesByTeamResult {
   refetch: () => Promise<void>;
 }
 
-export function useGamesByTeam(teamId: number | null): UseGamesByTeamResult {
+export function useGamesByTeam(
+  teamId: number | null,
+  season?: number,
+): UseGamesByTeamResult {
   const [games, setGames] = useState<Game[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -161,8 +170,11 @@ export function useGamesByTeam(teamId: number | null): UseGamesByTeamResult {
     setIsLoading(true);
     setError(null);
 
-    const seasonEnd = getLocalCalendarDate();
-    const seasonStart = getSeasonStartDate(seasonEnd);
+    const today = getLocalCalendarDate();
+    const targetSeason = season ?? Number.parseInt(today.slice(0, 4), 10);
+    const isCurrentYear = String(targetSeason) === today.slice(0, 4);
+    const seasonStart = `${targetSeason}-03-01`;
+    const seasonEnd = isCurrentYear ? today : `${targetSeason}-11-15`;
 
     try {
       const supabase = createClient();
@@ -174,20 +186,35 @@ export function useGamesByTeam(teamId: number | null): UseGamesByTeamResult {
         .lte("game_date", seasonEnd)
         .order("game_date", { ascending: false });
 
+      if (!fetchError && data && data.length > 0) {
+        setGames(data as Game[]);
+        return;
+      }
+
+      // Fall back to MLB Stats API schedule for historical seasons (2024, 2025, etc.)
+      const res = await fetch(
+        `/api/games/history?teamId=${teamId}&season=${targetSeason}`,
+      );
+      if (res.ok) {
+        const body = (await res.json()) as { games?: Game[] };
+        setGames(body.games ?? []);
+        return;
+      }
+
       if (fetchError) {
         setError(fetchError.message);
         setGames([]);
         return;
       }
 
-      setGames((data ?? []) as Game[]);
+      setGames([]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load games");
       setGames([]);
     } finally {
       setIsLoading(false);
     }
-  }, [teamId]);
+  }, [teamId, season]);
 
   useEffect(() => {
     void refetch();

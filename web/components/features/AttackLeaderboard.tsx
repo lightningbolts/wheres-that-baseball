@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
 import { PpCell, RespectBar, StatTabs, SummaryTile } from "@/components/features/RespectLeaderboard";
+import { SeasonSelector } from "@/components/features/SeasonSelector";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { mlbPlayerHeadshotUrl } from "@/lib/mlb/cardPitchers";
 import { attackGrade, type AttackPlayer, type AttackReport, type AttackSortKey } from "@/lib/mlb/respect";
@@ -74,7 +76,14 @@ function PitcherRow({ p, rank }: { p: AttackPlayer; rank: number }) {
   );
 }
 
-export function AttackLeaderboard({ report }: { report: AttackReport }) {
+export function AttackLeaderboard({
+  report,
+  availableSeasons = [2026, 2025],
+}: {
+  report: AttackReport;
+  availableSeasons?: number[];
+}) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [minPitches, setMinPitches] = useState(report.minPitches);
   const [sort, setSort] = useState<AttackSortKey>("attackPlus");
@@ -98,7 +107,14 @@ export function AttackLeaderboard({ report }: { report: AttackReport }) {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <AppNav />
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
-        <StatTabs active="pitchers" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <StatTabs active="pitchers" />
+          <SeasonSelector
+            season={report.season}
+            seasons={availableSeasons}
+            onChange={(yr) => router.push(`/respect/pitchers?season=${yr}`)}
+          />
+        </div>
         <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
           Attack+ · {report.season}
         </h1>
