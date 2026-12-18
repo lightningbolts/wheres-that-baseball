@@ -222,6 +222,97 @@ export function buildAspectRating(
 }
 
 /**
+ * Standard MLB 24 base-out Run Expectancy matrix (RE24).
+ * Indexed by base mask bitfield (1B=1, 2B=2, 3B=4) -> [0 outs, 1 out, 2 outs].
+ */
+export const RE24_MATRIX: Record<number, readonly [number, number, number]> = {
+  0: [0.481, 0.254, 0.098], // ---
+  1: [0.859, 0.509, 0.224], // 1--
+  2: [1.1, 0.664, 0.319],   // -2-
+  3: [1.437, 0.884, 0.429], // 12-
+  4: [1.35, 0.95, 0.353],   // --3
+  5: [1.784, 1.13, 0.478],  // 1-3
+  6: [1.964, 1.376, 0.58],  // -23
+  7: [2.292, 1.541, 0.752], // 123
+};
+
+export function runExpectancy(baseMask: number, outs: number): number {
+  if (outs >= 3) return 0;
+  const o = Math.max(0, Math.min(2, outs));
+  const row = RE24_MATRIX[baseMask & 7] ?? RE24_MATRIX[0];
+  return row[o];
+}
+
+function baseCodeToMask(base: string | null | undefined): number {
+  if (base === "1B") return 1;
+  if (base === "2B") return 2;
+  if (base === "3B") return 4;
+  return 0;
+}
+
+/**
+ * Compute exact RE24 play run value delta from MLB Stats API play object:
+ *   RE24 = (runsScoredOnPlay + RE(after)) - RE(before)
+ * Falls back to context-neutral linear weights if base/out state is absent.
+ */
+export function computePlayRe24Delta(
+  play: {
+    result?: { eventType?: string };
+    about?: { outs?: number };
+    count?: { outs?: number };
+    runners?: Array<{
+      movement?: {
+        originBase?: string | null;
+        start?: string | null;
+        end?: string | null;
+        isOut?: boolean;
+      };
+      details?: { isScoringEvent?: boolean };
+    }>;
+  },
+  outsBefore: number,
+): { re24: number; outsAfter: number; baseMaskBefore: number; baseMaskAfter: number } {
+  const runners = Array.isArray(play?.runners) ? play.runners : [];
+  let baseMaskBefore = 0;
+  let baseMaskAfter = 0;
+  let runsScored = 0;
+  let outsRecorded = 0;
+
+  for (const r of runners) {
+    const mov = r?.movement;
+    if (!mov) continue;
+    baseMaskBefore |= baseCodeToMask(mov.originBase ?? mov.start);
+    if (mov.isOut) {
+      outsRecorded += 1;
+    } else if (mov.end === "score" || r?.details?.isScoringEvent) {
+      runsScored += 1;
+    } else {
+      baseMaskAfter |= baseCodeToMask(mov.end);
+    }
+  }
+
+  const outsAfterRaw =
+    typeof play?.count?.outs === "number" && Number.isFinite(play.count.outs)
+      ? play.count.outs
+      : outsBefore + outsRecorded;
+  const outsAfter = Math.max(outsBefore, Math.min(3, outsAfterRaw));
+
+  if (runners.length === 0 && outsRecorded === 0 && runsScored === 0) {
+    const fallback = eventLinearRunValue(String(play?.result?.eventType ?? ""));
+    return { re24: fallback, outsAfter, baseMaskBefore, baseMaskAfter };
+  }
+
+  const reBefore = runExpectancy(baseMaskBefore, outsBefore);
+  const reAfter = runExpectancy(baseMaskAfter, outsAfter);
+  return {
+    re24: roundRun(runsScored + reAfter - reBefore),
+    outsAfter,
+    baseMaskBefore,
+    baseMaskAfter,
+  };
+}
+
+/**
  * Linear-weights run value per plate appearance event relative to league-avg PA (~0.00).
  * Anchored to standard MLB wOBA/RE24 event values (wOBA scale ≈ 1.21).
  */
@@ -763,6 +854,8 @@ export function extractGameRatingsFromRawFeed(feed: any): GameRatingsResult | nu
 
   const awayRv = emptyTeamRv();
   const homeRv = emptyTeamRv();
+  let halfKey = "";
+  let currentOuts = 0;
   const playerNames = new Map<number, string>();
   const rawPlayers = gameData?.players;
   if (rawPlayers && typeof rawPlayers === "object") {
@@ -777,6 +870,11 @@ export function extractGameRatingsFromRawFeed(feed: any): GameRatingsResult | nu
     const result = play?.result ?? {};
     const matchup = play?.matchup ?? {};
     const isTop = about.halfInning === "top" || about.isTopInning === true;
+    const playHalfKey = `${Number(about.inning ?? 1)}-${isTop ? "T" : "B"}`;
+    if (playHalfKey !== halfKey) {
+      halfKey = playHalfKey;
+      currentOuts = 0;
+    }
 
     const batTeamRv = isTop ? awayRv : homeRv;
     const fldTeamRv = isTop ? homeRv : awayRv;
@@ -792,7 +890,9 @@ export function extractGameRatingsFromRawFeed(feed: any): GameRatingsResult | nu
     const eventType = String(result.eventType ?? "").toLowerCase();
     const description = String(result.description ?? eventType);
 
-    const actualRv = eventLinearRunValue(eventType);
+    const re24Info = computePlayRe24Delta(play, currentOuts);
+    currentOuts = re24Info.outsAfter >= 3 ? 3 : re24Info.outsAfter;
+    const actualRv = re24Info.re24;
 
     // Pitch-level location, stuff, and BIP expected run value
     let playLocRv = 0;

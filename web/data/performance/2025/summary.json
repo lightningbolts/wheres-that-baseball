@@ -1,7 +1,7 @@
 {
   "season": 2025,
   "scoringVersion": "v1.0",
-  "generatedAt": "2026-12-18T17:37:57.402Z",
+  "generatedAt": "2026-12-18T17:42:12.191Z",
   "gameCount": 2430,
   "teams": [
     {
@@ -1656,35 +1656,35 @@
         "clutch": 100
       },
       "awayRating": {
-        "overallScore": 12.7,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 25.8,
-        "actualRunValue": -12.597,
-        "expectedRunValue": -6.056,
-        "combinedRunValue": -9.326,
+        "expectedScore": 11.8,
+        "actualRunValue": -24.506,
+        "expectedRunValue": -9.545,
+        "combinedRunValue": -17.025,
         "aspects": {
-          "offense": 36,
-          "fielding": 54.5,
+          "offense": 43.3,
+          "fielding": 38.8,
           "baserunning": 50,
           "location": 49.7,
           "stuff": 48.5,
-          "pitching": 22.7
+          "pitching": 0
         }
       },
       "homeRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 92.4,
-        "actualRunValue": 17.868,
-        "expectedRunValue": 10.588,
-        "combinedRunValue": 14.228,
+        "expectedScore": 89.9,
+        "actualRunValue": 24.956,
+        "expectedRunValue": 9.98,
+        "combinedRunValue": 17.468,
         "aspects": {
-          "offense": 77.3,
-          "fielding": 64.1,
+          "offense": 100,
+          "fielding": 61.6,
           "baserunning": 50.8,
           "location": 52.4,
           "stuff": 52.1,
-          "pitching": 64
+          "pitching": 56.7
         }
       },
       "competitiveness": 15
@@ -1721,33 +1721,33 @@
       "awayRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 97.8,
-        "actualRunValue": 17.622,
-        "expectedRunValue": 11.939,
-        "combinedRunValue": 14.781,
+        "expectedScore": 96.5,
+        "actualRunValue": 23.395,
+        "expectedRunValue": 11.637,
+        "combinedRunValue": 17.516,
         "aspects": {
-          "offense": 84,
-          "fielding": 60.2,
+          "offense": 100,
+          "fielding": 58.5,
           "baserunning": 50.8,
           "location": 52.3,
           "stuff": 52.6,
-          "pitching": 63.3
+          "pitching": 58.9
         }
       },
       "homeRating": {
-        "overallScore": 8.3,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 18.4,
-        "actualRunValue": -12.962,
-        "expectedRunValue": -7.89,
-        "combinedRunValue": -10.426,
+        "expectedScore": 5.1,
+        "actualRunValue": -23.014,
+        "expectedRunValue": -11.225,
+        "combinedRunValue": -17.119,
         "aspects": {
-          "offense": 36.7,
-          "fielding": 55.2,
+          "offense": 41.1,
+          "fielding": 40.7,
           "baserunning": 50.8,
           "location": 52,
           "stuff": 46.9,
-          "pitching": 16
+          "pitching": 0
         }
       },
       "competitiveness": 15
@@ -1782,35 +1782,35 @@
         "clutch": 100
       },
       "awayRating": {
-        "overallScore": 3.6,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 22.6,
-        "actualRunValue": -16.372,
-        "expectedRunValue": -6.851,
-        "combinedRunValue": -11.611,
+        "expectedScore": 10.6,
+        "actualRunValue": -27.699,
+        "expectedRunValue": -9.852,
+        "combinedRunValue": -18.775,
         "aspects": {
-          "offense": 43.9,
-          "fielding": 49.5,
+          "offense": 47.8,
+          "fielding": 36.6,
           "baserunning": 50,
           "location": 52.8,
           "stuff": 50.6,
-          "pitching": 9.5
+          "pitching": 0
         }
       },
       "homeRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 92.7,
-        "actualRunValue": 20.788,
-        "expectedRunValue": 10.672,
-        "combinedRunValue": 15.73,
+        "expectedScore": 90.3,
+        "actualRunValue": 27.877,
+        "expectedRunValue": 10.07,
+        "combinedRunValue": 18.974,
         "aspects": {
-          "offense": 90.5,
-          "fielding": 65.5,
+          "offense": 100,
+          "fielding": 62.4,
           "baserunning": 50.8,
           "location": 51.3,
           "stuff": 50.2,
-          "pitching": 56.1
+          "pitching": 52.2
         }
       },
       "competitiveness": 22
@@ -1847,33 +1847,33 @@
       "awayRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 93.9,
-        "actualRunValue": 19.675,
-        "expectedRunValue": 10.987,
-        "combinedRunValue": 15.331,
+        "expectedScore": 85,
+        "actualRunValue": 22.154,
+        "expectedRunValue": 8.757,
+        "combinedRunValue": 15.456,
         "aspects": {
-          "offense": 91.8,
-          "fielding": 55,
+          "offense": 100,
+          "fielding": 51.4,
           "baserunning": 50,
           "location": 52.3,
           "stuff": 50.6,
-          "pitching": 64.3
+          "pitching": 54.5
         }
       },
       "homeRating": {
         "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 10.7,
-        "actualRunValue": -18.307,
-        "expectedRunValue": -9.814,
-        "combinedRunValue": -14.06,
+        "expectedScore": 7,
+        "actualRunValue": -24.505,
+        "expectedRunValue": -10.745,
+        "combinedRunValue": -17.625,
         "aspects": {
-          "offense": 35.7,
-          "fielding": 49.9,
+          "offense": 45.5,
+          "fielding": 39.5,
           "baserunning": 50.8,
           "location": 51.4,
           "stuff": 43.1,
-          "pitching": 8.2
+          "pitching": 0
         }
       },
       "competitiveness": 22
@@ -1908,35 +1908,35 @@
         "clutch": 75.3
       },
       "awayRating": {
-        "overallScore": 9,
-        "actualScore": 5.9,
-        "expectedScore": 12.1,
-        "actualRunValue": -11.017,
-        "expectedRunValue": -9.466,
-        "combinedRunValue": -10.241,
+        "overallScore": 7.9,
+        "actualScore": 0.2,
+        "expectedScore": 15.6,
+        "actualRunValue": -12.45,
+        "expectedRunValue": -8.594,
+        "combinedRunValue": -10.522,
         "aspects": {
-          "offense": 32.8,
-          "fielding": 59.8,
+          "offense": 40.4,
+          "fielding": 57.2,
           "baserunning": 50,
           "location": 49.7,
           "stuff": 47.1,
-          "pitching": 16.8
+          "pitching": 10.5
         }
       },
       "homeRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 100,
-        "actualRunValue": 16.065,
-        "expectedRunValue": 13.804,
-        "combinedRunValue": 14.935,
+        "expectedScore": 99.5,
+        "actualRunValue": 16.855,
+        "expectedRunValue": 12.386,
+        "combinedRunValue": 14.621,
         "aspects": {
-          "offense": 83.2,
-          "fielding": 58.1,
+          "offense": 89.5,
+          "fielding": 58.2,
           "baserunning": 50.8,
           "location": 52.6,
           "stuff": 52.9,
-          "pitching": 67.2
+          "pitching": 59.6
         }
       },
       "competitiveness": 3
@@ -1971,35 +1971,35 @@
         "clutch": 84.8
       },
       "awayRating": {
-        "overallScore": 9.4,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 29.2,
-        "actualRunValue": -15.09,
-        "expectedRunValue": -5.195,
-        "combinedRunValue": -10.142,
+        "expectedScore": 21.7,
+        "actualRunValue": -22.925,
+        "expectedRunValue": -7.077,
+        "combinedRunValue": -15.001,
         "aspects": {
-          "offense": 39.7,
-          "fielding": 48.6,
+          "offense": 47.7,
+          "fielding": 38.4,
           "baserunning": 50,
           "location": 49.2,
           "stuff": 47.4,
-          "pitching": 21.7
+          "pitching": 4.3
         }
       },
       "homeRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 83.2,
-        "actualRunValue": 18.686,
-        "expectedRunValue": 8.3,
-        "combinedRunValue": 13.493,
+        "expectedScore": 77.2,
+        "actualRunValue": 22.531,
+        "expectedRunValue": 6.791,
+        "combinedRunValue": 14.661,
         "aspects": {
-          "offense": 78.3,
-          "fielding": 63.7,
+          "offense": 95.7,
+          "fielding": 58.9,
           "baserunning": 51.6,
           "location": 49.9,
           "stuff": 51.9,
-          "pitching": 60.3
+          "pitching": 52.3
         }
       },
       "competitiveness": 16
@@ -2036,33 +2036,33 @@
       "awayRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 85.4,
-        "actualRunValue": 20.117,
-        "expectedRunValue": 8.853,
-        "combinedRunValue": 14.485,
+        "expectedScore": 85.2,
+        "actualRunValue": 27.545,
+        "expectedRunValue": 8.81,
+        "combinedRunValue": 18.178,
         "aspects": {
-          "offense": 85.3,
-          "fielding": 62.6,
+          "offense": 100,
+          "fielding": 61.2,
           "baserunning": 50,
           "location": 50.7,
           "stuff": 48,
-          "pitching": 60.6
+          "pitching": 55.1
         }
       },
       "homeRating": {
-        "overallScore": 4.2,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 25.7,
-        "actualRunValue": -16.813,
-        "expectedRunValue": -6.081,
-        "combinedRunValue": -11.447,
+        "expectedScore": 13.7,
+        "actualRunValue": -27.825,
+        "expectedRunValue": -9.085,
+        "combinedRunValue": -18.455,
         "aspects": {
-          "offense": 39.4,
-          "fielding": 50.8,
+          "offense": 44.9,
+          "fielding": 38.7,
           "baserunning": 50,
           "location": 51.7,
           "stuff": 44.6,
-          "pitching": 14.7
+          "pitching": 0
         }
       },
       "competitiveness": 3
@@ -2097,35 +2097,35 @@
         "clutch": 90.4
       },
       "awayRating": {
-        "overallScore": 13.9,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 28.2,
-        "actualRunValue": -12.629,
-        "expectedRunValue": -5.444,
-        "combinedRunValue": -9.036,
+        "expectedScore": 18,
+        "actualRunValue": -21.903,
+        "expectedRunValue": -8.003,
+        "combinedRunValue": -14.953,
         "aspects": {
-          "offense": 35.6,
-          "fielding": 43.6,
+          "offense": 42.8,
+          "fielding": 31.2,
           "baserunning": 50,
           "location": 50.7,
           "stuff": 45.5,
-          "pitching": 34.2
+          "pitching": 15.5
         }
       },
       "homeRating": {
-        "overallScore": 96,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 81.3,
-        "actualRunValue": 15.186,
-        "expectedRunValue": 7.837,
-        "combinedRunValue": 11.512,
+        "expectedScore": 79.8,
+        "actualRunValue": 20.987,
+        "expectedRunValue": 7.444,
+        "combinedRunValue": 14.215,
         "aspects": {
-          "offense": 65.8,
-          "fielding": 60.5,
+          "offense": 84.5,
+          "fielding": 59.8,
           "baserunning": 56.3,
           "location": 51.1,
           "stuff": 50.4,
-          "pitching": 64.4
+          "pitching": 57.2
         }
       },
       "competitiveness": 15
@@ -2160,35 +2160,35 @@
         "clutch": 99.5
       },
       "awayRating": {
-        "overallScore": 9.6,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 24.1,
-        "actualRunValue": -13.702,
-        "expectedRunValue": -6.486,
-        "combinedRunValue": -10.094,
+        "expectedScore": 17.1,
+        "actualRunValue": -21.92,
+        "expectedRunValue": -8.235,
+        "combinedRunValue": -15.077,
         "aspects": {
-          "offense": 46.7,
-          "fielding": 48.1,
+          "offense": 52.4,
+          "fielding": 41.2,
           "baserunning": 50.8,
           "location": 50.7,
           "stuff": 44.4,
-          "pitching": 14.9
+          "pitching": 0
         }
       },
       "homeRating": {
-        "overallScore": 98.6,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 83.6,
-        "actualRunValue": 15.897,
-        "expectedRunValue": 8.389,
-        "combinedRunValue": 12.143,
+        "expectedScore": 82,
+        "actualRunValue": 21.592,
+        "expectedRunValue": 7.994,
+        "combinedRunValue": 14.793,
         "aspects": {
-          "offense": 85.1,
-          "fielding": 59.2,
+          "offense": 100,
+          "fielding": 56.6,
           "baserunning": 50,
           "location": 51.2,
           "stuff": 54.7,
-          "pitching": 53.3
+          "pitching": 47.6
         }
       },
       "competitiveness": 22
@@ -2223,35 +2223,35 @@
         "clutch": 93.1
       },
       "awayRating": {
-        "overallScore": 13.3,
-        "actualScore": 8.6,
-        "expectedScore": 18,
-        "actualRunValue": -10.357,
-        "expectedRunValue": -8.002,
-        "combinedRunValue": -9.179,
+        "overallScore": 7.2,
+        "actualScore": 0,
+        "expectedScore": 17,
+        "actualRunValue": -13.147,
+        "expectedRunValue": -8.26,
+        "combinedRunValue": -10.703,
         "aspects": {
-          "offense": 39.9,
-          "fielding": 49.8,
+          "offense": 44.8,
+          "fielding": 45.8,
           "baserunning": 50,
           "location": 49.9,
           "stuff": 50.1,
-          "pitching": 24.4
+          "pitching": 17.2
         }
       },
       "homeRating": {
-        "overallScore": 94.7,
-        "actualScore": 99.6,
-        "expectedScore": 89.7,
-        "actualRunValue": 12.407,
-        "expectedRunValue": 9.925,
-        "combinedRunValue": 11.166,
+        "overallScore": 95.7,
+        "actualScore": 100,
+        "expectedScore": 86.1,
+        "actualRunValue": 13.836,
+        "expectedRunValue": 9.026,
+        "combinedRunValue": 11.431,
         "aspects": {
-          "offense": 75.6,
-          "fielding": 53.4,
+          "offense": 82.8,
+          "fielding": 52.2,
           "baserunning": 53.2,
           "location": 52.7,
           "stuff": 55.4,
-          "pitching": 60.1
+          "pitching": 55.2
         }
       },
       "competitiveness": 22
@@ -2286,35 +2286,35 @@
         "clutch": 81.9
       },
       "awayRating": {
-        "overallScore": 18.6,
-        "actualScore": 13.1,
-        "expectedScore": 24.9,
-        "actualRunValue": -9.216,
-        "expectedRunValue": -6.27,
-        "combinedRunValue": -7.846,
+        "overallScore": 12.7,
+        "actualScore": 5.6,
+        "expectedScore": 20.8,
+        "actualRunValue": -11.103,
+        "expectedRunValue": -7.291,
+        "combinedRunValue": -9.33,
         "aspects": {
-          "offense": 36.9,
-          "fielding": 57.1,
+          "offense": 43.5,
+          "fielding": 53.1,
           "baserunning": 50.8,
           "location": 50.4,
           "stuff": 47.9,
-          "pitching": 24.2
+          "pitching": 15.6
         }
       },
       "homeRating": {
-        "overallScore": 99.1,
+        "overallScore": 98.3,
         "actualScore": 100,
-        "expectedScore": 91.5,
-        "actualRunValue": 13.937,
-        "expectedRunValue": 10.378,
-        "combinedRunValue": 12.282,
+        "expectedScore": 89.4,
+        "actualRunValue": 14.006,
+        "expectedRunValue": 9.854,
+        "combinedRunValue": 12.075,
         "aspects": {
-          "offense": 75.8,
-          "fielding": 58.3,
+          "offense": 84.4,
+          "fielding": 55.5,
           "baserunning": 51.6,
           "location": 52.4,
           "stuff": 49.9,
-          "pitching": 63.1
+          "pitching": 56.5
         }
       },
       "competitiveness": 12
@@ -2349,35 +2349,35 @@
         "clutch": 71.4
       },
       "awayRating": {
-        "overallScore": 25,
-        "actualScore": 14.6,
-        "expectedScore": 35.5,
-        "actualRunValue": -8.851,
-        "expectedRunValue": -3.625,
-        "combinedRunValue": -6.238,
+        "overallScore": 0,
+        "actualScore": 0,
+        "expectedScore": 23.5,
+        "actualRunValue": -19.703,
+        "expectedRunValue": -6.616,
+        "combinedRunValue": -13.159,
         "aspects": {
-          "offense": 37.6,
-          "fielding": 53.5,
+          "offense": 43.7,
+          "fielding": 38.6,
           "baserunning": 50,
           "location": 52.1,
           "stuff": 52.9,
-          "pitching": 32.5
+          "pitching": 13.2
         }
       },
       "homeRating": {
-        "overallScore": 93,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 81.4,
-        "actualRunValue": 13.629,
-        "expectedRunValue": 7.858,
-        "combinedRunValue": 10.744,
+        "expectedScore": 79.9,
+        "actualRunValue": 20.516,
+        "expectedRunValue": 7.478,
+        "combinedRunValue": 13.997,
         "aspects": {
-          "offense": 67.5,
-          "fielding": 60.2,
+          "offense": 86.8,
+          "fielding": 60.1,
           "baserunning": 50.8,
           "location": 54,
           "stuff": 59.9,
-          "pitching": 62.4
+          "pitching": 56.3
         }
       },
       "competitiveness": 3
@@ -2412,35 +2412,35 @@
         "clutch": 26.8
       },
       "awayRating": {
-        "overallScore": 85,
+        "overallScore": 96.4,
         "actualScore": 100,
-        "expectedScore": 69.1,
-        "actualRunValue": 12.712,
-        "expectedRunValue": 4.765,
-        "combinedRunValue": 8.739,
+        "expectedScore": 71.9,
+        "actualRunValue": 17.718,
+        "expectedRunValue": 5.481,
+        "combinedRunValue": 11.599,
         "aspects": {
-          "offense": 74.5,
-          "fielding": 61.4,
+          "offense": 90.4,
+          "fielding": 60.4,
           "baserunning": 49.3,
           "location": 51.4,
           "stuff": 49.7,
-          "pitching": 49.8
+          "pitching": 46.3
         }
       },
       "homeRating": {
-        "overallScore": 30.3,
-        "actualScore": 15.6,
-        "expectedScore": 45,
-        "actualRunValue": -8.609,
-        "expectedRunValue": -1.247,
-        "combinedRunValue": -4.928,
+        "overallScore": 11.8,
+        "actualScore": 0,
+        "expectedScore": 35.7,
+        "actualRunValue": -15.515,
+        "expectedRunValue": -3.577,
+        "combinedRunValue": -9.546,
         "aspects": {
-          "offense": 50.2,
-          "fielding": 53.3,
+          "offense": 53.7,
+          "fielding": 47.2,
           "baserunning": 50,
           "location": 53,
           "stuff": 53.5,
-          "pitching": 25.5
+          "pitching": 9.6
         }
       },
       "competitiveness": 22
@@ -2475,35 +2475,35 @@
         "clutch": 76.8
       },
       "awayRating": {
-        "overallScore": 13.5,
+        "overallScore": 3.4,
         "actualScore": 0,
-        "expectedScore": 29.6,
-        "actualRunValue": -13.147,
-        "expectedRunValue": -5.105,
-        "combinedRunValue": -9.126,
+        "expectedScore": 24.1,
+        "actualRunValue": -16.803,
+        "expectedRunValue": -6.484,
+        "combinedRunValue": -11.643,
         "aspects": {
-          "offense": 35.4,
-          "fielding": 49.6,
+          "offense": 41.4,
+          "fielding": 44.9,
           "baserunning": 50,
           "location": 50.4,
           "stuff": 51.8,
-          "pitching": 28
+          "pitching": 16.7
         }
       },
       "homeRating": {
-        "overallScore": 94.2,
+        "overallScore": 97.9,
         "actualScore": 100,
-        "expectedScore": 77.5,
-        "actualRunValue": 15.206,
-        "expectedRunValue": 6.878,
-        "combinedRunValue": 11.042,
+        "expectedScore": 77.2,
+        "actualRunValue": 17.158,
+        "expectedRunValue": 6.808,
+        "combinedRunValue": 11.983,
         "aspects": {
-          "offense": 72,
-          "fielding": 57.6,
+          "offense": 83.3,
+          "fielding": 55.9,
           "baserunning": 50,
           "location": 51.3,
           "stuff": 49.6,
-          "pitching": 64.6
+          "pitching": 58.6
         }
       },
       "competitiveness": 6
@@ -2538,35 +2538,35 @@
         "clutch": 33.9
       },
       "awayRating": {
-        "overallScore": 98.8,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 88.1,
-        "actualRunValue": 14.853,
-        "expectedRunValue": 9.53,
-        "combinedRunValue": 12.192,
+        "expectedScore": 85.6,
+        "actualRunValue": 16.44,
+        "expectedRunValue": 8.905,
+        "combinedRunValue": 12.673,
         "aspects": {
-          "offense": 81.2,
-          "fielding": 61.8,
+          "offense": 92.2,
+          "fielding": 59.4,
           "baserunning": 50,
           "location": 51.2,
           "stuff": 51.9,
-          "pitching": 55.9
+          "pitching": 49.8
         }
       },
       "homeRating": {
-        "overallScore": 22.1,
-        "actualScore": 13,
-        "expectedScore": 31.2,
-        "actualRunValue": -9.259,
-        "expectedRunValue": -4.7,
-        "combinedRunValue": -6.979,
+        "overallScore": 11.8,
+        "actualScore": 0,
+        "expectedScore": 26,
+        "actualRunValue": -13.105,
+        "expectedRunValue": -5.996,
+        "combinedRunValue": -9.55,
         "aspects": {
-          "offense": 44.1,
-          "fielding": 57.5,
+          "offense": 50.2,
+          "fielding": 51.3,
           "baserunning": 50,
           "location": 53.1,
           "stuff": 53.8,
-          "pitching": 18.8
+          "pitching": 7.8
         }
       },
       "competitiveness": 15
@@ -2601,35 +2601,35 @@
         "clutch": 70.7
       },
       "awayRating": {
-        "overallScore": 19.6,
-        "actualScore": 8.1,
-        "expectedScore": 31.2,
-        "actualRunValue": -10.48,
-        "expectedRunValue": -4.707,
-        "combinedRunValue": -7.594,
+        "overallScore": 14.9,
+        "actualScore": 0,
+        "expectedScore": 30.9,
+        "actualRunValue": -12.748,
+        "expectedRunValue": -4.784,
+        "combinedRunValue": -8.766,
         "aspects": {
-          "offense": 37.8,
-          "fielding": 55,
+          "offense": 43.6,
+          "fielding": 48.6,
           "baserunning": 48.3,
           "location": 51.5,
           "stuff": 50.1,
-          "pitching": 28.1
+          "pitching": 23.8
         }
       },
       "homeRating": {
-        "overallScore": 97.7,
+        "overallScore": 94.7,
         "actualScore": 100,
-        "expectedScore": 84.7,
-        "actualRunValue": 15.181,
-        "expectedRunValue": 8.668,
-        "combinedRunValue": 11.924,
+        "expectedScore": 77.9,
+        "actualRunValue": 15.362,
+        "expectedRunValue": 6.971,
+        "combinedRunValue": 11.167,
         "aspects": {
-          "offense": 71.9,
-          "fielding": 63.6,
+          "offense": 76.2,
+          "fielding": 62.1,
           "baserunning": 48.3,
           "location": 53.4,
           "stuff": 57.2,
-          "pitching": 62.2
+          "pitching": 56.4
         }
       },
       "competitiveness": 3
@@ -2664,35 +2664,35 @@
         "clutch": 30.4
       },
       "awayRating": {
-        "overallScore": 92.2,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 74.9,
-        "actualRunValue": 14.879,
-        "expectedRunValue": 6.218,
-        "combinedRunValue": 10.549,
+        "expectedScore": 73.6,
+        "actualRunValue": 20.023,
+        "expectedRunValue": 5.891,
+        "combinedRunValue": 12.957,
         "aspects": {
-          "offense": 75,
-          "fielding": 57.7,
+          "offense": 88.2,
+          "fielding": 56.7,
           "baserunning": 50,
           "location": 53.1,
           "stuff": 46.2,
-          "pitching": 59.8
+          "pitching": 57.2
         }
       },
       "homeRating": {
-        "overallScore": 8.1,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 25.1,
-        "actualRunValue": -14.743,
-        "expectedRunValue": -6.22,
-        "combinedRunValue": -10.481,
+        "expectedScore": 18.1,
+        "actualRunValue": -22.336,
+        "expectedRunValue": -7.975,
+        "combinedRunValue": -15.155,
         "aspects": {
-          "offense": 40.2,
-          "fielding": 45.8,
+          "offense": 42.8,
+          "fielding": 37.5,
           "baserunning": 48.5,
           "location": 51.1,
           "stuff": 41.5,
-          "pitching": 25
+          "pitching": 11.8
         }
       },
       "competitiveness": 15
@@ -2727,35 +2727,35 @@
         "clutch": 23.7
       },
       "awayRating": {
-        "overallScore": 98.1,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 82,
-        "actualRunValue": 16.023,
-        "expectedRunValue": 8.007,
-        "combinedRunValue": 12.015,
+        "expectedScore": 81.5,
+        "actualRunValue": 27.453,
+        "expectedRunValue": 7.876,
+        "combinedRunValue": 17.665,
         "aspects": {
-          "offense": 88.7,
-          "fielding": 57.5,
+          "offense": 100,
+          "fielding": 55.9,
           "baserunning": 50.8,
           "location": 51.2,
           "stuff": 46.2,
-          "pitching": 51.8
+          "pitching": 46.2
         }
       },
       "homeRating": {
-        "overallScore": 5,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 20.8,
-        "actualRunValue": -15.188,
-        "expectedRunValue": -7.307,
-        "combinedRunValue": -11.247,
+        "expectedScore": 3.9,
+        "actualRunValue": -31.732,
+        "expectedRunValue": -11.523,
+        "combinedRunValue": -21.627,
         "aspects": {
-          "offense": 48.2,
-          "fielding": 45.9,
+          "offense": 53.8,
+          "fielding": 28.2,
           "baserunning": 50,
           "location": 49.2,
           "stuff": 48.1,
-          "pitching": 11.3
+          "pitching": 0
         }
       },
       "competitiveness": 15
@@ -2790,35 +2790,35 @@
         "clutch": 97.2
       },
       "awayRating": {
-        "overallScore": 24.7,
-        "actualScore": 23.4,
-        "expectedScore": 26,
-        "actualRunValue": -6.649,
-        "expectedRunValue": -6.005,
-        "combinedRunValue": -6.327,
+        "overallScore": 0,
+        "actualScore": 0,
+        "expectedScore": 16.8,
+        "actualRunValue": -18.855,
+        "expectedRunValue": -8.297,
+        "combinedRunValue": -13.576,
         "aspects": {
-          "offense": 37.8,
-          "fielding": 52.6,
+          "offense": 41.8,
+          "fielding": 38.6,
           "baserunning": 50,
           "location": 51.9,
           "stuff": 50.8,
-          "pitching": 33.8
+          "pitching": 14.5
         }
       },
       "homeRating": {
-        "overallScore": 85.4,
-        "actualScore": 87.3,
-        "expectedScore": 83.5,
-        "actualRunValue": 9.313,
-        "expectedRunValue": 8.38,
-        "combinedRunValue": 8.847,
+        "overallScore": 100,
+        "actualScore": 100,
+        "expectedScore": 81.4,
+        "actualRunValue": 18.189,
+        "expectedRunValue": 7.841,
+        "combinedRunValue": 13.015,
         "aspects": {
-          "offense": 66.2,
-          "fielding": 54.7,
+          "offense": 85.5,
+          "fielding": 56.1,
           "baserunning": 50.8,
           "location": 53.4,
           "stuff": 54.7,
-          "pitching": 62.2
+          "pitching": 58.2
         }
       },
       "competitiveness": 15
@@ -2853,35 +2853,35 @@
         "clutch": 84.8
       },
       "awayRating": {
-        "overallScore": 16.1,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 34.1,
-        "actualRunValue": -12.951,
-        "expectedRunValue": -3.987,
-        "combinedRunValue": -8.469,
+        "expectedScore": 28.7,
+        "actualRunValue": -23.796,
+        "expectedRunValue": -5.325,
+        "combinedRunValue": -14.56,
         "aspects": {
-          "offense": 50.7,
-          "fielding": 47.4,
+          "offense": 53.5,
+          "fielding": 36.4,
           "baserunning": 50,
           "location": 50.3,
           "stuff": 51.7,
-          "pitching": 17.5
+          "pitching": 1.1
         }
       },
       "homeRating": {
-        "overallScore": 93,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 74.4,
-        "actualRunValue": 15.386,
-        "expectedRunValue": 6.098,
-        "combinedRunValue": 10.742,
+        "expectedScore": 70.7,
+        "actualRunValue": 23.56,
+        "expectedRunValue": 5.166,
+        "combinedRunValue": 14.363,
         "aspects": {
-          "offense": 82.5,
-          "fielding": 60.7,
+          "offense": 98.9,
+          "fielding": 61.7,
           "baserunning": 50,
           "location": 51,
           "stuff": 52.6,
-          "pitching": 49.3
+          "pitching": 46.5
         }
       },
       "competitiveness": 15
@@ -2918,35 +2918,35 @@
         "clutch": 100
       },
       "awayRating": {
-        "overallScore": 12.7,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 25.8,
-        "actualRunValue": -12.597,
-        "expectedRunValue": -6.056,
-        "combinedRunValue": -9.326,
+        "expectedScore": 11.8,
+        "actualRunValue": -24.506,
+        "expectedRunValue": -9.545,
+        "combinedRunValue": -17.025,
         "aspects": {
-          "offense": 36,
-          "fielding": 54.5,
+          "offense": 43.3,
+          "fielding": 38.8,
           "baserunning": 50,
           "location": 49.7,
           "stuff": 48.5,
-          "pitching": 22.7
+          "pitching": 0
         }
       },
       "homeRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 92.4,
-        "actualRunValue": 17.868,
-        "expectedRunValue": 10.588,
-        "combinedRunValue": 14.228,
+        "expectedScore": 89.9,
+        "actualRunValue": 24.956,
+        "expectedRunValue": 9.98,
+        "combinedRunValue": 17.468,
         "aspects": {
-          "offense": 77.3,
-          "fielding": 64.1,
+          "offense": 100,
+          "fielding": 61.6,
           "baserunning": 50.8,
           "location": 52.4,
           "stuff": 52.1,
-          "pitching": 64
+          "pitching": 56.7
         }
       },
       "competitiveness": 15
@@ -2981,35 +2981,35 @@
         "clutch": 0
       },
       "awayRating": {
-        "overallScore": 94.2,
+        "overallScore": 99.1,
         "actualScore": 100,
-        "expectedScore": 82.6,
-        "actualRunValue": 13.932,
-        "expectedRunValue": 8.148,
-        "combinedRunValue": 11.04,
+        "expectedScore": 81.1,
+        "actualRunValue": 16.771,
+        "expectedRunValue": 7.786,
+        "combinedRunValue": 12.279,
         "aspects": {
-          "offense": 66.9,
-          "fielding": 60.3,
+          "offense": 78.7,
+          "fielding": 59.5,
           "baserunning": 51.6,
           "location": 51.6,
           "stuff": 51.7,
-          "pitching": 64.9
+          "pitching": 58.8
         }
       },
       "homeRating": {
-        "overallScore": 17.3,
-        "actualScore": 6.4,
-        "expectedScore": 28.2,
-        "actualRunValue": -10.89,
-        "expectedRunValue": -5.452,
-        "combinedRunValue": -8.171,
+        "overallScore": 6.2,
+        "actualScore": 0,
+        "expectedScore": 24,
+        "actualRunValue": -15.387,
+        "expectedRunValue": -6.499,
+        "combinedRunValue": -10.943,
         "aspects": {
-          "offense": 35.1,
-          "fielding": 48.4,
+          "offense": 41.2,
+          "fielding": 43,
           "baserunning": 50,
           "location": 51.6,
           "stuff": 51.8,
-          "pitching": 33.1
+          "pitching": 21.3
         }
       },
       "competitiveness": 15
@@ -3046,33 +3046,33 @@
       "awayRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 97.8,
-        "actualRunValue": 17.622,
-        "expectedRunValue": 11.939,
-        "combinedRunValue": 14.781,
+        "expectedScore": 96.5,
+        "actualRunValue": 23.395,
+        "expectedRunValue": 11.637,
+        "combinedRunValue": 17.516,
         "aspects": {
-          "offense": 84,
-          "fielding": 60.2,
+          "offense": 100,
+          "fielding": 58.5,
           "baserunning": 50.8,
           "location": 52.3,
           "stuff": 52.6,
-          "pitching": 63.3
+          "pitching": 58.9
         }
       },
       "homeRating": {
-        "overallScore": 8.3,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 18.4,
-        "actualRunValue": -12.962,
-        "expectedRunValue": -7.89,
-        "combinedRunValue": -10.426,
+        "expectedScore": 5.1,
+        "actualRunValue": -23.014,
+        "expectedRunValue": -11.225,
+        "combinedRunValue": -17.119,
         "aspects": {
-          "offense": 36.7,
-          "fielding": 55.2,
+          "offense": 41.1,
+          "fielding": 40.7,
           "baserunning": 50.8,
           "location": 52,
           "stuff": 46.9,
-          "pitching": 16
+          "pitching": 0
         }
       },
       "competitiveness": 15
@@ -3109,33 +3109,33 @@
       "awayRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 93.9,
-        "actualRunValue": 19.675,
-        "expectedRunValue": 10.987,
-        "combinedRunValue": 15.331,
+        "expectedScore": 85,
+        "actualRunValue": 22.154,
+        "expectedRunValue": 8.757,
+        "combinedRunValue": 15.456,
         "aspects": {
-          "offense": 91.8,
-          "fielding": 55,
+          "offense": 100,
+          "fielding": 51.4,
           "baserunning": 50,
           "location": 52.3,
           "stuff": 50.6,
-          "pitching": 64.3
+          "pitching": 54.5
         }
       },
       "homeRating": {
         "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 10.7,
-        "actualRunValue": -18.307,
-        "expectedRunValue": -9.814,
-        "combinedRunValue": -14.06,
+        "expectedScore": 7,
+        "actualRunValue": -24.505,
+        "expectedRunValue": -10.745,
+        "combinedRunValue": -17.625,
         "aspects": {
-          "offense": 35.7,
-          "fielding": 49.9,
+          "offense": 45.5,
+          "fielding": 39.5,
           "baserunning": 50.8,
           "location": 51.4,
           "stuff": 43.1,
-          "pitching": 8.2
+          "pitching": 0
         }
       },
       "competitiveness": 22
@@ -3170,35 +3170,35 @@
         "clutch": 77
       },
       "awayRating": {
-        "overallScore": 18.9,
-        "actualScore": 1.9,
-        "expectedScore": 35.8,
-        "actualRunValue": -12.016,
-        "expectedRunValue": -3.558,
-        "combinedRunValue": -7.787,
+        "overallScore": 2.7,
+        "actualScore": 0,
+        "expectedScore": 24.3,
+        "actualRunValue": -17.215,
+        "expectedRunValue": -6.42,
+        "combinedRunValue": -11.817,
         "aspects": {
-          "offense": 40.5,
-          "fielding": 53.6,
+          "offense": 46.2,
+          "fielding": 45.7,
           "baserunning": 50,
           "location": 51.4,
           "stuff": 48.4,
-          "pitching": 24.9
+          "pitching": 10.8
         }
       },
       "homeRating": {
-        "overallScore": 98.5,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 80.3,
-        "actualRunValue": 16.665,
-        "expectedRunValue": 7.571,
-        "combinedRunValue": 12.118,
+        "expectedScore": 82.2,
+        "actualRunValue": 19.072,
+        "expectedRunValue": 8.059,
+        "combinedRunValue": 13.566,
         "aspects": {
-          "offense": 75.1,
-          "fielding": 62.4,
+          "offense": 89.3,
+          "fielding": 59.8,
           "baserunning": 50,
           "location": 53.5,
           "stuff": 54.8,
-          "pitching": 59.5
+          "pitching": 53.8
         }
       },
       "competitiveness": 9
@@ -3233,35 +3233,35 @@
         "clutch": 76.8
       },
       "awayRating": {
-        "overallScore": 13.5,
+        "overallScore": 3.4,
         "actualScore": 0,
-        "expectedScore": 29.6,
-        "actualRunValue": -13.147,
-        "expectedRunValue": -5.105,
-        "combinedRunValue": -9.126,
+        "expectedScore": 24.1,
+        "actualRunValue": -16.803,
+        "expectedRunValue": -6.484,
+        "combinedRunValue": -11.643,
         "aspects": {
-          "offense": 35.4,
-          "fielding": 49.6,
+          "offense": 41.4,
+          "fielding": 44.9,
           "baserunning": 50,
           "location": 50.4,
           "stuff": 51.8,
-          "pitching": 28
+          "pitching": 16.7
         }
       },
       "homeRating": {
-        "overallScore": 94.2,
+        "overallScore": 97.9,
         "actualScore": 100,
-        "expectedScore": 77.5,
-        "actualRunValue": 15.206,
-        "expectedRunValue": 6.878,
-        "combinedRunValue": 11.042,
+        "expectedScore": 77.2,
+        "actualRunValue": 17.158,
+        "expectedRunValue": 6.808,
+        "combinedRunValue": 11.983,
         "aspects": {
-          "offense": 72,
-          "fielding": 57.6,
+          "offense": 83.3,
+          "fielding": 55.9,
           "baserunning": 50,
           "location": 51.3,
           "stuff": 49.6,
-          "pitching": 64.6
+          "pitching": 58.6
         }
       },
       "competitiveness": 6
@@ -3296,35 +3296,35 @@
         "clutch": 100
       },
       "awayRating": {
-        "overallScore": 3.6,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 22.6,
-        "actualRunValue": -16.372,
-        "expectedRunValue": -6.851,
-        "combinedRunValue": -11.611,
+        "expectedScore": 10.6,
+        "actualRunValue": -27.699,
+        "expectedRunValue": -9.852,
+        "combinedRunValue": -18.775,
         "aspects": {
-          "offense": 43.9,
-          "fielding": 49.5,
+          "offense": 47.8,
+          "fielding": 36.6,
           "baserunning": 50,
           "location": 52.8,
           "stuff": 50.6,
-          "pitching": 9.5
+          "pitching": 0
         }
       },
       "homeRating": {
         "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 92.7,
-        "actualRunValue": 20.788,
-        "expectedRunValue": 10.672,
-        "combinedRunValue": 15.73,
+        "expectedScore": 90.3,
+        "actualRunValue": 27.877,
+        "expectedRunValue": 10.07,
+        "combinedRunValue": 18.974,
         "aspects": {
-          "offense": 90.5,
-          "fielding": 65.5,
+          "offense": 100,
+          "fielding": 62.4,
           "baserunning": 50.8,
           "location": 51.3,
           "stuff": 50.2,
-          "pitching": 56.1
+          "pitching": 52.2
         }
       },
       "competitiveness": 22
@@ -3359,35 +3359,35 @@
         "clutch": 90.4
       },
       "awayRating": {
-        "overallScore": 13.9,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 28.2,
-        "actualRunValue": -12.629,
-        "expectedRunValue": -5.444,
-        "combinedRunValue": -9.036,
+        "expectedScore": 18,
+        "actualRunValue": -21.903,
+        "expectedRunValue": -8.003,
+        "combinedRunValue": -14.953,
         "aspects": {
-          "offense": 35.6,
-          "fielding": 43.6,
+          "offense": 42.8,
+          "fielding": 31.2,
           "baserunning": 50,
           "location": 50.7,
           "stuff": 45.5,
-          "pitching": 34.2
+          "pitching": 15.5
         }
       },
       "homeRating": {
-        "overallScore": 96,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 81.3,
-        "actualRunValue": 15.186,
-        "expectedRunValue": 7.837,
-        "combinedRunValue": 11.512,
+        "expectedScore": 79.8,
+        "actualRunValue": 20.987,
+        "expectedRunValue": 7.444,
+        "combinedRunValue": 14.215,
         "aspects": {
-          "offense": 65.8,
-          "fielding": 60.5,
+          "offense": 84.5,
+          "fielding": 59.8,
           "baserunning": 56.3,
           "location": 51.1,
           "stuff": 50.4,
-          "pitching": 64.4
+          "pitching": 57.2
         }
       },
       "competitiveness": 15
@@ -3422,35 +3422,35 @@
         "clutch": 97.2
       },
       "awayRating": {
-        "overallScore": 24.7,
-        "actualScore": 23.4,
-        "expectedScore": 26,
-        "actualRunValue": -6.649,
-        "expectedRunValue": -6.005,
-        "combinedRunValue": -6.327,
+        "overallScore": 0,
+        "actualScore": 0,
+        "expectedScore": 16.8,
+        "actualRunValue": -18.855,
+        "expectedRunValue": -8.297,
+        "combinedRunValue": -13.576,
         "aspects": {
-          "offense": 37.8,
-          "fielding": 52.6,
+          "offense": 41.8,
+          "fielding": 38.6,
           "baserunning": 50,
           "location": 51.9,
           "stuff": 50.8,
-          "pitching": 33.8
+          "pitching": 14.5
         }
       },
       "homeRating": {
-        "overallScore": 85.4,
-        "actualScore": 87.3,
-        "expectedScore": 83.5,
-        "actualRunValue": 9.313,
-        "expectedRunValue": 8.38,
-        "combinedRunValue": 8.847,
+        "overallScore": 100,
+        "actualScore": 100,
+        "expectedScore": 81.4,
+        "actualRunValue": 18.189,
+        "expectedRunValue": 7.841,
+        "combinedRunValue": 13.015,
         "aspects": {
-          "offense": 66.2,
-          "fielding": 54.7,
+          "offense": 85.5,
+          "fielding": 56.1,
           "baserunning": 50.8,
           "location": 53.4,
           "stuff": 54.7,
-          "pitching": 62.2
+          "pitching": 58.2
         }
       },
       "competitiveness": 15
@@ -3485,35 +3485,35 @@
         "clutch": 5.8
       },
       "awayRating": {
-        "overallScore": 93.6,
+        "overallScore": 91.2,
         "actualScore": 100,
-        "expectedScore": 81.4,
-        "actualRunValue": 13.914,
-        "expectedRunValue": 7.862,
-        "combinedRunValue": 10.888,
+        "expectedScore": 77.3,
+        "actualRunValue": 13.756,
+        "expectedRunValue": 6.82,
+        "combinedRunValue": 10.288,
         "aspects": {
-          "offense": 64.5,
-          "fielding": 60.3,
+          "offense": 73.5,
+          "fielding": 58,
           "baserunning": 50.8,
           "location": 52.8,
           "stuff": 51.9,
-          "pitching": 68.5
+          "pitching": 58.9
         }
       },
       "homeRating": {
-        "overallScore": 21.4,
-        "actualScore": 10.4,
-        "expectedScore": 32.5,
-        "actualRunValue": -9.901,
-        "expectedRunValue": -4.376,
-        "combinedRunValue": -7.139,
+        "overallScore": 16.8,
+        "actualScore": 3.4,
+        "expectedScore": 30.2,
+        "actualRunValue": -11.641,
+        "expectedRunValue": -4.947,
+        "combinedRunValue": -8.294,
         "aspects": {
-          "offense": 31.5,
-          "fielding": 53,
+          "offense": 41.1,
+          "fielding": 48.1,
           "baserunning": 50,
           "location": 51.7,
           "stuff": 49.4,
-          "pitching": 35.5
+          "pitching": 26.5
         }
       },
       "competitiveness": 15
@@ -3548,35 +3548,35 @@
         "clutch": 74.9
       },
       "awayRating": {
-        "overallScore": 8.9,
+        "overallScore": 0.6,
         "actualScore": 0,
-        "expectedScore": 23.7,
-        "actualRunValue": -13.954,
-        "expectedRunValue": -6.576,
-        "combinedRunValue": -10.265,
+        "expectedScore": 17.6,
+        "actualRunValue": -16.628,
+        "expectedRunValue": -8.092,
+        "combinedRunValue": -12.36,
         "aspects": {
-          "offense": 39.6,
-          "fielding": 45.2,
+          "offense": 47.8,
+          "fielding": 43.7,
           "baserunning": 50,
           "location": 49.2,
           "stuff": 48.9,
-          "pitching": 24.5
+          "pitching": 9.3
         }
       },
       "homeRating": {
-        "overallScore": 93,
+        "overallScore": 96.7,
         "actualScore": 100,
-        "expectedScore": 78.3,
-        "actualRunValue": 14.418,
-        "expectedRunValue": 7.063,
-        "combinedRunValue": 10.74,
+        "expectedScore": 80,
+        "actualRunValue": 15.835,
+        "expectedRunValue": 7.511,
+        "combinedRunValue": 11.673,
         "aspects": {
-          "offense": 75.5,
-          "fielding": 54.2,
+          "offense": 90.7,
+          "fielding": 51,
           "baserunning": 52.4,
           "location": 52.3,
           "stuff": 50,
-          "pitching": 60.4
+          "pitching": 52.2
         }
       },
       "competitiveness": 9
@@ -3611,35 +3611,35 @@
         "clutch": 97.2
       },
       "awayRating": {
-        "overallScore": 21.8,
-        "actualScore": 16.1,
-        "expectedScore": 27.6,
-        "actualRunValue": -8.483,
-        "expectedRunValue": -5.598,
-        "combinedRunValue": -7.04,
+        "overallScore": 0,
+        "actualScore": 0,
+        "expectedScore": 16.7,
+        "actualRunValue": -18.254,
+        "expectedRunValue": -8.314,
+        "combinedRunValue": -13.284,
         "aspects": {
-          "offense": 32.4,
-          "fielding": 55.5,
+          "offense": 40,
+          "fielding": 40.5,
           "baserunning": 50,
           "location": 51.7,
           "stuff": 52.7,
-          "pitching": 32.9
+          "pitching": 15
         }
       },
       "homeRating": {
-        "overallScore": 95.5,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 88.5,
-        "actualRunValue": 13.129,
-        "expectedRunValue": 9.627,
-        "combinedRunValue": 11.378,
+        "expectedScore": 84.8,
+        "actualRunValue": 18.601,
+        "expectedRunValue": 8.688,
+        "combinedRunValue": 13.645,
         "aspects": {
-          "offense": 67.1,
-          "fielding": 60,
+          "offense": 85,
+          "fielding": 58.8,
           "baserunning": 50,
           "location": 53.2,
           "stuff": 53,
-          "pitching": 67.6
+          "pitching": 60
         }
       },
       "competitiveness": 15
@@ -3674,35 +3674,35 @@
         "clutch": 83.7
       },
       "awayRating": {
-        "overallScore": 26.6,
-        "actualScore": 24.8,
-        "expectedScore": 28.4,
-        "actualRunValue": -6.301,
-        "expectedRunValue": -5.41,
-        "combinedRunValue": -5.855,
+        "overallScore": 20.7,
+        "actualScore": 10.8,
+        "expectedScore": 30.7,
+        "actualRunValue": -9.812,
+        "expectedRunValue": -4.816,
+        "combinedRunValue": -7.314,
         "aspects": {
-          "offense": 32.9,
-          "fielding": 56.7,
+          "offense": 43.5,
+          "fielding": 50.6,
           "baserunning": 50.8,
           "location": 51,
           "stuff": 49.5,
-          "pitching": 34.5
+          "pitching": 24.3
         }
       },
       "homeRating": {
-        "overallScore": 91.2,
-        "actualScore": 94.2,
-        "expectedScore": 88.3,
-        "actualRunValue": 11.052,
-        "expectedRunValue": 9.567,
-        "combinedRunValue": 10.31,
+        "overallScore": 90.6,
+        "actualScore": 100,
+        "expectedScore": 80,
+        "actualRunValue": 12.82,
+        "expectedRunValue": 7.492,
+        "combinedRunValue": 10.156,
         "aspects": {
-          "offense": 65.5,
-          "fielding": 58.2,
+          "offense": 75.7,
+          "fielding": 57.7,
           "baserunning": 50,
           "location": 52.7,
           "stuff": 58.5,
-          "pitching": 67.1
+          "pitching": 56.5
         }
       },
       "competitiveness": 15
@@ -3737,35 +3737,35 @@
         "clutch": 30.4
       },
       "awayRating": {
-        "overallScore": 92.2,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 74.9,
-        "actualRunValue": 14.879,
-        "expectedRunValue": 6.218,
-        "combinedRunValue": 10.549,
+        "expectedScore": 73.6,
+        "actualRunValue": 20.023,
+        "expectedRunValue": 5.891,
+        "combinedRunValue": 12.957,
         "aspects": {
-          "offense": 75,
-          "fielding": 57.7,
+          "offense": 88.2,
+          "fielding": 56.7,
           "baserunning": 50,
           "location": 53.1,
           "stuff": 46.2,
-          "pitching": 59.8
+          "pitching": 57.2
         }
       },
       "homeRating": {
-        "overallScore": 8.1,
+        "overallScore": 0,
         "actualScore": 0,
-        "expectedScore": 25.1,
-        "actualRunValue": -14.743,
-        "expectedRunValue": -6.22,
-        "combinedRunValue": -10.481,
+        "expectedScore": 18.1,
+        "actualRunValue": -22.336,
+        "expectedRunValue": -7.975,
+        "combinedRunValue": -15.155,
         "aspects": {
-          "offense": 40.2,
-          "fielding": 45.8,
+          "offense": 42.8,
+          "fielding": 37.5,
           "baserunning": 48.5,
           "location": 51.1,
           "stuff": 41.5,
-          "pitching": 25
+          "pitching": 11.8
         }
       },
       "competitiveness": 15
@@ -3800,35 +3800,35 @@
         "clutch": 19.5
       },
       "awayRating": {
-        "overallScore": 92.2,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 78.1,
-        "actualRunValue": 14.063,
-        "expectedRunValue": 7.024,
-        "combinedRunValue": 10.544,
+        "expectedScore": 78.4,
+        "actualRunValue": 21.794,
+        "expectedRunValue": 7.11,
+        "combinedRunValue": 14.452,
         "aspects": {
-          "offense": 76.3,
-          "fielding": 60.2,
+          "offense": 96.5,
+          "fielding": 59,
           "baserunning": 51.6,
           "location": 51.8,
           "stuff": 50.5,
-          "pitching": 53.8
+          "pitching": 50.4
         }
       },
       "homeRating": {
-        "overallScore": 24.6,
-        "actualScore": 11.7,
-        "expectedScore": 37.5,
-        "actualRunValue": -9.575,
-        "expectedRunValue": -3.131,
-        "combinedRunValue": -6.353,
+        "overallScore": 0,
+        "actualScore": 0,
+        "expectedScore": 22.9,
+        "actualRunValue": -21.483,
+        "expectedRunValue": -6.768,
+        "combinedRunValue": -14.125,
         "aspects": {
-          "offense": 46.2,
-          "fielding": 54.8,
+          "offense": 49.6,
+          "fielding": 40.2,
           "baserunning": 50,
           "location": 52.1,
           "stuff": 47.9,
-          "pitching": 23.7
+          "pitching": 3.5
         }
       },
       "competitiveness": 15
@@ -3863,35 +3863,35 @@
         "clutch": 93.1
       },
       "awayRating": {
-        "overallScore": 13.3,
-        "actualScore": 8.6,
-        "expectedScore": 18,
-        "actualRunValue": -10.357,
-        "expectedRunValue": -8.002,
-        "combinedRunValue": -9.179,
+        "overallScore": 7.2,
+        "actualScore": 0,
+        "expectedScore": 17,
+        "actualRunValue": -13.147,
+        "expectedRunValue": -8.26,
+        "combinedRunValue": -10.703,
         "aspects": {
-          "offense": 39.9,
-          "fielding": 49.8,
+          "offense": 44.8,
+          "fielding": 45.8,
           "baserunning": 50,
           "location": 49.9,
           "stuff": 50.1,
-          "pitching": 24.4
+          "pitching": 17.2
         }
       },
       "homeRating": {
-        "overallScore": 94.7,
-        "actualScore": 99.6,
-        "expectedScore": 89.7,
-        "actualRunValue": 12.407,
-        "expectedRunValue": 9.925,
-        "combinedRunValue": 11.166,
+        "overallScore": 95.7,
+        "actualScore": 100,
+        "expectedScore": 86.1,
+        "actualRunValue": 13.836,
+        "expectedRunValue": 9.026,
+        "combinedRunValue": 11.431,
         "aspects": {
-          "offense": 75.6,
-          "fielding": 53.4,
+          "offense": 82.8,
+          "fielding": 52.2,
           "baserunning": 53.2,
           "location": 52.7,
           "stuff": 55.4,
-          "pitching": 60.1
+          "pitching": 55.2
         }
       },
       "competitiveness": 22
@@ -3926,35 +3926,35 @@
         "clutch": 0
       },
       "awayRating": {
-        "overallScore": 83.7,
-        "actualScore": 97.6,
-        "expectedScore": 69.9,
-        "actualRunValue": 11.898,
-        "expectedRunValue": 4.973,
-        "combinedRunValue": 8.436,
+        "overallScore": 87.1,
+        "actualScore": 100,
+        "expectedScore": 68,
+        "actualRunValue": 14.077,
+        "expectedRunValue": 4.491,
+        "combinedRunValue": 9.284,
         "aspects": {
-          "offense": 62.5,
-          "fielding": 57.9,
+          "offense": 77.6,
+          "fielding": 55.3,
           "baserunning": 50,
           "location": 52.6,
           "stuff": 56.3,
-          "pitching": 62.3
+          "pitching": 52.9
         }
       },
       "homeRating": {
-        "overallScore": 25.2,
-        "actualScore": 11.7,
-        "expectedScore": 38.7,
-        "actualRunValue": -9.577,
-        "expectedRunValue": -2.834,
-        "combinedRunValue": -6.205,
+        "overallScore": 10.1,
+        "actualScore": 0,
+        "expectedScore": 29.8,
+        "actualRunValue": -14.919,
+        "expectedRunValue": -5.041,
+        "combinedRunValue": -9.98,
         "aspects": {
-          "offense": 37.7,
-          "fielding": 46.7,
+          "offense": 47.1,
+          "fielding": 37.4,
           "baserunning": 50,
           "location": 54.5,
           "stuff": 58.8,
-          "pitching": 37.5
+          "pitching": 22.4
         }
       },
       "competitiveness": 15
@@ -3989,35 +3989,35 @@
         "clutch": 77.7
       },
       "awayRating": {
-        "overallScore": 27.4,
-        "actualScore": 9.8,
-        "expectedScore": 45,
-        "actualRunValue": -10.06,
-        "expectedRunValue": -1.262,
-        "combinedRunValue": -5.661,
+        "overallScore": 0,
+        "actualScore": 0,
+        "expectedScore": 31.2,
+        "actualRunValue": -20.667,
+        "expectedRunValue": -4.708,
+        "combinedRunValue": -12.687,
         "aspects": {
-          "offense": 40,
-          "fielding": 50.4,
+          "offense": 44.6,
+          "fielding": 38,
           "baserunning": 48.5,
           "location": 51.2,
           "stuff": 46.2,
-          "pitching": 39
+          "pitching": 18.5
         }
       },
       "homeRating": {
-        "overallScore": 90.2,
+        "overallScore": 100,
         "actualScore": 100,
-        "expectedScore": 71.3,
-        "actualRunValue": 14.776,
-        "expectedRunValue": 5.333,
-        "combinedRunValue": 10.055,
+        "expectedScore": 72.6,
+        "actualRunValue": 21.712,
+        "expectedRunValue": 5.658,
+        "combinedRunValue": 13.685,
         "aspects": {
-          "offense": 61,
-          "fielding": 65.8,
+          "offense": 81.5,
+          "fielding": 64.4,
           "baserunning": 52.4,
           "location": 51.8,
           "stuff": 54.8,
-          "pitching": 60
+          "pitching": 55.4
         }
       },
       "competitiveness": 12
@@ -4052,35 +4052,35 @@
         "clutch": 85.5
       },
       "awayRating": {
-        "overallScore": 24.6,
-        "actualScore": 11.7,
-        "expectedScore": 37.5,
-        "actualRunValue": -9.573,
-        "expectedRunValue": -3.133,
-        "combinedRunValue": -6.353,
+        "overallScore": 12.3,
+        "actualScore": 0,
+        "expectedScore": 33.3,
+        "actualRunValue": -14.703,
+        "expectedRunValue": -4.165,
+        "combinedRunValue": -9.434,
         "aspects": {
-          "offense": 37.6,
-          "fielding": 52.1,
+          "offense": 44,
+          "fielding": 44.8,
           "baserunning": 50.8,
           "location": 51.6,
           "stuff": 51.2,
-          "pitching": 33.6
+          "pitching": 22
         }
       },
       "homeRating": {
-        "overallScore": 89.2,
+        "overallScore": 92.8,
         "actualScore": 100,
-        "expectedScore": 75.4,
-        "actualRunValue": 13.263,
-        "expectedRunValue": 6.361,
-        "combinedRunValue": 9.812,
+        "expectedScore": 71.5,
+        "actualRunValue": 16.017,
+        "expectedRunValue": 5.373,
+        "combinedRunValue": 10.695,
         "aspects": {
-          "offense": 66.4,
-          "fielding": 59.6,
+          "offense": 78,
+          "fielding": 57.9,
           "baserunning": 50,
           "location": 52.2,
           "stuff": 53.2,
-          "pitching": 62.4
+          "pitching": 56
         }
       },
       "competitiveness": 15
@@ -4115,35 +4115,35 @@
         "clutch": 23.7
       },
       "awayRating": {
-        "overallScore": 85.8,
-        "actualScore": 88.5,
-        "expectedScore": 83.1,
-        "actualRunValue": 9.624,
-        "expectedRunValue": 8.269,
-        "combinedRunValue": 8.947,
+        "overallScore": 100,
+        "actualScore": 100,
+        "expectedScore": 85,
+        "actualRunValue": 17.396,
+        "expectedRunValue": 8.748,
+        "combinedRunValue": 13.072,
         "aspects": {
-          "offense": 60.7,
-          "fielding": 57.7,
+          "offense": 84.9,
+          "fielding": 57.1,
           "baserunning": 50,
           "location": 54.2,
           "stuff": 55.7,
-          "pitching": 65.7
+          "pitching": 58.6
         }
       },
       "homeRating": {
-        "overallScore": 30.9,
-        "actualScore": 29.4,
-        "expectedScore": 32.5,
-        "actualRunValue": -5.156,
-        "expectedRunValue": -4.38,
-        "combinedRunValue": -4.768,
+        "overallScore": 1,
+        "actualScore": 0,
+        "expectedScore": 18.2,
+        "actualRunValue": -16.562,
+        "expectedRunValue": -7.948,
+        "combinedRunValue": -12.255,
         "aspects": {
-          "offense": 34.3,
-          "fielding": 56.9,
+          "offense": 41.4,
+          "fielding": 43.7,
           "baserunning": 50,
           "location": 51.3,
           "stuff": 50.8,
-          "pitching": 39.3
+          "pitching": 15.1
         }
       },
       "competitiveness": 15
@@ -4180,35 +4180,35 @@
         "clutch": 47.4
       },
       "awayRating": {
-        "overallScore": 57.8,
-        "actualScore": 49.5,
-        "expectedScore": 66,
-        "actualRunValue": -0.113,
-        "expectedRunValue": 4.008,
-        "combinedRunValue": 1.948,
+        "overallScore": 64.9,
+        "actualScore": 63.5,
+        "expectedScore": 66.4,
+        "actualRunValue": 3.376,
+        "expectedRunValue": 4.097,
+        "combinedRunValue": 3.737,
         "aspects": {
-          "offense": 47,
-          "fielding": 55.4,
+          "offense": 64.5,
+          "fielding": 53.9,
           "baserunning": 50,
           "location": 50.9,
           "stuff": 55.7,
-          "pitching": 54.2
+          "pitching": 45.3
         }
       },
       "homeRating": {
-        "overallScore": 62.8,
-        "actualScore": 72.6,
-        "expectedScore": 53.1,
-        "actualRunValue": 5.65,
-        "expectedRunValue": 0.765,
-        "combinedRunValue": 3.208,
+        "overallScore": 48.6,
+        "actualScore": 51,
+        "expectedScore": 46.2,
+        "actualRunValue": 0.262,
+        "expectedRunValue": -0.938,
+        "combinedRunValue": -0.338,
         "aspects": {
-          "offense": 45.8,
-          "fielding": 63.8,
+          "offense": 54.7,
+          "fielding": 58.1,
           "baserunning": 49.1,
           "location": 53.9,
           "stuff": 52.9,
-          "pitching": 53
+          "pitching": 35.5
         }
       },
       "competitiveness": 88
@@ -4243,35 +4243,35 @@
         "clutch": 66
       },
       "awayRating": {
-        "overallScore": 59.8,
-        "actualScore": 59.3,
-        "expectedScore": 60.5,
-        "actualRunValue": 2.326,
-        "expectedRunValue": 2.633,
-        "combinedRunValue": 2.462,
+        "overallScore": 52.5,
+        "actualScore": 52.6,
+        "expectedScore": 52.4,
+        "actualRunValue": 0.654,
+        "expectedRunValue": 0.596,
+        "combinedRunValue": 0.628,
         "aspects": {
-          "offense": 51.8,
-          "fielding": 58.8,
+          "offense": 64.7,
+          "fielding": 53.7,
           "baserunning": 50,
           "location": 50.7,
           "stuff": 53.6,
-          "pitching": 48.5
+          "pitching": 32.8
         }
       },
       "homeRating": {
-        "overallScore": 58.8,
-        "actualScore": 60.4,
-        "expectedScore": 56.7,
-        "actualRunValue": 2.61,
-        "expectedRunValue": 1.664,
-        "combinedRunValue": 2.192,
+        "overallScore": 55.7,
+        "actualScore": 56,
+        "expectedScore": 55.3,
+        "actualRunValue": 1.491,
+        "expectedRunValue": 1.328,
+        "combinedRunValue": 1.419,
         "aspects": {
-          "offense": 51.5,
-          "fielding": 57.3,
+          "offense": 67.2,
+          "fielding": 51.9,
           "baserunning": 50.1,
           "location": 53.3,
           "stuff": 55.6,
-          "pitching": 48.2
+          "pitching": 35.3
         }
       },
       "competitiveness": 88
@@ -4306,35 +4306,35 @@
         "clutch": 52.3
       },
       "awayRating": {
-        "overallScore": 55.1,
-        "actualScore": 52.6,
-        "expectedScore": 57.7,
-        "actualRunValue": 0.642,
-        "expectedRunValue": 1.927,
-        "combinedRunValue": 1.269,
+        "overallScore": 52.8,
+        "actualScore": 52.9,
+        "expectedScore": 52.7,
+        "actualRunValue": 0.727,
+        "expectedRunValue": 0.669,
+        "combinedRunValue": 0.699,
         "aspects": {
-          "offense": 42.8,
-          "fielding": 55.1,
+          "offense": 51.3,
+          "fielding": 52.9,
           "baserunning": 50.8,
           "location": 53.9,
           "stuff": 51.7,
-          "pitching": 55.5
+          "pitching": 46.7
         }
       },
       "homeRating": {
-        "overallScore": 59.8,
-        "actualScore": 63.2,
-        "expectedScore": 56.2,
-        "actualRunValue": 3.304,
-        "expectedRunValue": 1.546,
-        "combinedRunValue": 2.446,
+        "overallScore": 55.2,
+        "actualScore": 55.4,
+        "expectedScore": 54.9,
+        "actualRunValue": 1.355,
+        "expectedRunValue": 1.219,
+        "combinedRunValue": 1.289,
         "aspects": {
-          "offense": 44.5,
-          "fielding": 56.9,
+          "offense": 53.3,
+          "fielding": 52,
           "baserunning": 49,
           "location": 54.4,
           "stuff": 56.5,
-          "pitching": 57.2
+          "pitching": 48.7
         }
       },
       "competitiveness": 88
@@ -4369,35 +4369,35 @@
         "clutch": 58.3
       },
       "awayRating": {
-        "overallScore": 54,
-        "actualScore": 46.5,
-        "expectedScore": 61.5,
-        "actualRunValue": -0.881,
-        "expectedRunValue": 2.863,
-        "combinedRunValue": 0.991,
+        "overallScore": 51.2,
+        "actualScore": 49.5,
+        "expectedScore": 52.9,
+        "actualRunValue": -0.135,
+        "expectedRunValue": 0.717,
+        "combinedRunValue": 0.291,
         "aspects": {
-          "offense": 44.9,
-          "fielding": 60.4,
+          "offense": 50.8,
+          "fielding": 57.9,
           "baserunning": 48.5,
           "location": 51.4,
           "stuff": 51.8,
-          "pitching": 49.7
+          "pitching": 43.4
         }
       },
       "homeRating": {
-        "overallScore": 74.7,
-        "actualScore": 84.4,
-        "expectedScore": 65,
-        "actualRunValue": 8.596,
-        "expectedRunValue": 3.739,
-        "combinedRunValue": 6.168,
+        "overallScore": 67.9,
+        "actualScore": 71,
+        "expectedScore": 64.7,
+        "actualRunValue": 5.262,
+        "expectedRunValue": 3.685,
+        "combinedRunValue": 4.474,
         "aspects": {
-          "offense": 50.3,
-          "fielding": 67.6,
+          "offense": 56.6,
+          "fielding": 60.3,
           "baserunning": 51.6,
           "location": 50.6,
           "stuff": 51.8,
-          "pitching": 55.1
+          "pitching": 49.2
         }
       },
       "competitiveness": 88
@@ -4432,35 +4432,35 @@
         "clutch": 61.8
       },
       "awayRating": {
-        "overallScore": 45.5,
-        "actualScore": 34,
-        "expectedScore": 56.9,
-        "actualRunValue": -3.989,
-        "expectedRunValue": 1.724,
-        "combinedRunValue": -1.132,
+        "overallScore": 43.8,
+        "actualScore": 32.9,
+        "expectedScore": 54.7,
+        "actualRunValue": -4.287,
+        "expectedRunValue": 1.177,
+        "combinedRunValue": -1.555,
         "aspects": {
-          "offense": 59.6,
-          "fielding": 51.8,
+          "offense": 76.3,
+          "fielding": 44.5,
           "baserunning": 50,
           "location": 50,
           "stuff": 58.8,
-          "pitching": 32.3
+          "pitching": 21.2
         }
       },
       "homeRating": {
-        "overallScore": 72,
-        "actualScore": 84.5,
-        "expectedScore": 59.5,
-        "actualRunValue": 8.616,
-        "expectedRunValue": 2.379,
-        "combinedRunValue": 5.498,
+        "overallScore": 60.9,
+        "actualScore": 71.8,
+        "expectedScore": 50,
+        "actualRunValue": 5.459,
+        "expectedRunValue": -0.011,
+        "combinedRunValue": 2.724,
         "aspects": {
-          "offense": 67.7,
-          "fielding": 61.3,
+          "offense": 78.8,
+          "fielding": 55.7,
           "baserunning": 51.5,
           "location": 51.2,
           "stuff": 55.1,
-          "pitching": 40.4
+          "pitching": 23.7
         }
       },
       "competitiveness": 88
@@ -4495,35 +4495,35 @@
         "clutch": 39.8
       },
       "awayRating": {
-        "overallScore": 61.7,
-        "actualScore": 70.4,
-        "expectedScore": 52.9,
-        "actualRunValue": 5.104,
-        "expectedRunValue": 0.722,
-        "combinedRunValue": 2.913,
+        "overallScore": 59,
+        "actualScore": 70.1,
+        "expectedScore": 47.9,
+        "actualRunValue": 5.03,
+        "expectedRunValue": -0.519,
+        "combinedRunValue": 2.256,
         "aspects": {
-          "offense": 51.1,
-          "fielding": 64,
+          "offense": 65.1,
+          "fielding": 56.8,
           "baserunning": 50,
           "location": 51.2,
           "stuff": 55.9,
-          "pitching": 45.4
+          "pitching": 35.9
         }
       },
       "homeRating": {
-        "overallScore": 60,
-        "actualScore": 52.8,
-        "expectedScore": 67.2,
-        "actualRunValue": 0.709,
-        "expectedRunValue": 4.288,
-        "combinedRunValue": 2.499,
+        "overallScore": 45.2,
+        "actualScore": 34.3,
+        "expectedScore": 56.1,
+        "actualRunValue": -3.925,
+        "expectedRunValue": 1.527,
+        "combinedRunValue": -1.199,
         "aspects": {
-          "offense": 54.6,
-          "fielding": 56.2,
+          "offense": 64.1,
+          "fielding": 45.7,
           "baserunning": 50,
           "location": 51.4,
           "stuff": 50.7,
-          "pitching": 48.9
+          "pitching": 34.9
         }
       },
       "competitiveness": 88
@@ -4558,35 +4558,35 @@
         "clutch": 29.5
       },
       "awayRating": {
-        "overallScore": 73.2,
-        "actualScore": 74,
-        "expectedScore": 72.3,
-        "actualRunValue": 6.003,
-        "expectedRunValue": 5.585,
-        "combinedRunValue": 5.794,
+        "overallScore": 70.4,
+        "actualScore": 75.3,
+        "expectedScore": 65.5,
+        "actualRunValue": 6.321,
+        "expectedRunValue": 3.882,
+        "combinedRunValue": 5.102,
         "aspects": {
-          "offense": 57.4,
-          "fielding": 65.6,
+          "offense": 67.6,
+          "fielding": 60.7,
           "baserunning": 51.6,
           "location": 51.9,
           "stuff": 53.6,
-          "pitching": 47.8
+          "pitching": 39.6
         }
       },
       "homeRating": {
-        "overallScore": 59.3,
-        "actualScore": 60.8,
-        "expectedScore": 57.8,
-        "actualRunValue": 2.7,
-        "expectedRunValue": 1.951,
-        "combinedRunValue": 2.326,
+        "overallScore": 49.2,
+        "actualScore": 45.6,
+        "expectedScore": 52.8,
+        "actualRunValue": -1.093,
+        "expectedRunValue": 0.7,
+        "combinedRunValue": -0.196,
         "aspects": {
-          "offense": 52.2,
-          "fielding": 63.8,
+          "offense": 60.4,
+          "fielding": 55.5,
           "baserunning": 50,
           "location": 51.9,
           "stuff": 53.1,
-          "pitching": 42.6
+          "pitching": 32.4
         }
       },
       "competitiveness": 88
@@ -4621,35 +4621,35 @@
         "clutch": 57.2
       },
       "awayRating": {
-        "overallScore": 68.1,
-        "actualScore": 66.7,
-        "expectedScore": 69.4,
-        "actualRunValue": 4.187,
-        "expectedRunValue": 4.862,
-        "combinedRunValue": 4.525,
+        "overallScore": 53.6,
+        "actualScore": 49.9,
+        "expectedScore": 57.3,
+        "actualRunValue": -0.037,
+        "expectedRunValue": 1.825,
+        "combinedRunValue": 0.894,
         "aspects": {
-          "offense": 55,
-          "fielding": 59.4,
+          "offense": 58.4,
+          "fielding": 53.3,
           "baserunning": 48.3,
           "location": 53.6,
           "stuff": 55.1,
-          "pitching": 54.1
+          "pitching": 41.3
         }
       },
       "homeRating": {
-        "overallScore": 49.4,
-        "actualScore": 52.3,
-        "expectedScore": 46.5,
-        "actualRunValue": 0.581,
-        "expectedRunValue": -0.872,
-        "combinedRunValue": -0.146,
+        "overallScore": 54.4,
+        "actualScore": 58.9,
+        "expectedScore": 49.9,
+        "actualRunValue": 2.227,
+        "expectedRunValue": -0.027,
+        "combinedRunValue": 1.1,
         "aspects": {
-          "offense": 45.9,
-          "fielding": 60.1,
+          "offense": 58.7,
+          "fielding": 56.5,
           "baserunning": 49.1,
           "location": 51.2,
           "stuff": 44.6,
-          "pitching": 45
+          "pitching": 41.6
         }
       },
       "competitiveness": 88
@@ -4684,35 +4684,35 @@
         "clutch": 68.6
       },
       "awayRating": {
-        "overallScore": 41.5,
-        "actualScore": 45.2,
-        "expectedScore": 37.7,
-        "actualRunValue": -1.204,
-        "expectedRunValue": -3.063,
-        "combinedRunValue": -2.133,
+        "overallScore": 35.7,
+        "actualScore": 42.7,
+        "expectedScore": 28.7,
+        "actualRunValue": -1.822,
+        "expectedRunValue": -5.316,
+        "combinedRunValue": -3.569,
         "aspects": {
-          "offense": 44.7,
-          "fielding": 63.6,
+          "offense": 58.8,
+          "fielding": 56.6,
           "baserunning": 49.3,
           "location": 50.8,
           "stuff": 52.6,
-          "pitching": 33.5
+          "pitching": 20.5
         }
       },
       "homeRating": {
-        "overallScore": 83.9,
-        "actualScore": 82.1,
-        "expectedScore": 85.6,
-        "actualRunValue": 8.018,
-        "expectedRunValue": 8.909,
-        "combinedRunValue": 8.464,
+        "overallScore": 72.9,
+        "actualScore": 66.5,
+        "expectedScore": 79.3,
+        "actualRunValue": 4.132,
+        "expectedRunValue": 7.334,
+        "combinedRunValue": 5.733,
         "aspects": {
-          "offense": 66.5,
-          "fielding": 60.7,
+          "offense": 79.5,
+          "fielding": 50.8,
           "baserunning": 50,
           "location": 52.6,
           "stuff": 54.9,
-          "pitching": 55.3
+          "pitching": 41.2
         }
       },
       "competitiveness": 88
@@ -4747,35 +4747,35 @@
         "clutch": 61.6
       },
       "awayRating": {
-        "overallScore": 61.1,
-        "actualScore": 57.1,
-        "expectedScore": 65.1,
-        "actualRunValue": 1.776,
-        "expectedRunValue": 3.763,
-        "combinedRunValue": 2.77,
+        "overallScore": 54.6,
+        "actualScore": 51.2,
+        "expectedScore": 58,
+        "actualRunValue": 0.302,
+        "expectedRunValue": 2.002,
+        "combinedRunValue": 1.152,
         "aspects": {
-          "offense": 47.8,
-          "fielding": 55.6,
+          "offense": 59.6,
+          "fielding": 49.6,
           "baserunning": 49.1,
           "location": 53.6,
           "stuff": 58.8,
-          "pitching": 56.3
+          "pitching": 43.8
         }
       },
       "homeRating": {
-        "overallScore": 60,
-        "actualScore": 65.4,
-        "expectedScore": 54.6,
-        "actualRunValue": 3.846,
-        "expectedRunValue": 1.152,
-        "combinedRunValue": 2.499,
+        "overallScore": 54.1,
+        "actualScore": 58,
+        "expectedScore": 50.3,
+        "actualRunValue": 1.989,
+        "expectedRunValue": 0.082,
+        "combinedRunValue": 1.036,
         "aspects": {
-          "offense": 43.7,
-          "fielding": 62.2,
+          "offense": 56.2,
+          "fielding": 55.6,
           "baserunning": 50.8,
           "location": 52.7,
           "stuff": 53.5,
-          "pitching": 52.2
+          "pitching": 40.4
         }
       },
       "competitiveness": 88
@@ -4810,35 +4810,35 @@
         "clutch": 50.2
       },
       "awayRating": {
-        "overallScore": 57.3,
-        "actualScore": 47.9,
-        "expectedScore": 66.7,
-        "actualRunValue": -0.522,
-        "expectedRunValue": 4.165,
-        "combinedRunValue": 1.822,
+        "overallScore": 62.3,
+        "actualScore": 57.7,
+        "expectedScore": 66.8,
+        "actualRunValue": 1.925,
+        "expectedRunValue": 4.204,
+        "combinedRunValue": 3.065,
         "aspects": {
-          "offense": 51.2,
-          "fielding": 55.9,
+          "offense": 61.7,
+          "fielding": 55.2,
           "baserunning": 50.8,
           "location": 51.5,
           "stuff": 52.2,
-          "pitching": 48.8
+          "pitching": 43.9
         }
       },
       "homeRating": {
-        "overallScore": 61,
-        "actualScore": 71.6,
-        "expectedScore": 50.3,
-        "actualRunValue": 5.407,
-        "expectedRunValue": 0.076,
-        "combinedRunValue": 2.742,
+        "overallScore": 51.4,
+        "actualScore": 56.9,
+        "expectedScore": 45.9,
+        "actualRunValue": 1.723,
+        "expectedRunValue": -1.015,
+        "combinedRunValue": 0.354,
         "aspects": {
-          "offense": 51.2,
-          "fielding": 60.3,
+          "offense": 56.1,
+          "fielding": 56.4,
           "baserunning": 49,
           "location": 52.1,
           "stuff": 57,
-          "pitching": 48.8
+          "pitching": 38.3
         }
       },
       "competitiveness": 88
@@ -4873,35 +4873,35 @@
         "clutch": 59.3
       },
       "awayRating": {
-        "overallScore": 53.6,
-        "actualScore": 55.4,
-        "expectedScore": 51.8,
-        "actualRunValue": 1.361,
-        "expectedRunValue": 0.441,
-        "combinedRunValue": 0.908,
+        "overallScore": 47.2,
+        "actualScore": 46,
+        "expectedScore": 48.6,
+        "actualRunValue": -1.008,
+        "expectedRunValue": -0.362,
+        "combinedRunValue": -0.69,
         "aspects": {
-          "offense": 50.4,
-          "fielding": 52.5,
+          "offense": 65.1,
+          "fielding": 46.9,
           "baserunning": 50,
           "location": 51.2,
           "stuff": 57.4,
-          "pitching": 48.6
+          "pitching": 32.5
         }
       },
       "homeRating": {
-        "overallScore": 56.7,
-        "actualScore": 55.3,
-        "expectedScore": 58,
-        "actualRunValue": 1.33,
-        "expectedRunValue": 2.012,
-        "combinedRunValue": 1.666,
+        "overallScore": 53.3,
+        "actualScore": 54.2,
+        "expectedScore": 52.3,
+        "actualRunValue": 1.053,
+        "expectedRunValue": 0.566,
+        "combinedRunValue": 0.813,
         "aspects": {
-          "offense": 51.4,
-          "fielding": 53.5,
+          "offense": 67.5,
+          "fielding": 49.1,
           "baserunning": 50.8,
           "location": 52.8,
           "stuff": 56.7,
-          "pitching": 49.6
+          "pitching": 34.9
         }
       },
       "competitiveness": 88
@@ -4936,35 +4936,35 @@
         "clutch": 58.3
       },
       "awayRating": {
-        "overallScore": 51.8,
-        "actualScore": 62.5,
-        "expectedScore": 41.1,
-        "actualRunValue": 3.121,
-        "expectedRunValue": -2.235,
-        "combinedRunValue": 0.443,
+        "overallScore": 45,
+        "actualScore": 51.9,
+        "expectedScore": 38.2,
+        "actualRunValue": 0.469,
+        "expectedRunValue": -2.955,
+        "combinedRunValue": -1.243,
         "aspects": {
-          "offense": 41.1,
-          "fielding": 63.2,
+          "offense": 48.3,
+          "fielding": 59.4,
           "baserunning": 50.8,
           "location": 50.4,
           "stuff": 53.7,
-          "pitching": 46.3
+          "pitching": 36.2
         }
       },
       "homeRating": {
-        "overallScore": 72.8,
-        "actualScore": 63.8,
-        "expectedScore": 81.8,
-        "actualRunValue": 3.442,
-        "expectedRunValue": 7.958,
-        "combinedRunValue": 5.7,
+        "overallScore": 74.9,
+        "actualScore": 69.4,
+        "expectedScore": 80.5,
+        "actualRunValue": 4.85,
+        "expectedRunValue": 7.621,
+        "combinedRunValue": 6.236,
         "aspects": {
-          "offense": 53.7,
-          "fielding": 57.9,
+          "offense": 63.8,
+          "fielding": 57,
           "baserunning": 50.8,
           "location": 52.1,
           "stuff": 55.2,
-          "pitching": 58.9
+          "pitching": 51.7
         }
       },
       "competitiveness": 88
@@ -4999,35 +4999,35 @@
         "clutch": 61.1
       },
       "awayRating": {
-        "overallScore": 46,
-        "actualScore": 46.4,
-        "expectedScore": 45.6,
-        "actualRunValue": -0.908,
-        "expectedRunValue": -1.107,
-        "combinedRunValue": -1.008,
+        "overallScore": 28.1,
+        "actualScore": 19.5,
+        "expectedScore": 36.7,
+        "actualRunValue": -7.613,
+        "expectedRunValue": -3.332,
+        "combinedRunValue": -5.472,
         "aspects": {
-          "offense": 44.1,
-          "fielding": 56,
+          "offense": 53.6,
+          "fielding": 45,
           "baserunning": 48.3,
           "location": 51.5,
           "stuff": 53.5,
-          "pitching": 46.6
+          "pitching": 30.1
         }
       },
       "homeRating": {
-        "overallScore": 73.1,
-        "actualScore": 74.1,
-        "expectedScore": 72.1,
-        "actualRunValue": 6.024,
-        "expectedRunValue": 5.514,
-        "combinedRunValue": 5.769,
+        "overallScore": 77.7,
+        "actualScore": 86.6,
+        "expectedScore": 68.8,
+        "actualRunValue": 9.15,
+        "expectedRunValue": 4.697,
+        "combinedRunValue": 6.924,
         "aspects": {
-          "offense": 53.4,
-          "fielding": 61.8,
+          "offense": 69.9,
+          "fielding": 59.3,
           "baserunning": 50.8,
           "location": 53.2,
           "stuff": 54,
-          "pitching": 55.9
+          "pitching": 46.4
         }
       },
       "competitiveness": 88
@@ -5062,35 +5062,35 @@
         "clutch": 64.9
       },
       "awayRating": {
-        "overallScore": 48.4,
-        "actualScore": 49.6,
-        "expectedScore": 47.2,
-        "actualRunValue": -0.108,
-        "expectedRunValue": -0.697,
-        "combinedRunValue": -0.402,
+        "overallScore": 51,
+        "actualScore": 59.8,
+        "expectedScore": 42.1,
+        "actualRunValue": 2.46,
+        "expectedRunValue": -1.967,
+        "combinedRunValue": 0.246,
         "aspects": {
-          "offense": 48.9,
-          "fielding": 57.6,
+          "offense": 63.7,
+          "fielding": 56.5,
           "baserunning": 49.9,
           "location": 51.8,
           "stuff": 54.3,
-          "pitching": 41
+          "pitching": 31.4
         }
       },
       "homeRating": {
-        "overallScore": 66.9,
-        "actualScore": 66.8,
-        "expectedScore": 67,
-        "actualRunValue": 4.192,
-        "expectedRunValue": 4.26,
-        "combinedRunValue": 4.226,
+        "overallScore": 55.6,
+        "actualScore": 47.1,
+        "expectedScore": 64.1,
+        "actualRunValue": -0.733,
+        "expectedRunValue": 3.526,
+        "combinedRunValue": 1.396,
         "aspects": {
-          "offense": 59,
-          "fielding": 55.5,
+          "offense": 68.6,
+          "fielding": 47.7,
           "baserunning": 49.1,
           "location": 52.5,
           "stuff": 58.4,
-          "pitching": 51.1
+          "pitching": 36.3
         }
       },
       "competitiveness": 88
@@ -5125,35 +5125,35 @@
         "clutch": 72.9
       },
       "awayRating": {
-        "overallScore": 65.2,
-        "actualScore": 73.3,
-        "expectedScore": 57,
-        "actualRunValue": 5.83,
-        "expectedRunValue": 1.745,
-        "combinedRunValue": 3.788,
+        "overallScore": 52.8,
+        "actualScore": 55.1,
+        "expectedScore": 50.6,
+        "actualRunValue": 1.265,
+        "expectedRunValue": 0.157,
+        "combinedRunValue": 0.711,
         "aspects": {
-          "offense": 52.9,
-          "fielding": 66.8,
+          "offense": 59.9,
+          "fielding": 58.8,
           "baserunning": 50.8,
           "location": 50.6,
           "stuff": 50.4,
-          "pitching": 44.7
+          "pitching": 33.3
         }
       },
       "homeRating": {
         "overallScore": 63.9,
-        "actualScore": 58,
-        "expectedScore": 69.9,
-        "actualRunValue": 1.991,
-        "expectedRunValue": 4.98,
-        "combinedRunValue": 3.486,
+        "actualScore": 62.9,
+        "expectedScore": 65,
+        "actualRunValue": 3.226,
+        "expectedRunValue": 3.738,
+        "combinedRunValue": 3.482,
         "aspects": {
-          "offense": 55.3,
-          "fielding": 60.8,
+          "offense": 66.7,
+          "fielding": 56.2,
           "baserunning": 50,
           "location": 53.1,
           "stuff": 52,
-          "pitching": 47.1
+          "pitching": 40.1
         }
       },
       "competitiveness": 88
@@ -5188,35 +5188,35 @@
         "clutch": 62.7
       },
       "awayRating": {
-        "overallScore": 74.6,
-        "actualScore": 80.8,
-        "expectedScore": 68.5,
-        "actualRunValue": 7.709,
-        "expectedRunValue": 4.614,
-        "combinedRunValue": 6.162,
+        "overallScore": 64.4,
+        "actualScore": 65.6,
+        "expectedScore": 63.1,
+        "actualRunValue": 3.904,
+        "expectedRunValue": 3.275,
+        "combinedRunValue": 3.59,
         "aspects": {
-          "offense": 57.7,
-          "fielding": 61.2,
+          "offense": 60.6,
+          "fielding": 57.5,
           "baserunning": 50,
           "location": 52.4,
           "stuff": 49.4,
-          "pitching": 55.7
+          "pitching": 46.1
         }
       },
       "homeRating": {
-        "overallScore": 47.7,
-        "actualScore": 43.2,
-        "expectedScore": 52.2,
-        "actualRunValue": -1.698,
-        "expectedRunValue": 0.543,
-        "combinedRunValue": -0.577,
+        "overallScore": 51.3,
+        "actualScore": 51.2,
+        "expectedScore": 51.4,
+        "actualRunValue": 0.31,
+        "expectedRunValue": 0.354,
+        "combinedRunValue": 0.332,
         "aspects": {
-          "offense": 44.3,
-          "fielding": 60.4,
+          "offense": 53.9,
+          "fielding": 57.2,
           "baserunning": 50,
           "location": 51.3,
           "stuff": 53,
-          "pitching": 42.3
+          "pitching": 39.4
         }
       },
       "competitiveness": 88
@@ -5251,35 +5251,35 @@
         "clutch": 59.5
       },
       "awayRating": {
-        "overallScore": 65.9,
-        "actualScore": 67.4,
-        "expectedScore": 64.3,
-        "actualRunValue": 4.36,
-        "expectedRunValue": 3.575,
-        "combinedRunValue": 3.976,
+        "overallScore": 57.2,
+        "actualScore": 55.7,
+        "expectedScore": 58.6,
+        "actualRunValue": 1.431,
+        "expectedRunValue": 2.161,
+        "combinedRunValue": 1.788,
         "aspects": {
-          "offense": 48.8,
-          "fielding": 63,
+          "offense": 54.7,
+          "fielding": 57.8,
           "baserunning": 50.8,
           "location": 51.1,
           "stuff": 50.6,
-          "pitching": 53.1
+          "pitching": 43.7
         }
       },
       "homeRating": {
-        "overallScore": 52.9,
-        "actualScore": 52.9,
-        "expectedScore": 53,
-        "actualRunValue": 0.717,
-        "expectedRunValue": 0.743,
-        "combinedRunValue": 0.73,
+        "overallScore": 54.6,
+        "actualScore": 56.9,
+        "expectedScore": 52.1,
+        "actualRunValue": 1.727,
+        "expectedRunValue": 0.525,
+        "combinedRunValue": 1.139,
         "aspects": {
-          "offense": 46.9,
-          "fielding": 56.1,
+          "offense": 56.3,
+          "fielding": 54.1,
           "baserunning": 48.5,
           "location": 50.7,
           "stuff": 51.5,
-          "pitching": 51.2
+          "pitching": 45.3
         }
       },
       "competitiveness": 88
@@ -5314,35 +5314,35 @@
         "clutch": 65.8
       },
       "awayRating": {
-        "overallScore": 70.8,
-        "actualScore": 76.4,
-        "expectedScore": 65.1,
-        "actualRunValue": 6.6,
-        "expectedRunValue": 3.783,
-        "combinedRunValue": 5.192,
+        "overallScore": 68.5,
+        "actualScore": 77.2,
+        "expectedScore": 59.8,
+        "actualRunValue": 6.8,
+        "expectedRunValue": 2.443,
+        "combinedRunValue": 4.622,
         "aspects": {
-          "offense": 48.1,
-          "fielding": 66.6,
+          "offense": 58.1,
+          "fielding": 63,
           "baserunning": 52.5,
           "location": 52.3,
           "stuff": 50.6,
-          "pitching": 53.3
+          "pitching": 44.6
         }
       },
       "homeRating": {
-        "overallScore": 57,
-        "actualScore": 53.2,
-        "expectedScore": 60.9,
-        "actualRunValue": 0.808,
-        "expectedRunValue": 2.715,
-        "combinedRunValue": 1.761,
+        "overallScore": 49.4,
+        "actualScore": 41.7,
+        "expectedScore": 57.1,
+        "actualRunValue": -2.064,
+        "expectedRunValue": 1.784,
+        "combinedRunValue": -0.14,
         "aspects": {
-          "offense": 46.7,
-          "fielding": 56.3,
+          "offense": 55.4,
+          "fielding": 49.8,
           "baserunning": 50,
           "location": 51.7,
           "stuff": 59.8,
-          "pitching": 51.9
+          "pitching": 41.9
         }
       },
       "competitiveness": 88
@@ -5377,35 +5377,35 @@
         "clutch": 42.1
       },
       "awayRating": {
-        "overallScore": 60.9,
-        "actualScore": 59.2,
-        "expectedScore": 62.6,
-        "actualRunValue": 2.299,
-        "expectedRunValue": 3.146,
-        "combinedRunValue": 2.723,
+        "overallScore": 66.1,
+        "actualScore": 65.8,
+        "expectedScore": 66.5,
+        "actualRunValue": 3.946,
+        "expectedRunValue": 4.115,
+        "combinedRunValue": 4.031,
         "aspects": {
-          "offense": 51.9,
-          "fielding": 60.4,
+          "offense": 68.9,
+          "fielding": 56.7,
           "baserunning": 52.4,
           "location": 51.9,
           "stuff": 51.9,
-          "pitching": 45.5
+          "pitching": 37.6
         }
       },
       "homeRating": {
-        "overallScore": 62.4,
-        "actualScore": 65.7,
-        "expectedScore": 59,
-        "actualRunValue": 3.926,
-        "expectedRunValue": 2.259,
-        "combinedRunValue": 3.093,
+        "overallScore": 46.5,
+        "actualScore": 47.6,
+        "expectedScore": 45.3,
+        "actualRunValue": -0.607,
+        "expectedRunValue": -1.163,
+        "combinedRunValue": -0.885,
         "aspects": {
-          "offense": 54.5,
-          "fielding": 60.3,
+          "offense": 62.4,
+          "fielding": 53.1,
           "baserunning": 48.3,
           "location": 52.7,
           "stuff": 55,
-          "pitching": 48.1
+          "pitching": 31.1
         }
       },
       "competitiveness": 88

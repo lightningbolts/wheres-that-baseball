@@ -5,6 +5,7 @@ import {
   TEAM_POINTS_PER_RUN,
   blendRunValues,
   buildAspectRating,
+  computePlayRe24Delta,
   computeRollingRatings,
   countStateWeight,
   eventLinearRunValue,
@@ -13,6 +14,7 @@ import {
   pitchLocationRunValue,
   pitchStuffRunValue,
   ratingToRuns,
+  runExpectancy,
   runsToRating,
 } from "./ratings";
 
@@ -85,6 +87,33 @@ describe("SofaScore 0-100 rating math", () => {
       count: { balls: 0, strikes: 0 },
     });
     expect(fullCountCorner).toBeGreaterThan(firstPitchCorner);
+  });
+
+  it("computes exact 24 base-out RE24 deltas for bases-loaded vs bases-empty plays", () => {
+    expect(runExpectancy(7, 0)).toBeGreaterThan(runExpectancy(0, 0));
+    expect(runExpectancy(7, 3)).toBe(0);
+
+    const grandSlam = computePlayRe24Delta(
+      {
+        result: { eventType: "home_run" },
+        runners: [
+          { movement: { originBase: null, end: "score" }, details: { isScoringEvent: true } },
+          { movement: { originBase: "1B", end: "score" }, details: { isScoringEvent: true } },
+          { movement: { originBase: "2B", end: "score" }, details: { isScoringEvent: true } },
+          { movement: { originBase: "3B", end: "score" }, details: { isScoringEvent: true } },
+        ],
+      },
+      0,
+    );
+    const soloHr = computePlayRe24Delta(
+      {
+        result: { eventType: "home_run" },
+        runners: [{ movement: { originBase: null, end: "score" }, details: { isScoringEvent: true } }],
+      },
+      0,
+    );
+    expect(grandSlam.re24).toBeGreaterThan(soloHr.re24);
+    expect(grandSlam.re24).toBeGreaterThan(2.0);
   });
 });
 
