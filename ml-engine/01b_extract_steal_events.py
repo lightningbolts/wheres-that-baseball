@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from datetime import date
+from importlib import import_module
 from pathlib import Path
 
 import pandas as pd
-from importlib import import_module
 
 extract_mod = import_module("01_extract_data")
 
@@ -16,12 +17,14 @@ STEAL_EVENTS = {
     "stolen_base",
     "caught_stealing",
     "pickoff_caught_stealing",
-    "pickoff_1_2",
     "stolen_base_2b",
     "stolen_base_3b",
     "stolen_base_home",
     "stolen_base_2nd",
     "stolen_base_3rd",
+    "caught_stealing_2b",
+    "caught_stealing_3b",
+    "caught_stealing_home",
 }
 
 
@@ -33,11 +36,9 @@ def _normalize_event(event: str | None) -> str:
 
 def _steal_label_for_play(play: dict) -> str | None:
     event = _normalize_event(play.get("event") or (play.get("detail") or {}).get("event"))
-    if "stolen_base" in event or event == "stolen_base":
-        return "steal_success"
-    if "caught_stealing" in event or event in STEAL_EVENTS and ("caught" in event or event.startswith("pickoff")):
+    if "caught_stealing" in event:
         return "steal_caught"
-    if event in STEAL_EVENTS:
+    if "stolen_base" in event:
         return "steal_success"
     return None
 
@@ -48,22 +49,52 @@ def extract_steal_rows_from_state(
     venue_id: int | None,
     state: dict,
 ) -> list[dict]:
+    """
+    Extract steal opportunities with consistent pre-pitch features for both
+    positive and negative rows (no synthetic 0-pitch artifact leakage).
+    """
     rows: list[dict] = []
     state = extract_mod.unwrap_game_state(state)
+    plays = state.get("plays", [])
 
-    for play in state.get("plays", []):
-        if _steal_label_for_play(play) is None:
+    # Index pitch-bearing plays by atBatIndex so runner-only steal plays inherit real pitch context
+    pitches_by_ab: dict[int, tuple[list[dict], dict]] = {}
+    for play in plays:
+        ab_idx = play.get("atBatIndex")
+        if ab_idx is None:
             continue
+        detail = play.get("detail") or {}
+        p = [x for x in detail.get("pitches", []) if x.get("isPitch")]
+        if p and int(ab_idx) not in pitches_by_ab:
+            pitches_by_ab[int(ab_idx)] = (p, detail)
+
+    # Track atBatIndex values that had a steal event so we don't label the same PA as no_steal
+    steal_ab_indices: set[int] = set()
+    for play in plays:
+        label = _steal_label_for_play(play)
+        if label is None:
+            continue
+        ab_idx = play.get("atBatIndex")
+        if ab_idx is not None:
+            steal_ab_indices.add(int(ab_idx))
 
         detail = play.get("detail") or {}
         situation = play.get("situationBefore") or {}
-        steal_label = _steal_label_for_play(play)
         sit = extract_mod._situation_fields(play, situation)
+        if not (sit["on_first"] or sit["on_second"]):
+            continue
 
         pitches = [p for p in detail.get("pitches", []) if p.get("isPitch")]
-        pitch_index = max(0, len(pitches) - 1)
+        if not pitches and ab_idx is not None and int(ab_idx) in pitches_by_ab:
+            pitches, parent_detail = pitches_by_ab[int(ab_idx)]
+            if not detail.get("pitcherId"):
+                detail = parent_detail
+        if not pitches:
+            continue
+
+        pitch_index = min(len(pitches) - 1, max(0, (play.get("pitchIndex") or len(pitches) - 1)))
         balls, strikes = extract_mod.pre_pitch_count(pitches, pitch_index)
-        last_pitch = pitches[pitch_index] if pitches else {}
+        prev_pitch = pitches[pitch_index - 1] if pitch_index > 0 else {}
 
         rows.append({
             "game_pk": game_pk,
@@ -74,32 +105,34 @@ def extract_steal_rows_from_state(
             **sit,
             "balls": balls,
             "strikes": strikes,
-            "pitch_count_in_ab": pitch_index + 1 if pitches else 1,
-            "last_pitch_speed": last_pitch.get("startSpeed"),
-            "last_pitch_type": last_pitch.get("typeCode"),
-            "steal_label": steal_label,
+            "pitch_count_in_ab": pitch_index,
+            "last_pitch_speed": prev_pitch.get("startSpeed"),
+            "last_pitch_type": prev_pitch.get("typeCode"),
+            "steal_label": label,
         })
 
-    for play in state.get("plays", []):
+    for play in plays:
         if play.get("isAtBat") is not True:
             continue
-        detail = play.get("detail") or {}
-        situation = play.get("situationBefore") or {}
         if _steal_label_for_play(play) is not None:
             continue
+        ab_idx = play.get("atBatIndex")
+        if ab_idx is not None and int(ab_idx) in steal_ab_indices:
+            continue
 
+        detail = play.get("detail") or {}
+        situation = play.get("situationBefore") or {}
         pitches = [p for p in detail.get("pitches", []) if p.get("isPitch")]
         if not pitches:
             continue
 
         sit = extract_mod._situation_fields(play, situation)
-        on_first = bool(sit["on_first"])
-        on_second = bool(sit["on_second"])
-        if not (on_first or on_second):
+        if not (sit["on_first"] or sit["on_second"]):
             continue
 
-        for i, pitch in enumerate(pitches):
+        for i in range(len(pitches)):
             balls, strikes = extract_mod.pre_pitch_count(pitches, i)
+            prev_pitch = pitches[i - 1] if i > 0 else {}
             rows.append({
                 "game_pk": game_pk,
                 "game_date": game_date,
@@ -109,9 +142,9 @@ def extract_steal_rows_from_state(
                 **sit,
                 "balls": balls,
                 "strikes": strikes,
-                "pitch_count_in_ab": i + 1,
-                "last_pitch_speed": pitch.get("startSpeed"),
-                "last_pitch_type": pitch.get("typeCode"),
+                "pitch_count_in_ab": i,
+                "last_pitch_speed": prev_pitch.get("startSpeed"),
+                "last_pitch_type": prev_pitch.get("typeCode"),
                 "steal_label": "no_steal",
             })
 
@@ -154,16 +187,11 @@ def main() -> None:
         print("No steal rows extracted.")
         return
 
-    positives = df[df["steal_label"] != "no_steal"]
-    negative_pool = df[df["steal_label"] == "no_steal"]
-    sample_n = min(len(positives) * 20, len(negative_pool)) if len(positives) else 0
-    negatives = negative_pool.sample(n=sample_n, random_state=42) if sample_n else negative_pool.iloc[0:0]
-    balanced = pd.concat([positives, negatives], ignore_index=True)
-
+    # Save natural-prevalence dataset so evaluation reflects true base rates
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    balanced.to_parquet(STEAL_PITCHES_PATH, index=False)
-    print(f"Wrote {STEAL_PITCHES_PATH} ({len(balanced)} rows)")
-    print(balanced["steal_label"].value_counts())
+    df.to_parquet(STEAL_PITCHES_PATH, index=False)
+    print(f"Wrote {STEAL_PITCHES_PATH} ({len(df)} rows)")
+    print(df["steal_label"].value_counts())
 
 
 if __name__ == "__main__":

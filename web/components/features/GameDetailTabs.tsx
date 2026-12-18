@@ -2,7 +2,15 @@
 
 import { cn } from "@/lib/utils";
 
-export type GameDetailTab = "plays" | "box" | "field" | "spray" | "highlights" | "state" | "callIt";
+export type GameDetailTab =
+  | "plays"
+  | "box"
+  | "performance"
+  | "field"
+  | "spray"
+  | "highlights"
+  | "state"
+  | "callIt";
 
 interface GameDetailTabsProps {
   activeTab: GameDetailTab;
@@ -18,6 +26,7 @@ const ALL_TABS: { id: GameDetailTab; label: string; shortLabel: string }[] = [
   { id: "plays", label: "Play-by-Play", shortLabel: "Plays" },
   { id: "callIt", label: "Call It", shortLabel: "Call It" },
   { id: "box", label: "Box", shortLabel: "Box" },
+  { id: "performance", label: "Performance", shortLabel: "Grades" },
   { id: "field", label: "Field", shortLabel: "Field" },
   { id: "spray", label: "Spray", shortLabel: "Spray" },
   { id: "highlights", label: "Highlights", shortLabel: "Clips" },

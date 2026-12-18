@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
+import { SeasonSelector } from "@/components/features/SeasonSelector";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { usePlayerSearch } from "@/hooks/usePlayerBip";
 import type { PlayerBipIndexEntry, PlayerProfileRole } from "@/lib/mlb/playerBip";
-
-const CURRENT_SEASON = new Date().getFullYear();
+import { DEFAULT_SEASON } from "@/lib/seasons";
 
 function roleLabel(roles: PlayerProfileRole[] | undefined): string {
   const set = new Set(roles ?? []);
@@ -102,19 +102,30 @@ function PlayerSearchBox({
   );
 }
 
-export function PlayersBrowser() {
+export function PlayersBrowser({ initialSeason = DEFAULT_SEASON }: { initialSeason?: number }) {
   const router = useRouter();
-  const { query, setQuery, suggestions, isLoading } = usePlayerSearch(CURRENT_SEASON);
+  const [season, setSeason] = useState(initialSeason);
+  const { query, setQuery, suggestions, isLoading } = usePlayerSearch(season);
+
+  const handleSeasonChange = (nextSeason: number) => {
+    setSeason(nextSeason);
+    router.replace(`/players?season=${nextSeason}`, { scroll: false });
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <AppNav />
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
-        <h1 className="text-xl font-medium text-foreground sm:text-2xl">Players</h1>
-        <p className="mt-2 max-w-2xl text-[13px] text-muted sm:text-sm">
-          Search for a batter or pitcher — spray charts and trajectories for balls in play,
-          season pitching lines and pitch mix for pitchers, plus nerd standings contribution.
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-medium text-foreground sm:text-2xl">Players</h1>
+            <p className="mt-2 max-w-2xl text-[13px] text-muted sm:text-sm">
+              Search for a batter or pitcher across 2024–2026 — season hitting/pitching lines,
+              spray charts and trajectories for balls in play, plus nerd standings contribution.
+            </p>
+          </div>
+          <SeasonSelector season={season} onChange={handleSeasonChange} />
+        </div>
 
         <div className="mt-5 sm:mt-6">
           <PlayerSearchBox
@@ -124,7 +135,7 @@ export function PlayersBrowser() {
             isLoading={isLoading}
             onSelect={(player) => {
               setQuery(player.name);
-              router.push(`/players/${player.playerId}`);
+              router.push(`/players/${player.playerId}?season=${season}`);
             }}
           />
         </div>

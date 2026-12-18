@@ -34,12 +34,19 @@ function parseHittingLine(stat: HittingStatRaw): BatterHittingLine {
   };
 }
 
-export async function fetchBatterRispStats(batterId: number): Promise<BatterRispStats | null> {
-  return cachedStatsFetch([`risp`, String(batterId)], async () => {
+export async function fetchBatterRispStats(
+  batterId: number,
+  season?: number,
+): Promise<BatterRispStats | null> {
+  const key = season ? ["risp", String(batterId), String(season)] : ["risp", String(batterId)];
+  return cachedStatsFetch(key, async () => {
     const url = new URL(`${MLB_STATS_BASE}/people/${batterId}/stats`);
     url.searchParams.set("stats", "statSplits");
     url.searchParams.set("group", "hitting");
     url.searchParams.set("sitCodes", "risp");
+    if (season && Number.isFinite(season) && season >= 2000) {
+      url.searchParams.set("season", String(season));
+    }
 
     const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) {
@@ -47,12 +54,15 @@ export async function fetchBatterRispStats(batterId: number): Promise<BatterRisp
     }
 
     const data = (await response.json()) as StatSplitsResponse;
-    const split = data.stats?.[0]?.splits?.[0];
+    const splits = data.stats?.[0]?.splits ?? [];
+    const split = season
+      ? splits.find((s) => s.season === String(season))
+      : splits[0];
     if (!split?.stat) return null;
 
     return {
       batterId,
-      season: split.season ?? "",
+      season: split.season ?? (season ? String(season) : ""),
       ...parseHittingLine(split.stat),
     };
   });

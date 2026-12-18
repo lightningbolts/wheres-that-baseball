@@ -83,11 +83,23 @@ def _lookup_player_rates(batter_id: int, pitcher_id: int, season: int) -> dict[s
         & (stats["season"] == season)
         & (stats["role"] == "batter")
     ]
+    if bat.empty:
+        bat = stats[
+            (stats["player_id"] == batter_id)
+            & (stats["season"] == season - 1)
+            & (stats["role"] == "batter")
+        ]
     pit = stats[
         (stats["player_id"] == pitcher_id)
         & (stats["season"] == season)
         & (stats["role"] == "pitcher")
     ]
+    if pit.empty:
+        pit = stats[
+            (stats["player_id"] == pitcher_id)
+            & (stats["season"] == season - 1)
+            & (stats["role"] == "pitcher")
+        ]
 
     if not bat.empty:
         row = bat.iloc[0]

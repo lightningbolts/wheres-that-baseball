@@ -23,9 +23,9 @@ export function impossibleOutcomeKeys(
   const anyRunner = onFirst || onSecond || onThird;
 
   const frozen = new Set<keyof OutcomeProbabilities>();
-  if (!onFirst) frozen.add("gidp");
-  if (!(onThird && outs < 2)) frozen.add("sac_fly");
-  if (!anyRunner) frozen.add("sac_bunt");
+  if (!onFirst || outs >= 2) frozen.add("gidp");
+  if (!((onSecond || onThird) && outs < 2)) frozen.add("sac_fly");
+  if (!anyRunner || outs >= 2) frozen.add("sac_bunt");
   return frozen;
 }
 

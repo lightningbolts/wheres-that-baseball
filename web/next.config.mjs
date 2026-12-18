@@ -40,6 +40,8 @@ const nextConfig = {
     "/api/matchup": heavyDataExcludes,
     "/api/predict": heavyDataExcludes,
     "/api/batter/**": heavyDataExcludes,
+    "/api/performance": heavyDataExcludes,
+    "/performance": heavyDataExcludes,
     "/api/ballparks/hits": [
       "./data/player-bip/**",
       "./data/player-pitch-bip/**",
@@ -65,6 +67,7 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/api/nerd-stats": nerdStatsIncludes,
     "/api/nerd-stats/**": nerdStatsIncludes,
+    "/api/performance": ["./data/performance/**"],
     // Slimmed season JSON only — keep under Vercel's 250MB uncompressed function limit.
     "/api/ballparks/hits": ["./data/ballpark-hits/**"],
     "/api/players/**": [

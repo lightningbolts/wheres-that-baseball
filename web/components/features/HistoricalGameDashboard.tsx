@@ -18,6 +18,7 @@ import { GameHitsView } from "@/components/features/GameHitsView";
 import { GameHighlightsView } from "@/components/features/GameHighlightsView";
 import { GameFinalDialog } from "@/components/features/GameFinalDialog";
 import { GameStateView } from "@/components/features/GameStateView";
+import { GamePerformancePanel } from "@/components/features/performance/GamePerformancePanel";
 import { PitchSequence, type StrikeZoneMode } from "@/components/features/PitchSequence";
 import { PlayByPlay } from "@/components/features/PlayByPlay";
 import { ProbabilityChart } from "@/components/features/ProbabilityChart";
@@ -496,6 +497,18 @@ export function HistoricalGameDashboard({ game, historyBack }: HistoricalGameDas
               onDeckPlayerId={showBatterHighlights ? gameState?.onDeckId : null}
               offenseTeamId={showBatterHighlights ? gameState?.offenseTeamId : null}
             />
+          </div>
+
+          <div
+            className={cn(
+              "flex min-h-0 flex-1 flex-col overflow-hidden",
+              activeTab !== "performance" && "hidden",
+            )}
+            aria-hidden={activeTab !== "performance"}
+          >
+            {activeTab === "performance" ? (
+              <GamePerformancePanel gamePk={game.game_pk} />
+            ) : null}
           </div>
 
           <div
