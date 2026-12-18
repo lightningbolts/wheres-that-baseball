@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AppNav } from "@/components/features/AppNav";
+import { SeasonRatingChart } from "@/components/features/performance/SeasonRatingChart";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import {
   ASPECT_META,
@@ -213,46 +214,34 @@ export function PlayerRatingDetail({
           </div>
         </section>
 
-        {/* Rolling Form */}
-        <section className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-surface p-5">
-            <h2 className="text-sm font-semibold text-foreground">Rolling Form</h2>
-            <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-lg border border-border/70 bg-surface-elevated p-3">
-                <div className="text-[10px] font-semibold uppercase text-secondary">Season</div>
-                <div className={cn("mt-1 font-mono text-xl font-bold", scoreTextClass(player.overallScore))}>
-                  {player.overallScore.toFixed(1)}
-                </div>
-              </div>
-              <div className="rounded-lg border border-border/70 bg-surface-elevated p-3">
-                <div className="text-[10px] font-semibold uppercase text-secondary">Last 10</div>
-                <div className={cn("mt-1 font-mono text-xl font-bold", scoreTextClass(player.rolling10))}>
-                  {player.rolling10.toFixed(1)}
-                </div>
-              </div>
-              <div className="rounded-lg border border-border/70 bg-surface-elevated p-3">
-                <div className="text-[10px] font-semibold uppercase text-secondary">Last 5</div>
-                <div className={cn("mt-1 font-mono text-xl font-bold", scoreTextClass(player.rolling5))}>
-                  {player.rolling5.toFixed(1)}
-                </div>
+        {/* Full-Season Interactive Rating Trajectory */}
+        <SeasonRatingChart
+          title={`${player.playerName} ${season} Rating Trajectory`}
+          history={player.gameHistory}
+          fallbackRecent={player.recentForm}
+        />
+
+        {/* Rolling Form Summary */}
+        <section className="rounded-xl border border-border bg-surface p-5">
+          <h2 className="text-sm font-semibold text-foreground">Rolling Form Summary</h2>
+          <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+            <div className="rounded-lg border border-border/70 bg-surface-elevated p-3">
+              <div className="text-[10px] font-semibold uppercase text-secondary">Season</div>
+              <div className={cn("mt-1 font-mono text-xl font-bold", scoreTextClass(player.overallScore))}>
+                {player.overallScore.toFixed(1)}
               </div>
             </div>
-          </div>
-
-          <div className="rounded-xl border border-border bg-surface p-5">
-            <h2 className="text-sm font-semibold text-foreground">Last 10 Games Trend</h2>
-            <div className="mt-4 flex h-24 items-end gap-1.5">
-              {player.recentForm.map((s, idx) => (
-                <div key={idx} className="flex flex-1 flex-col items-center gap-1">
-                  <span className={cn("font-mono text-[9px]", scoreTextClass(s))}>
-                    {s.toFixed(0)}
-                  </span>
-                  <div
-                    className={cn("w-full rounded-t-sm", scoreBarClass(s))}
-                    style={{ height: `${Math.max(12, Math.min(100, s))}%` }}
-                  />
-                </div>
-              ))}
+            <div className="rounded-lg border border-border/70 bg-surface-elevated p-3">
+              <div className="text-[10px] font-semibold uppercase text-secondary">Last 10</div>
+              <div className={cn("mt-1 font-mono text-xl font-bold", scoreTextClass(player.rolling10))}>
+                {player.rolling10.toFixed(1)}
+              </div>
+            </div>
+            <div className="rounded-lg border border-border/70 bg-surface-elevated p-3">
+              <div className="text-[10px] font-semibold uppercase text-secondary">Last 5</div>
+              <div className={cn("mt-1 font-mono text-xl font-bold", scoreTextClass(player.rolling5))}>
+                {player.rolling5.toFixed(1)}
+              </div>
             </div>
           </div>
         </section>

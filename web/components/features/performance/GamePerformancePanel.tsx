@@ -317,7 +317,7 @@ export function GamePerformancePanel({
             {ratings.plays.length > 0 && (
               <div className="overflow-x-auto rounded-md border border-border/70">
                 <table className="w-full min-w-[540px] text-left text-[11px]">
-                  <thead className="border-b border-border bg-surface-elevated/60 text-[10px] uppercase tracking-wide text-muted">
+                  <thead className="border-b text-[10px] uppercase tracking-wide">
                     <tr>
                       <th className="px-2.5 py-1.5">Inn</th>
                       <th className="px-2.5 py-1.5">Play</th>

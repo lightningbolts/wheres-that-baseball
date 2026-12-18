@@ -64,15 +64,15 @@ function barColor(score: number): string {
 }
 
 function TrendBars({ scores }: { scores: number[] }) {
-  if (scores.length === 0) return <span className="text-muted">—</span>;
+  if (scores.length === 0) return <span className="text-secondary">—</span>;
   return (
     <div className="flex h-6 items-end gap-0.5" aria-label={`Recent ${scores.length} games trend`}>
       {scores.map((s, idx) => (
         <span
           key={idx}
           title={`Game ${idx + 1}: ${s.toFixed(1)}`}
-          className={cn("w-1.5 rounded-t-sm", barColor(s))}
-          style={{ height: `${Math.max(16, Math.min(100, s))}%` }}
+          className={cn("block w-1.5 rounded-t-sm", barColor(s))}
+          style={{ height: `${Math.max(4, Math.round((Math.min(100, Math.max(0, s)) / 100) * 24))}px` }}
         />
       ))}
     </div>

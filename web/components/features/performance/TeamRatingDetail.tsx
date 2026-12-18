@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
+import { SeasonRatingChart } from "@/components/features/performance/SeasonRatingChart";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import {
   ASPECT_META,
@@ -205,23 +206,12 @@ export function TeamRatingDetail({
           </div>
         </section>
 
-        {/* Recent 10-Game Trend */}
-        <section className="rounded-xl border border-border bg-surface p-5">
-          <h2 className="text-sm font-semibold text-foreground">Last 10 Games Rating Trend</h2>
-          <div className="mt-4 flex h-28 items-end gap-2">
-            {team.recentForm.map((s, idx) => (
-              <div key={idx} className="flex flex-1 flex-col items-center gap-1">
-                <span className={cn("font-mono text-[10px]", scoreTextClass(s))}>
-                  {s.toFixed(0)}
-                </span>
-                <div
-                  className={cn("w-full max-w-[44px] rounded-t-md", scoreBarClass(s))}
-                  style={{ height: `${Math.max(12, Math.min(100, s))}%` }}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Full-Season Interactive Rating Trajectory */}
+        <SeasonRatingChart
+          title={`${team.teamAbbrev} ${season} Rating Trajectory`}
+          history={team.gameHistory}
+          fallbackRecent={team.recentForm}
+        />
 
         {/* Team Roster Ratings */}
         <section className="rounded-xl border border-border bg-surface">

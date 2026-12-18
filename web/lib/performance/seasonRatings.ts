@@ -17,6 +17,17 @@ import {
   type RatingGrade,
 } from "./ratings";
 
+export interface RatingHistoryPoint {
+  /** MLB gamePk for linking directly to /games/[gamePk]. */
+  g: number;
+  /** Official game date YYYY-MM-DD. */
+  d: string;
+  /** Single-game 0–100 rating. */
+  s: number;
+  /** Rolling 10-game smoothed 0–100 rating up to this game. */
+  r: number;
+}
+
 export interface SeasonTeamRatingSummary {
   teamId: number;
   teamAbbrev: string;
@@ -37,6 +48,7 @@ export interface SeasonTeamRatingSummary {
   luckDeltaPerGame: number;
   aspects: Record<RatingAspectId, number>;
   recentForm: number[];
+  gameHistory: RatingHistoryPoint[];
   rolling5: number;
   rolling10: number;
   rolling20: number;
@@ -65,6 +77,7 @@ export interface SeasonPlayerRatingSummary {
   runValuePerGame: number;
   aspects: Partial<Record<RatingAspectId, number>>;
   recentForm: number[];
+  gameHistory: RatingHistoryPoint[];
   rolling5: number;
   rolling10: number;
 }
@@ -89,6 +102,28 @@ function stdDev(vals: number[], avg: number): number {
 
 function zToScore(val: number, avg: number, sd: number, spread = 15): number {
   return clampRating(50 + spread * ((val - avg) / sd));
+}
+
+function buildHistorySeries(
+  games: ReadonlyArray<{ gamePk: number; gameDate: string }>,
+  scores: readonly number[],
+  windowSize = 10,
+): RatingHistoryPoint[] {
+  const out: RatingHistoryPoint[] = [];
+  let sum = 0;
+  for (let i = 0; i < games.length; i += 1) {
+    const s = scores[i] ?? 50;
+    sum += s;
+    if (i >= windowSize) sum -= scores[i - windowSize] ?? 50;
+    const count = Math.min(i + 1, windowSize);
+    out.push({
+      g: games[i].gamePk,
+      d: games[i].gameDate,
+      s,
+      r: Math.round((sum / count) * 10) / 10,
+    });
+  }
+  return out;
 }
 
 interface TeamAcc {
@@ -306,6 +341,7 @@ export function buildSeasonCalibratedRatings(
         luckDeltaPerGame: roundRun((x.actPg - tActMean) - (x.expPg - tExpMean)),
         aspects,
         recentForm: gameScores.slice(-10),
+        gameHistory: buildHistorySeries(x.t.games, gameScores, 10),
         rolling5: roll(5),
         rolling10: roll(10),
         rolling20: roll(20),
@@ -424,6 +460,7 @@ export function buildSeasonCalibratedRatings(
           baserunning: zToScore(bBsrRate[i], bm, bs),
         },
         recentForm: gScores.slice(-10),
+        gameHistory: buildHistorySeries(x.p.games, gScores, 10),
         rolling5: roll(5),
         rolling10: roll(10),
       });
@@ -482,6 +519,7 @@ export function buildSeasonCalibratedRatings(
           pitching: zToScore(pPitRate[i], pm, ps),
         },
         recentForm: gScores.slice(-10),
+        gameHistory: buildHistorySeries(x.p.games, gScores, 10),
         rolling5: roll(5),
         rolling10: roll(10),
       });
