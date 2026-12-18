@@ -229,6 +229,61 @@ def pit_curve(age: float) -> float:
     return -0.048 - 0.020 * (a - 33)
 
 
+def _clamp_rating(x: float) -> float:
+    return round(max(0.0, min(100.0, x)), 1) if math.isfinite(x) else 50.0
+
+
+def compute_projected_rating(entry: dict) -> dict | None:
+    """SofaScore-style 0-100 rating (50 = league avg) from blended projected run value."""
+    fg = entry.get("fg") or {}
+    if "bat" in entry and (not entry.get("pit") or (entry["bat"].get("pa", 0) >= entry["pit"].get("bf", 0))):
+        b = entry["bat"]
+        woba = b.get("xwoba") if b.get("xwoba") is not None else fg.get("woba", 0.315)
+        pa = max(1.0, float(b.get("pa") or 600.0))
+        off_runs = ((woba - 0.315) / 1.25) * 600.0
+        off_rv = off_runs / 10.0
+        defr = float(fg.get("defr") or 0.0)
+        bsr = float(fg.get("bsr") or 0.0)
+        scale = 600.0 / max(150.0, pa)
+        def_rv = (defr * scale) / 10.0
+        bsr_rv = (bsr * scale) / 10.0
+        raw_bwar = fg.get("bwar")
+        bwar = float(raw_bwar) if raw_bwar is not None else 2.0
+        war_rv = ((bwar * scale) - 2.0) * 10.0 / 10.0
+        blended_rv = 0.5 * (off_rv + 0.5 * def_rv + 0.5 * bsr_rv) + 0.5 * war_rv
+        raw_rv = off_runs * (pa / 600.0) + defr + bsr
+        return {
+            "overall": _clamp_rating(50.0 + blended_rv * 12.0),
+            "offense": _clamp_rating(50.0 + off_rv * 12.0),
+            "fielding": _clamp_rating(50.0 + def_rv * 12.0),
+            "baserunning": _clamp_rating(50.0 + bsr_rv * 12.0),
+            "run_value": round(raw_rv, 1),
+        }
+    if "pit" in entry:
+        pi = entry["pit"]
+        fip = float(fg.get("fip") if fg.get("fip") is not None else 4.15)
+        k_pct = float(pi.get("k") if pi.get("k") is not None else 0.225)
+        bb_pct = float(pi.get("bb") if pi.get("bb") is not None else 0.085)
+        bf = max(1.0, float(pi.get("bf") or 600.0))
+        ip_est = bf / 4.2
+        pit_runs = ((4.15 - fip) / 9.0) * ip_est
+        pit_rv = ((4.15 - fip) / 9.0) * 150.0 / 10.0
+        loc_rv = ((0.085 - bb_pct) * 100.0) / 1.5
+        stf_rv = ((k_pct - 0.225) * 100.0) / 2.2
+        raw_pwar = fg.get("pwar")
+        pwar = float(raw_pwar) if raw_pwar is not None else 1.5
+        war_rv = (pwar - 1.5) * 0.7
+        blended_rv = 0.55 * pit_rv + 0.2 * stf_rv + 0.15 * loc_rv + 0.1 * war_rv
+        return {
+            "overall": _clamp_rating(50.0 + blended_rv * 12.0),
+            "location": _clamp_rating(50.0 + loc_rv * 12.0),
+            "stuff": _clamp_rating(50.0 + stf_rv * 12.0),
+            "pitching": _clamp_rating(50.0 + pit_rv * 12.0),
+            "run_value": round(pit_runs, 1),
+        }
+    return None
+
+
 def main() -> None:
     global LAST_YEAR, YEAR_W
     ap = argparse.ArgumentParser()
@@ -432,6 +487,9 @@ def main() -> None:
         if fg:
             entry["fg"] = {k: v for k, v in fg.items() if v is not None}
         if "bat" in entry or "pit" in entry:
+            rating = compute_projected_rating(entry)
+            if rating is not None:
+                entry["rating"] = rating
             out_players[str(pid)] = entry
 
         # ---- 40-man players missing from rosters.json, with a real MLB track record.

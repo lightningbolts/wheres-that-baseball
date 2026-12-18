@@ -6,7 +6,19 @@ import type { RosterFile } from "@/lib/game/types";
 import type { ContractFile } from "./contracts";
 import type { ProjectionFile } from "./projections";
 import { isHuman } from "./roster";
-import { addRun, dist, emptyRuns, mergeRuns, openingDayLeague, simulateOnce, summarize } from "./seasonProjection";
+import {
+  addRun,
+  clampRating,
+  computeHitterRating,
+  computePitcherRating,
+  computeTeamRating,
+  dist,
+  emptyRuns,
+  mergeRuns,
+  openingDayLeague,
+  simulateOnce,
+  summarize,
+} from "./seasonProjection";
 
 describe("dist", () => {
   it("computes mean, sd, percentiles and a histogram that sums to ~1000‰", () => {
@@ -20,6 +32,51 @@ describe("dist", () => {
     const total = d.hist!.n.reduce((a, b) => a + b, 0);
     expect(total).toBeGreaterThan(990);
     expect(total).toBeLessThan(1010);
+  });
+});
+
+describe("projected 0-100 ratings", () => {
+  it("clamps values strictly to [0, 100] and handles non-finite inputs", () => {
+    expect(clampRating(-25)).toBe(0);
+    expect(clampRating(142.8)).toBe(100);
+    expect(clampRating(50)).toBe(50);
+    expect(clampRating(Number.NaN)).toBe(50);
+  });
+
+  it("anchors team, hitter, and pitcher league averages at ~50", () => {
+    const teamAvg = computeTeamRating(720, 720);
+    expect(teamAvg.overall).toBe(50);
+    expect(teamAvg.runValue).toBe(0);
+
+    const hitterAvg = computeHitterRating({ woba: 0.315, war: 2.0, pa: 600, def: 0, bsr: 0 });
+    expect(hitterAvg.overall).toBe(50);
+    expect(hitterAvg.offense).toBe(50);
+    expect(hitterAvg.fielding).toBe(50);
+    expect(hitterAvg.baserunning).toBe(50);
+
+    const pitcherAvg = computePitcherRating({ era: 4.15, fip: 4.15, kPct: 0.225, bbPct: 0.085, war: 1.5, ip: 150 });
+    expect(pitcherAvg.overall).toBe(50);
+    expect(pitcherAvg.location).toBe(50);
+    expect(pitcherAvg.stuff).toBe(50);
+    expect(pitcherAvg.pitching).toBe(50);
+  });
+
+  it("rates strong hitters, pitchers, and teams above 50 and clamps extremes", () => {
+    const strongTeam = computeTeamRating(850, 650);
+    expect(strongTeam.overall).toBeGreaterThan(50);
+    expect(strongTeam.runValue).toBe(200);
+
+    const starHitter = computeHitterRating({ woba: 0.410, war: 7.5, pa: 650, def: 5, bsr: 3 });
+    expect(starHitter.overall).toBeGreaterThan(50);
+    expect(starHitter.overall).toBeLessThanOrEqual(100);
+    expect(starHitter.offense!).toBeGreaterThan(50);
+
+    const acePitcher = computePitcherRating({ era: 2.65, fip: 2.75, kPct: 0.32, bbPct: 0.05, stuff: 120, war: 6.0, ip: 200 });
+    expect(acePitcher.overall).toBeGreaterThan(50);
+    expect(acePitcher.overall).toBeLessThanOrEqual(100);
+    expect(acePitcher.stuff!).toBeGreaterThan(50);
+    expect(acePitcher.location!).toBeGreaterThan(50);
+    expect(acePitcher.pitching!).toBeGreaterThan(50);
   });
 });
 

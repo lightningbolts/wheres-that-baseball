@@ -3,6 +3,7 @@
  * Stats API v1.1 live feed JSON (either from local cache or live API fetch).
  */
 
+import { extractGameRatingsFromRawFeed } from "./ratings";
 import { buildGamePerformanceRecord, buildTeamGamePerformance } from "./scoring";
 import type { GamePerformanceRecord, TeamGameRawMetrics } from "./types";
 
@@ -353,7 +354,7 @@ export function extractGamePerformanceFromRawFeed(feed: any): GamePerformanceRec
     raw: homeRaw,
   });
 
-  return buildGamePerformanceRecord({
+  const record = buildGamePerformanceRecord({
     gamePk,
     gameDate,
     season,
@@ -364,4 +365,12 @@ export function extractGamePerformanceFromRawFeed(feed: any): GamePerformanceRec
     inningsPlayed: maxInning,
     lateRunsTotal,
   });
+
+  const ratings = extractGameRatingsFromRawFeed(feed);
+  if (ratings) {
+    record.awayRating = ratings.awayTeam;
+    record.homeRating = ratings.homeTeam;
+  }
+
+  return record;
 }

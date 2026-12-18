@@ -14,6 +14,7 @@ import { PERFORMANCE_SCORING_VERSION, scoreToGrade } from "./scoring";
 import {
   PERFORMANCE_CATEGORIES,
   type CompactGamePerformanceEntry,
+  type CompactTeamRating,
   type GamePerformanceRecord,
   type PerformanceCategoryId,
   type PerformanceGrade,
@@ -21,6 +22,27 @@ import {
   type TeamGamePerformance,
   type TeamSeasonPerformanceSummary,
 } from "./types";
+import type { TeamGameRating } from "./ratings";
+
+function toCompactTeamRating(r: TeamGameRating | undefined): CompactTeamRating | undefined {
+  if (!r) return undefined;
+  return {
+    overallScore: r.overallScore,
+    actualScore: r.actualScore,
+    expectedScore: r.expectedScore,
+    actualRunValue: r.actualRunValue,
+    expectedRunValue: r.expectedRunValue,
+    combinedRunValue: r.combinedRunValue,
+    aspects: {
+      offense: r.aspects.offense.score,
+      fielding: r.aspects.fielding.score,
+      baserunning: r.aspects.baserunning.score,
+      location: r.aspects.location.score,
+      stuff: r.aspects.stuff.score,
+      pitching: r.aspects.pitching.score,
+    },
+  };
+}
 
 const PERF_ROOT = () => join(process.cwd(), "data", "performance");
 
@@ -76,6 +98,8 @@ export function toCompactEntry(record: GamePerformanceRecord): CompactGamePerfor
     homeGrade: record.home.overallGrade,
     awayCats,
     homeCats,
+    ...(record.awayRating ? { awayRating: toCompactTeamRating(record.awayRating) } : {}),
+    ...(record.homeRating ? { homeRating: toCompactTeamRating(record.homeRating) } : {}),
     competitiveness: record.competitiveness,
   };
 }

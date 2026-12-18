@@ -479,11 +479,103 @@ function niceWidth(raw: number): number {
   return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e;
 }
 
+export interface ProjectedRating {
+  overall: number;
+  offense?: number;
+  fielding?: number;
+  baserunning?: number;
+  location?: number;
+  stuff?: number;
+  pitching?: number;
+  runValue: number;
+}
+
+const LG_AVG_WOBA = 0.315;
+const LG_AVG_ERA = 4.15;
+const LG_AVG_K_PCT = 0.225;
+const LG_AVG_BB_PCT = 0.085;
+
+/** Clamps a rating onto the SofaScore-style [0, 100] scale. */
+export function clampRating(x: number): number {
+  if (!Number.isFinite(x)) return 50;
+  return Math.max(0, Math.min(100, round(x, 1)));
+}
+
+/** Team 0–100 rating anchored at 50 for even run differential (diff/G * 4). */
+export function computeTeamRating(rs: number, ra: number, games = 162): ProjectedRating {
+  const g = Math.max(1, games);
+  const diff = rs - ra;
+  const diffPerGame = diff / g;
+  return {
+    overall: clampRating(50 + diffPerGame * 4),
+    runValue: round(diff, 1),
+  };
+}
+
+/** Hitter 0–100 rating blending offensive wOBA/WAR, fielding, and baserunning. */
+export function computeHitterRating(input: {
+  woba: number;
+  war: number;
+  pa: number;
+  def?: number;
+  bsr?: number;
+}): ProjectedRating {
+  const pa = Math.max(1, input.pa);
+  const scale = 600 / Math.max(150, pa);
+  const wobaDiff = input.woba - LG_AVG_WOBA;
+  // Runs above average per ~600 PA from wOBA (wOBA scale ~1.25 -> /1.25 * 600 ≈ 480)
+  const offRunsPer162 = (wobaDiff / 1.25) * 600;
+  const offRv = offRunsPer162 / 10;
+  const defRv = ((input.def ?? 0) * scale) / 10;
+  const bsrRv = ((input.bsr ?? 0) * scale) / 10;
+  // Normalize WAR to 600 PA before subtracting the 2.0 full-season average baseline
+  const warPer600 = input.war * scale;
+  const warRv = ((warPer600 - 2.0) * 10) / 10;
+  const blendedRv = 0.5 * (offRv + 0.5 * defRv + 0.5 * bsrRv) + 0.5 * warRv;
+  const rawRunValue = offRunsPer162 * (pa / 600) + (input.def ?? 0) + (input.bsr ?? 0);
+  return {
+    overall: clampRating(50 + blendedRv * 12),
+    offense: clampRating(50 + offRv * 12),
+    fielding: clampRating(50 + defRv * 12),
+    baserunning: clampRating(50 + bsrRv * 12),
+    runValue: round(rawRunValue, 1),
+  };
+}
+
+/** Pitcher 0–100 rating blending ERA/FIP (pitching), K% (stuff), and BB% (location). */
+export function computePitcherRating(input: {
+  era: number;
+  fip: number;
+  kPct: number;
+  bbPct: number;
+  stuff?: number;
+  war: number;
+  ip: number;
+}): ProjectedRating {
+  const ip = Math.max(1, input.ip);
+  const blendedEra = 0.5 * input.era + 0.5 * input.fip;
+  const pitRunsAboveAvg = ((LG_AVG_ERA - blendedEra) / 9) * ip;
+  const pitRv = ((LG_AVG_ERA - blendedEra) / 9) * 150 / 10;
+  const locRv = ((LG_AVG_BB_PCT - input.bbPct) * 100) / 1.5;
+  const stfBase = ((input.kPct - LG_AVG_K_PCT) * 100) / 2.2;
+  const stfRv = input.stuff != null ? 0.5 * stfBase + 0.5 * ((input.stuff - 100) / 10) : stfBase;
+  const warRv = (input.war - 1.5) * 0.7;
+  const blendedRv = 0.55 * pitRv + 0.2 * stfRv + 0.15 * locRv + 0.1 * warRv;
+  return {
+    overall: clampRating(50 + blendedRv * 12),
+    location: clampRating(50 + locRv * 12),
+    stuff: clampRating(50 + stfRv * 12),
+    pitching: clampRating(50 + pitRv * 12),
+    runValue: round(pitRunsAboveAvg, 1),
+  };
+}
+
 export interface TeamProjection {
   id: number;
   wins: Dist;
   rs: number;
   ra: number;
+  rating?: ProjectedRating;
   /** Probabilities (0–1). */
   div: number;
   wc: number;
@@ -525,6 +617,7 @@ export interface HitterProjection {
   ops: Dist;
   woba: Dist;
   war: Dist;
+  rating?: ProjectedRating;
   /** Milestone probabilities. */
   odds: { hr30: number; hr40: number; hr50: number; avg300: number; sb30: number; war5: number; war8: number };
 }
@@ -550,6 +643,7 @@ export interface PitcherProjection {
   sv: Dist;
   k9: Dist;
   war: Dist;
+  rating?: ProjectedRating;
   odds: { k200: number; era3: number; w15: number; sv30: number; war5: number; cy: number };
 }
 
@@ -605,11 +699,14 @@ export function summarize(runs: RawRuns, league: League, opts: { minPa?: number;
     const hi = Math.max(...t.w);
     const hist = new Array(hi - lo + 1).fill(0);
     for (const w of t.w) hist[w - lo] += 1;
+    const meanRs = round(meanOf(t.rs), 0);
+    const meanRa = round(meanOf(t.ra), 0);
     return {
       id: +id,
       wins: dist(t.w, { digits: 1 }),
-      rs: round(meanOf(t.rs), 0),
-      ra: round(meanOf(t.ra), 0),
+      rs: meanRs,
+      ra: meanRa,
+      rating: computeTeamRating(meanRs, meanRa),
       div: share(t.seed, (s) => s >= 1 && s <= 3),
       wc: share(t.seed, (s) => s >= 4),
       playoffs: share(t.seed, (s) => s > 0),
@@ -642,6 +739,9 @@ export function summarize(runs: RawRuns, league: League, opts: { minPa?: number;
         const rate = (f: (l: BatLine) => number, digits = 3, bins?: number) => dist(played.map(f), { digits, bins });
         const qual = lines.filter((l) => l.pa >= QUAL_PA);
         const line = Object.fromEntries(BAT_KEYS.map((k) => [k, round(meanOf(lines.map((l) => l[k])), 1)])) as HitterProjection["line"];
+        const wobaDist = rate(woba);
+        const warDist = dist(e.war, { digits: 1, bins: 26 });
+        const bsrEst = line.sb * 0.2 - line.cs * 0.4;
         hitters.push({
           id: e.id,
           name: p.name,
@@ -662,8 +762,15 @@ export function summarize(runs: RawRuns, league: League, opts: { minPa?: number;
           obp: rate(obp),
           slg: rate(slg),
           ops: rate((l) => obp(l) + slg(l), 3, 26),
-          woba: rate(woba),
-          war: dist(e.war, { digits: 1, bins: 26 }),
+          woba: wobaDist,
+          war: warDist,
+          rating: computeHitterRating({
+            woba: wobaDist.mean,
+            war: warDist.mean,
+            pa: line.pa,
+            def: p.pos === "DH" ? 0 : (p.bat?.def ?? 0) * (line.g / 150),
+            bsr: bsrEst,
+          }),
           odds: {
             hr30: share(lines, (l) => l.hr >= 30),
             hr40: share(lines, (l) => l.hr >= 40),
@@ -686,6 +793,11 @@ export function summarize(runs: RawRuns, league: League, opts: { minPa?: number;
         const gs = meanOf(lines.map((l) => l.gs));
         const g = meanOf(lines.map((l) => l.g));
         const cyKey = `cy:${lgOf(team) ?? "AL"}`;
+        const ipDist = dist(outs.map((o) => o / 3), { digits: 1, bins: 20 });
+        const eraDist = rate(era, 2, 26);
+        const fipDist = rate(fip);
+        const warDist = dist(e.bat ? lines.map((l, i) => e.war[i]) : e.war, { digits: 1, bins: 26 });
+        const bfMean = Math.max(1, line.bf);
         pitchers.push({
           id: e.id,
           name: p.name,
@@ -697,16 +809,24 @@ export function summarize(runs: RawRuns, league: League, opts: { minPa?: number;
           signing,
           regular: share(outs, (x) => x >= 90),
           line,
-          ip: dist(outs.map((o) => o / 3), { digits: 1, bins: 20 }),
-          era: rate(era, 2, 26),
-          fip: rate(fip),
+          ip: ipDist,
+          era: eraDist,
+          fip: fipDist,
           whip: rate(whip),
           k: dist(lines.map((l) => l.k), { digits: 1, bins: 24 }),
           bb: dist(lines.map((l) => l.bb), { digits: 1 }),
           w: dist(lines.map((l) => l.w), { digits: 1, width: 1 }),
           sv: dist(lines.map((l) => l.sv), { digits: 1, width: lines.some((l) => l.sv > 40) ? 2 : 1 }),
           k9: rate((l) => (l.outs ? (l.k * 27) / l.outs : 0)),
-          war: dist(e.bat ? lines.map((l, i) => e.war[i]) : e.war, { digits: 1, bins: 26 }),
+          war: warDist,
+          rating: computePitcherRating({
+            era: eraDist.mean,
+            fip: fipDist.mean,
+            kPct: line.k / bfMean,
+            bbPct: line.bb / bfMean,
+            war: warDist.mean,
+            ip: ipDist.mean,
+          }),
           odds: {
             k200: share(lines, (l) => l.k >= 200),
             era3: n ? round(lines.filter((l) => l.outs >= QUAL_OUTS && era(l) < 3).length / n, 4) : 0,

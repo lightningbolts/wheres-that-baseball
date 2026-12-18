@@ -5,6 +5,11 @@ import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import {
+  TEAM_POINTS_PER_RUN,
+  type GameRatingsResult,
+  type TeamGameRating,
+} from "@/lib/performance/ratings";
+import {
   PERFORMANCE_CATEGORIES,
   type GamePerformanceRecord,
   type PerformanceGrade,
@@ -72,10 +77,69 @@ function TeamOverallCard({ side }: { side: TeamGamePerformance }) {
   );
 }
 
-export function GamePerformancePanel({ gamePk }: { gamePk: number }) {
+function formatSigned(value: number, digits = 2): string {
+  const fixed = value.toFixed(digits);
+  return value > 0 ? `+${fixed}` : fixed;
+}
+
+function TeamRatingSummary({ team }: { team: TeamGameRating }) {
+  return (
+    <div className="space-y-1.5 rounded-md border border-border/70 bg-surface-elevated/40 p-2.5 text-xs">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-medium text-foreground">{team.teamAbbrev}</span>
+        <span
+          className={cn(
+            "rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold",
+            gradeBadgeClass(team.overallGrade),
+          )}
+        >
+          {team.overallScore.toFixed(1)} ({team.overallGrade})
+        </span>
+      </div>
+      <div className="grid grid-cols-3 gap-2 font-mono text-[11px] tabular-nums">
+        <div>
+          <p className="text-[10px] uppercase text-subtle">Actual</p>
+          <p className="text-foreground">{team.actualScore.toFixed(1)}</p>
+          <p className="text-[10px] text-muted">{formatSigned(team.actualRunValue)} r</p>
+        </div>
+        <div>
+          <p className="text-[10px] uppercase text-subtle">Expected</p>
+          <p className="text-foreground">{team.expectedScore.toFixed(1)}</p>
+          <p className="text-[10px] text-muted">{formatSigned(team.expectedRunValue)} r</p>
+        </div>
+        <div>
+          <p className="text-[10px] uppercase text-subtle">Luck Δ</p>
+          <p
+            className={cn(
+              team.luckDelta >= 0
+                ? "text-emerald-600 dark:text-emerald-400"
+                : "text-rose-600 dark:text-rose-400",
+            )}
+          >
+            {formatSigned(team.luckDelta)} r
+          </p>
+          <p className="text-[10px] text-muted">
+            {formatSigned(team.luckDelta * TEAM_POINTS_PER_RUN, 1)} pts
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function GamePerformancePanel({
+  gamePk,
+  ratings: ratingsProp,
+}: {
+  gamePk: number;
+  ratings?: GameRatingsResult | null;
+}) {
   const [data, setData] = useState<GamePerformanceRecord | null>(null);
+  const [fetchedRatings, setFetchedRatings] = useState<GameRatingsResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const ratings = ratingsProp !== undefined ? ratingsProp : fetchedRatings;
 
   useEffect(() => {
     let active = true;
@@ -100,6 +164,26 @@ export function GamePerformancePanel({ gamePk }: { gamePk: number }) {
       active = false;
     };
   }, [gamePk]);
+
+  useEffect(() => {
+    if (ratingsProp !== undefined) return;
+    let active = true;
+    fetch(`/api/performance?gamePk=${gamePk}`)
+      .then(async (res) => {
+        if (!res.ok) return null;
+        const body = (await res.json()) as { ratings?: GameRatingsResult | null };
+        return body.ratings ?? null;
+      })
+      .then((res) => {
+        if (active) setFetchedRatings(res);
+      })
+      .catch(() => {
+        if (active) setFetchedRatings(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [gamePk, ratingsProp]);
 
   if (isLoading) {
     return (
@@ -213,6 +297,91 @@ export function GamePerformancePanel({ gamePk }: { gamePk: number }) {
           })}
         </div>
       </div>
+
+      {ratings && (
+        <div className="overflow-hidden rounded-lg border border-border bg-surface">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2">
+            <span className="text-xs font-medium text-foreground">
+              Actual vs Expected &amp; Per-Play Rating Impact
+            </span>
+            <span className="font-mono text-[10px] text-subtle">
+              50 = avg · +1.00 run = +{TEAM_POINTS_PER_RUN.toFixed(1)} team pts
+            </span>
+          </div>
+          <div className="space-y-3 p-3">
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <TeamRatingSummary team={ratings.awayTeam} />
+              <TeamRatingSummary team={ratings.homeTeam} />
+            </div>
+
+            {ratings.plays.length > 0 && (
+              <div className="overflow-x-auto rounded-md border border-border/70">
+                <table className="w-full min-w-[540px] text-left text-[11px]">
+                  <thead className="border-b border-border bg-surface-elevated/60 text-[10px] uppercase tracking-wide text-muted">
+                    <tr>
+                      <th className="px-2.5 py-1.5">Inn</th>
+                      <th className="px-2.5 py-1.5">Play</th>
+                      <th className="px-2.5 py-1.5">Aspect</th>
+                      <th className="px-2.5 py-1.5 text-right">Act / Exp RV</th>
+                      <th className="px-2.5 py-1.5 text-right">Bat Δ</th>
+                      <th className="px-2.5 py-1.5 text-right">Pit Δ</th>
+                      <th className="px-2.5 py-1.5 text-right">Team Δ</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/50">
+                    {[...ratings.plays]
+                      .sort((a, b) => Math.abs(b.combinedRunValue) - Math.abs(a.combinedRunValue))
+                      .slice(0, 8)
+                      .map((play) => (
+                        <tr key={play.playIndex} className="hover:bg-hover/40">
+                          <td className="px-2.5 py-1.5 font-mono text-muted">
+                            {play.halfInning === "top" ? "T" : "B"}
+                            {play.inning}
+                          </td>
+                          <td className="max-w-[220px] truncate px-2.5 py-1.5 text-foreground" title={play.description}>
+                            <span className="font-medium">{play.batterName}</span>
+                            <span className="text-muted"> vs {play.pitcherName}</span>
+                          </td>
+                          <td className="px-2.5 py-1.5">
+                            <span className="rounded border border-border/80 bg-surface-elevated px-1.5 py-0.5 text-[10px] capitalize text-muted">
+                              {play.primaryAspect}
+                            </span>
+                          </td>
+                          <td className="px-2.5 py-1.5 text-right font-mono tabular-nums text-muted">
+                            {formatSigned(play.actualRunValue)} / {formatSigned(play.expectedRunValue)}
+                          </td>
+                          <td
+                            className={cn(
+                              "px-2.5 py-1.5 text-right font-mono tabular-nums",
+                              play.batterDeltaScore >= 0
+                                ? "text-emerald-600 dark:text-emerald-400"
+                                : "text-rose-600 dark:text-rose-400",
+                            )}
+                          >
+                            {formatSigned(play.batterDeltaScore, 1)}
+                          </td>
+                          <td
+                            className={cn(
+                              "px-2.5 py-1.5 text-right font-mono tabular-nums",
+                              play.pitcherDeltaScore >= 0
+                                ? "text-emerald-600 dark:text-emerald-400"
+                                : "text-rose-600 dark:text-rose-400",
+                            )}
+                          >
+                            {formatSigned(play.pitcherDeltaScore, 1)}
+                          </td>
+                          <td className="px-2.5 py-1.5 text-right font-mono tabular-nums text-foreground">
+                            {formatSigned(play.battingTeamDeltaScore, 1)}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
