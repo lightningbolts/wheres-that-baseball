@@ -17,6 +17,7 @@ export interface SearchDocument {
   rating?: number;
   eventType?: string;
   inning?: number;
+  halfInning?: "top" | "bottom";
   isLive?: boolean;
   tags: string[];
   searchText: string;
@@ -29,6 +30,7 @@ export interface ParsedSearchQuery {
   teamAbbrev?: string;
   eventType?: string;
   inning?: number;
+  halfInning?: "top" | "bottom";
   extraInnings?: boolean;
   walkOff?: boolean;
   basesLoaded?: boolean;
