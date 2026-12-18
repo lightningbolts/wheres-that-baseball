@@ -245,12 +245,15 @@ export function eventLinearRunValue(eventType: string): number {
 }
 
 /**
- * Fast, physically grounded expected run value (xRV) proxy from Statcast exit velocity
- * and launch angle (approximates xwOBA minus league-average .312 converted to runs).
+ * Expected run value (xRV) from Statcast exit velocity, launch angle, and
+ * optional spray-angle/hit-coordinate geometry (approximates xwOBA minus
+ * league-average .312 converted to runs via wOBA scale 1.21).
  */
 export function expectedBipRunValue(
   launchSpeed: number | null | undefined,
   launchAngle: number | null | undefined,
+  coord?: { coordX?: number | null; coordY?: number | null } | null,
+  batSide?: string | null,
 ): number | null {
   if (launchSpeed == null || !Number.isFinite(launchSpeed)) return null;
   const ev = launchSpeed;
@@ -269,6 +272,9 @@ export function expectedBipRunValue(
       xwoba = 0.92 + Math.min(0.35, (ev - 98) * 0.025);
     } else if (la < 8) {
       xwoba = 0.34 + Math.min(0.18, (ev - 98) * 0.015);
+    } else if (la > 50) {
+      // Pop-ups rarely fall in regardless of EV
+      xwoba = 0.08 + Math.max(0, 0.1 - (la - 50) * 0.008);
     } else {
       xwoba = 0.22 + sweetSpotBonus * 0.25;
     }
@@ -278,6 +284,34 @@ export function expectedBipRunValue(
     xwoba = 0.2 + sweetSpotBonus * 0.14;
   } else {
     xwoba = 0.13 + sweetSpotBonus * 0.08;
+  }
+
+  // Spray-angle adjustment from MLB Statcast hit coordinates (home plate ~ (125, 199))
+  if (
+    coord &&
+    typeof coord.coordX === "number" &&
+    typeof coord.coordY === "number" &&
+    Number.isFinite(coord.coordX) &&
+    Number.isFinite(coord.coordY)
+  ) {
+    const dx = coord.coordX - 125;
+    const dy = 199 - coord.coordY;
+    const sprayDeg = Math.atan2(dx, Math.max(1, dy)) * (180 / Math.PI);
+    const absSpray = Math.abs(sprayDeg);
+
+    // Balls down the chalk lines (|spray| >= 28 deg) carry extra-base value
+    if (absSpray >= 28 && ev >= 85 && la >= 0 && la <= 42) {
+      xwoba += 0.05;
+    }
+    // Pulled fly balls carry shorter fences & higher HR probability
+    const isPulled =
+      batSide === "R" ? sprayDeg < -18 : batSide === "L" ? sprayDeg > 18 : false;
+    if (isPulled && ev >= 94 && la >= 20 && la <= 38) {
+      xwoba += 0.09;
+    } else if (!isPulled && ev < 88 && la < 10 && absSpray < 20) {
+      // Soft grounders up the middle / opposite get shifted out less often than pulled
+      xwoba += 0.025;
+    }
   }
 
   xwoba = Math.max(0.05, Math.min(1.85, xwoba));
@@ -291,13 +325,51 @@ const CALLED_STRIKE_CODES = new Set(["C"]);
 const BALL_CODES = new Set(["B", "*B", "H"]);
 
 /**
+ * Count-state leverage multiplier reflecting run-value swing per pitch
+ * across hitter/pitcher counts (e.g., 3-2 full count > 0-0).
+ */
+export function countStateWeight(balls: number, strikes: number): number {
+  const b = Math.max(0, Math.min(3, balls));
+  const s = Math.max(0, Math.min(2, strikes));
+  if (b === 3 && s === 2) return 1.45;
+  if (b === 3 && s === 1) return 1.25;
+  if (b === 2 && s === 2) return 1.2;
+  if (b === 3 && s === 0) return 1.15;
+  if (b === 0 && s === 2) return 1.1;
+  if (b === 1 && s === 2) return 1.12;
+  if (b === 2 && s === 1) return 1.08;
+  return 1.0;
+}
+
+interface PitchBaseline {
+  velo: number;
+  spin: number;
+  totalBreak: number;
+}
+
+const PITCH_BASELINES: Record<string, PitchBaseline> = {
+  FF: { velo: 94.2, spin: 2290, totalBreak: 17.5 },
+  SI: { velo: 93.4, spin: 2150, totalBreak: 18.0 },
+  FC: { velo: 89.2, spin: 2380, totalBreak: 9.5 },
+  SL: { velo: 85.4, spin: 2430, totalBreak: 8.5 },
+  ST: { velo: 82.0, spin: 2620, totalBreak: 14.5 },
+  CU: { velo: 79.0, spin: 2560, totalBreak: 17.5 },
+  KC: { velo: 80.5, spin: 2520, totalBreak: 16.5 },
+  CH: { velo: 85.0, spin: 1750, totalBreak: 16.0 },
+  FS: { velo: 85.8, spin: 1380, totalBreak: 13.5 },
+};
+
+const DEFAULT_PITCH_BASELINE: PitchBaseline = { velo: 89.0, spin: 2250, totalBreak: 14.0 };
+
+/**
  * Compute pitcher-perspective Location run value for a single pitch.
- * Rewards strikes on zone edges / called strikes / out-of-zone chases; penalizes
- * non-competitive misses and middle-middle heart-of-plate pitches.
+ * Rewards strikes on zone edges / called strikes / out-of-zone chases scaled by
+ * count-state leverage; penalizes non-competitive misses and middle-middle pitches.
  */
 export function pitchLocationRunValue(ev: {
   details?: { code?: string };
   pitchData?: { zone?: number };
+  count?: { balls?: number; strikes?: number };
 }): number {
   const code = String(ev?.details?.code ?? "");
   const zone = Number(ev?.pitchData?.zone ?? 0);
@@ -305,61 +377,69 @@ export function pitchLocationRunValue(ev: {
   const isWhiff = WHIFF_CODES.has(code);
   const isCalledStrike = CALLED_STRIKE_CODES.has(code);
   const isBall = BALL_CODES.has(code);
+  const weight = countStateWeight(Number(ev?.count?.balls ?? 0), Number(ev?.count?.strikes ?? 0));
 
+  let rv = 0;
   // Heart of the zone (5 = dead center)
-  if (zone === 5) return isWhiff ? 0.012 : -0.025;
+  if (zone === 5) rv = isWhiff ? 0.012 : -0.025;
   // Shadow / corners (1, 3, 7, 9)
-  if (zone === 1 || zone === 3 || zone === 7 || zone === 9) {
-    if (isCalledStrike || isWhiff) return 0.032;
-    if (isSwing) return 0.01;
-    return 0.015;
+  else if (zone === 1 || zone === 3 || zone === 7 || zone === 9) {
+    if (isCalledStrike || isWhiff) rv = 0.032;
+    else if (isSwing) rv = 0.01;
+    else rv = 0.015;
   }
   // Inner edge (2, 4, 6, 8)
-  if (zone >= 1 && zone <= 9) {
-    if (isCalledStrike) return 0.022;
-    if (isWhiff) return 0.02;
-    return 0.004;
+  else if (zone >= 1 && zone <= 9) {
+    if (isCalledStrike) rv = 0.022;
+    else if (isWhiff) rv = 0.02;
+    else rv = 0.004;
   }
   // Out of zone (11–14)
-  if (zone >= 11 && zone <= 14) {
-    if (isWhiff) return 0.04;
-    if (isSwing) return 0.022;
-    if (isBall) return -0.018;
+  else if (zone >= 11 && zone <= 14) {
+    if (isWhiff) rv = 0.04;
+    else if (isSwing) rv = 0.022;
+    else if (isBall) rv = -0.018;
   }
-  return 0;
+  return roundRun(rv * weight);
 }
 
 /**
  * Compute pitcher-perspective Stuff run value for a single pitch from velocity,
- * spin/movement proxy, and whiff generation.
+ * spin/movement relative to its pitch-type baseline, and whiff generation.
  */
 export function pitchStuffRunValue(ev: {
-  details?: { code?: string };
+  details?: { code?: string; type?: { code?: string } };
   pitchData?: {
     startSpeed?: number;
     breaks?: { spinRate?: number; breakVerticalInduced?: number; breakHorizontal?: number };
   };
+  count?: { balls?: number; strikes?: number };
 }): number {
   const code = String(ev?.details?.code ?? "");
+  const pitchType = String(ev?.details?.type?.code ?? "").toUpperCase();
+  const base = PITCH_BASELINES[pitchType] ?? DEFAULT_PITCH_BASELINE;
   const isWhiff = WHIFF_CODES.has(code);
   const startSpeed = ev?.pitchData?.startSpeed;
   const spinRate = ev?.pitchData?.breaks?.spinRate;
   const ivb = ev?.pitchData?.breaks?.breakVerticalInduced;
   const hb = ev?.pitchData?.breaks?.breakHorizontal;
+  const weight = countStateWeight(Number(ev?.count?.balls ?? 0), Number(ev?.count?.strikes ?? 0));
 
   let rv = 0;
   if (typeof startSpeed === "number" && Number.isFinite(startSpeed)) {
-    // Baseline pitch speed ~89 mph across pitch mix
-    rv += Math.max(-0.02, Math.min(0.03, (startSpeed - 89) * 0.0025));
+    // For changeups/splitters, velocity separation below fastball is normal; compare to pitch-type avg
+    const veloSign = pitchType === "CH" || pitchType === "FS" ? 0.0012 : 0.0028;
+    rv += Math.max(-0.02, Math.min(0.032, (startSpeed - base.velo) * veloSign));
   }
   if (typeof spinRate === "number" && Number.isFinite(spinRate)) {
-    rv += Math.max(-0.01, Math.min(0.015, (spinRate - 2250) * 0.000018));
+    const spinSign = pitchType === "CH" || pitchType === "FS" ? -0.000012 : 0.000018;
+    rv += Math.max(-0.012, Math.min(0.016, (spinRate - base.spin) * spinSign));
   }
   if (typeof ivb === "number" && typeof hb === "number" && Number.isFinite(ivb) && Number.isFinite(hb)) {
     const totalBreak = Math.hypot(ivb, hb);
-    rv += Math.max(-0.01, Math.min(0.018, (totalBreak - 14) * 0.0018));
+    rv += Math.max(-0.012, Math.min(0.02, (totalBreak - base.totalBreak) * 0.002));
   }
-  if (isWhiff) rv += 0.028;
+  if (isWhiff) rv += 0.028 * weight;
   return roundRun(rv);
 }
 
@@ -728,7 +808,12 @@ export function extractGameRatingsFromRawFeed(feed: any): GameRatingsResult | nu
       playStuffRv += pitchStuffRunValue(ev);
       const hitData = ev?.hitData;
       if (hitData && typeof hitData.launchSpeed === "number") {
-        const xrv = expectedBipRunValue(hitData.launchSpeed, hitData.launchAngle);
+        const xrv = expectedBipRunValue(
+          hitData.launchSpeed,
+          hitData.launchAngle,
+          hitData.coordinates,
+          matchup?.batSide?.code,
+        );
         if (xrv != null) playExpBipRv = xrv;
       }
     }

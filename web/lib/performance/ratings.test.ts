@@ -6,9 +6,12 @@ import {
   blendRunValues,
   buildAspectRating,
   computeRollingRatings,
+  countStateWeight,
   eventLinearRunValue,
   expectedBipRunValue,
   extractGameRatingsFromRawFeed,
+  pitchLocationRunValue,
+  pitchStuffRunValue,
   ratingToRuns,
   runsToRating,
 } from "./ratings";
@@ -46,6 +49,42 @@ describe("SofaScore 0-100 rating math", () => {
     expect(weak!).toBeLessThan(0);
     expect(eventLinearRunValue("home_run")).toBeGreaterThan(eventLinearRunValue("single"));
     expect(eventLinearRunValue("strikeout")).toBeLessThan(0);
+  });
+
+  it("rewards pulled fly balls higher than center fly balls and penalizes pop-ups", () => {
+    const pulled = expectedBipRunValue(98, 28, { coordX: 55, coordY: 70 }, "R");
+    const center = expectedBipRunValue(98, 28, { coordX: 125, coordY: 70 }, "R");
+    const popup = expectedBipRunValue(100, 62);
+    expect(pulled!).toBeGreaterThan(center!);
+    expect(popup!).toBeLessThan(0);
+  });
+
+  it("uses pitch-type baselines and count-state leverage", () => {
+    expect(countStateWeight(3, 2)).toBeGreaterThan(countStateWeight(0, 0));
+    const lowSpinCH = pitchStuffRunValue({
+      details: { code: "S", type: { code: "CH" } },
+      pitchData: { startSpeed: 84, breaks: { spinRate: 1450, breakVerticalInduced: 8, breakHorizontal: 15 } },
+      count: { balls: 3, strikes: 2 },
+    });
+    const highSpinFF = pitchStuffRunValue({
+      details: { code: "S", type: { code: "FF" } },
+      pitchData: { startSpeed: 98, breaks: { spinRate: 2550, breakVerticalInduced: 18, breakHorizontal: 7 } },
+      count: { balls: 0, strikes: 0 },
+    });
+    expect(lowSpinCH).toBeGreaterThan(0.03);
+    expect(highSpinFF).toBeGreaterThan(0.03);
+
+    const fullCountCorner = pitchLocationRunValue({
+      details: { code: "C" },
+      pitchData: { zone: 9 },
+      count: { balls: 3, strikes: 2 },
+    });
+    const firstPitchCorner = pitchLocationRunValue({
+      details: { code: "C" },
+      pitchData: { zone: 9 },
+      count: { balls: 0, strikes: 0 },
+    });
+    expect(fullCountCorner).toBeGreaterThan(firstPitchCorner);
   });
 });
 
