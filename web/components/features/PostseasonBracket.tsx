@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
+import { SeasonSelector } from "@/components/features/SeasonSelector";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import {
   decodePostseasonPicks,
@@ -406,6 +408,7 @@ function WorldSeriesColumn({ bracket, picks, onPick }: {
 type MobileBracketTab = "all" | "al" | "ws" | "nl";
 
 export function PostseasonBracket({ bracket, initialPicks }: PostseasonBracketProps) {
+  const router = useRouter();
   const [picks, setPicks] = useState(() => sanitizePostseasonPicks(bracket, initialPicks));
   const [mobileTab, setMobileTab] = useState<MobileBracketTab>("all");
   const [copied, setCopied] = useState(false);
@@ -574,6 +577,10 @@ export function PostseasonBracket({ bracket, initialPicks }: PostseasonBracketPr
             <p className="mt-2 max-w-2xl text-sm text-muted">Tap a team mark to call dibs. Winners move into the next round automatically. No account required.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <SeasonSelector
+              season={bracket.season}
+              onChange={(yr) => router.push(`/postseason?season=${yr}`)}
+            />
             <button
               type="button"
               onClick={() => void (canNativeShare ? nativeShare() : copyLink())}

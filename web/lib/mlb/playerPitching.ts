@@ -268,7 +268,7 @@ export async function fetchPlayerPitchingSeasonLine(
         | undefined,
     ) => {
       const splits = block?.splits ?? [];
-      return splits.find((s) => s.season === String(season)) ?? splits[0];
+      return splits.find((s) => s.season === String(season));
     };
 
     const seasonStat = pickSplit(seasonBlock)?.stat;

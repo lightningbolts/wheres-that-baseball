@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { href: "/players", label: "Players", shortLabel: "Players" },
   { href: "/projections", label: "Projections", shortLabel: "Projections", also: ["/breakouts"] },
   { href: "/respect", label: "Respect+", shortLabel: "Respect+" },
+  { href: "/performance", label: "Performance", shortLabel: "Grades" },
   { href: "/nerd", label: "Nerd Standings", shortLabel: "Nerd" },
   { href: "/play", label: "Play Ball", shortLabel: "Play" },
   { href: "/about", label: "About", shortLabel: "About" },

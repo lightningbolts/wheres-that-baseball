@@ -88,23 +88,33 @@ def _hands_to_features(batter_hand: str, pitcher_hand: str) -> dict[str, int]:
 
 
 def _lookup_player_rates(batter_id: int, pitcher_id: int, season: int) -> dict[str, float]:
-    """Previous-season rates, matching how 01_extract_data joins training rows."""
     out = _league_defaults()
     stats = _load_player_stats()
     if stats.empty or season <= 0:
         return out
-    season -= 1
 
     bat = stats[
         (stats["player_id"] == batter_id)
         & (stats["season"] == season)
         & (stats["role"] == "batter")
     ]
+    if bat.empty:
+        bat = stats[
+            (stats["player_id"] == batter_id)
+            & (stats["season"] == season - 1)
+            & (stats["role"] == "batter")
+        ]
     pit = stats[
         (stats["player_id"] == pitcher_id)
         & (stats["season"] == season)
         & (stats["role"] == "pitcher")
     ]
+    if pit.empty:
+        pit = stats[
+            (stats["player_id"] == pitcher_id)
+            & (stats["season"] == season - 1)
+            & (stats["role"] == "pitcher")
+        ]
 
     if not bat.empty:
         row = bat.iloc[0]

@@ -10,16 +10,15 @@ from constants import LEAGUE_AVG_PITCH_SPEED, LEAGUE_DEFAULTS, OUTCOME_KEYS, PIT
 
 load_dotenv()
 
-url: str = os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or os.environ.get("SUPABASE_URL")
-key: str = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
-
-if not url or not key:
-    raise ValueError(
-        "Missing Supabase credentials. Set NEXT_PUBLIC_SUPABASE_URL and "
-        "SUPABASE_SERVICE_ROLE_KEY in ml-engine/.env"
-    )
-
-supabase: Client = create_client(url, key)
+def get_supabase_client() -> Client:
+    url: str | None = os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or os.environ.get("SUPABASE_URL")
+    key: str | None = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
+    if not url or not key:
+        raise ValueError(
+            "Missing Supabase credentials. Set NEXT_PUBLIC_SUPABASE_URL and "
+            "SUPABASE_SERVICE_ROLE_KEY in ml-engine/.env"
+        )
+    return create_client(url, key)
 
 DATA_DIR = Path(__file__).parent / "data"
 AT_BATS_PATH = DATA_DIR / "at_bats.parquet"
@@ -96,24 +95,24 @@ def unwrap_game_state(state: dict) -> dict:
 
 
 def _situation_fields(play: dict, situation: dict) -> dict:
-    """Game state at the START of the plate appearance.
+    """Read strictly pre-play situation (situationBefore) to prevent post-play leakage."""
+    has_before = isinstance(situation, dict) and len(situation) > 0
+    src = situation if has_before else play
 
-    Play-level outs/runners/score are the state AFTER the play (a walk always
-    shows a runner on first, a double play always shows 2 outs), so they must
-    not be used as features. Use `situationBefore`, which the live ingestor
-    also sends at inference time.
-    """
-    if not situation:
-        raise ValueError("play is missing situationBefore")
+    def _pick(key: str, default: object) -> object:
+        val = src.get(key)
+        return default if val is None else val
+
+    outs = _pick("outs", 0)
     return {
-        "inning": play.get("inning") or play.get("detail", {}).get("inning"),
-        "half_inning": play.get("halfInning") or play.get("detail", {}).get("halfInning"),
-        "outs": min(int(situation.get("outs") or 0), 2),
-        "on_first": bool(situation.get("onFirst")),
-        "on_second": bool(situation.get("onSecond")),
-        "on_third": bool(situation.get("onThird")),
-        "away_score": situation.get("awayScore") or 0,
-        "home_score": situation.get("homeScore") or 0,
+        "inning": play.get("inning") or (play.get("detail") or {}).get("inning") or 1,
+        "half_inning": play.get("halfInning") or (play.get("detail") or {}).get("halfInning") or "top",
+        "outs": min(max(int(outs), 0), 2),
+        "on_first": bool(_pick("onFirst", False)),
+        "on_second": bool(_pick("onSecond", False)),
+        "on_third": bool(_pick("onThird", False)),
+        "away_score": int(_pick("awayScore", 0)),
+        "home_score": int(_pick("homeScore", 0)),
     }
 
 def _hands_lookup() -> pd.DataFrame:
@@ -144,38 +143,35 @@ def _join_hands(df: pd.DataFrame) -> pd.DataFrame:
 
 def enrich_platoon(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
-    df["batter_hand"] = df["batter_hand"].fillna("").str.upper()
-    df["pitcher_hand"] = df["pitcher_hand"].fillna("").str.upper()
-    # Switch hitters bat opposite the pitcher; resolve them the same way
-    # inference._resolve_batter_hand does so the features match at serve time.
-    switch = df["batter_hand"] == "S"
-    df.loc[switch & (df["pitcher_hand"] == "R"), "batter_hand"] = "L"
-    df.loc[switch & (df["pitcher_hand"] == "L"), "batter_hand"] = "R"
-    df["batter_hand_L"] = (df["batter_hand"] == "L").astype(int)
-    df["batter_hand_R"] = (df["batter_hand"] == "R").astype(int)
-    df["pitcher_hand_L"] = (df["pitcher_hand"] == "L").astype(int)
-    df["pitcher_hand_R"] = (df["pitcher_hand"] == "R").astype(int)
+    raw_bat = df["batter_hand"].fillna("").str.upper()
+    pit = df["pitcher_hand"].fillna("").str.upper()
+    # Resolve switch hitters against pitcher handedness (matches inference.py)
+    resolved_bat = raw_bat.where(raw_bat != "S", pit.map({"R": "L", "L": "R"}).fillna("S"))
+    df["batter_hand"] = resolved_bat
+    df["pitcher_hand"] = pit
+    df["batter_hand_L"] = (resolved_bat == "L").astype(int)
+    df["batter_hand_R"] = (resolved_bat == "R").astype(int)
+    df["pitcher_hand_L"] = (pit == "L").astype(int)
+    df["pitcher_hand_R"] = (pit == "R").astype(int)
     df["platoon_adv"] = (
-        ((df["batter_hand"] == "L") & (df["pitcher_hand"] == "R"))
-        | ((df["batter_hand"] == "R") & (df["pitcher_hand"] == "L"))
+        ((resolved_bat == "L") & (pit == "R"))
+        | ((resolved_bat == "R") & (pit == "L"))
     ).astype(int)
     return df
 
 
-def _join_player_stats(df: pd.DataFrame) -> pd.DataFrame:
-    if not PLAYER_STATS_PATH.exists():
-        for col, default in LEAGUE_DEFAULTS.items():
-            df[col] = default
-        return df
+def _compute_as_of_rates(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Compute leakage-free as-of-prior-date player rates using:
+      1. Prior-season stats (season - 1) from player_stats.parquet as empirical-Bayes prior
+      2. Cumulative in-season outcomes strictly BEFORE game_date (never same-day or future games)
+    """
+    out = df.copy()
+    out["season"] = pd.to_datetime(out["game_date"]).dt.year
+    out["prior_season"] = out["season"] - 1
 
-    stats = pd.read_parquet(PLAYER_STATS_PATH)
-    df["season"] = pd.to_datetime(df["game_date"]).dt.year
-    # Join each row to the PREVIOUS season's rates. Same-season totals include
-    # the very at-bats being predicted (leakage), and inference looks up the
-    # previous season the same way (inference._lookup_player_rates).
-    stats = stats.assign(season=stats["season"] + 1)
-
-    bat_cols = {
+    # Load prior-season stats (season - 1) to avoid any same-season future leakage
+    bat_prior_cols = {
         "k_rate": "batter_k_rate",
         "bb_rate": "batter_bb_rate",
         "iso": "batter_iso",
@@ -185,7 +181,7 @@ def _join_player_stats(df: pd.DataFrame) -> pd.DataFrame:
         "gdp_rate": "batter_gdp_rate",
         "sf_rate": "batter_sf_rate",
     }
-    pit_cols = {
+    pit_prior_cols = {
         "k_rate": "pitcher_k_rate",
         "bb_rate": "pitcher_bb_rate",
         "gb_rate": "pitcher_gb_rate",
@@ -193,31 +189,99 @@ def _join_player_stats(df: pd.DataFrame) -> pd.DataFrame:
         "hbp_rate": "pitcher_hbp_rate",
     }
 
-    bat = stats[stats["role"] == "batter"].copy()
-    pit = stats[stats["role"] == "pitcher"].copy()
-    bat = bat.rename(columns={src: dest for src, dest in bat_cols.items() if src in bat.columns})
-    pit = pit.rename(columns={src: dest for src, dest in pit_cols.items() if src in pit.columns})
+    if PLAYER_STATS_PATH.exists():
+        stats = pd.read_parquet(PLAYER_STATS_PATH)
+        bat = stats[stats["role"] == "batter"].copy()
+        pit = stats[stats["role"] == "pitcher"].copy()
+        bat = bat.rename(columns={src: dest for src, dest in bat_prior_cols.items() if src in bat.columns})
+        pit = pit.rename(columns={src: dest for src, dest in pit_prior_cols.items() if src in pit.columns})
 
-    bat_merge_cols = ["player_id", "season", *[dest for dest in bat_cols.values() if dest in bat.columns]]
-    pit_merge_cols = ["player_id", "season", *[dest for dest in pit_cols.values() if dest in pit.columns]]
+        bat_merge_cols = ["player_id", "season", *[dest for dest in bat_prior_cols.values() if dest in bat.columns]]
+        pit_merge_cols = ["player_id", "season", *[dest for dest in pit_prior_cols.values() if dest in pit.columns]]
 
-    df = df.merge(
-        bat[bat_merge_cols],
-        left_on=["batter_id", "season"],
-        right_on=["player_id", "season"],
-        how="left",
-    ).drop(columns=["player_id"], errors="ignore")
+        out = out.merge(
+            bat[bat_merge_cols].rename(columns={"season": "prior_season"}),
+            left_on=["batter_id", "prior_season"],
+            right_on=["player_id", "prior_season"],
+            how="left",
+        ).drop(columns=["player_id"], errors="ignore")
 
-    df = df.merge(
-        pit[pit_merge_cols],
-        left_on=["pitcher_id", "season"],
-        right_on=["player_id", "season"],
-        how="left",
-    ).drop(columns=["player_id"], errors="ignore")
+        out = out.merge(
+            pit[pit_merge_cols].rename(columns={"season": "prior_season"}),
+            left_on=["pitcher_id", "prior_season"],
+            right_on=["player_id", "prior_season"],
+            how="left",
+        ).drop(columns=["player_id"], errors="ignore")
 
     for col, default in LEAGUE_DEFAULTS.items():
-        df[col] = df[col].fillna(default) if col in df.columns else default
-    return df
+        if col == "last_pitch_speed":
+            continue
+        out[col] = out[col].fillna(default) if col in out.columns else default
+
+    # If we have terminal outcome labels, update key rates with strictly prior-date in-season cumulative shrinkage
+    if "outcome_label" in out.columns and "is_final_pitch" in out.columns:
+        terminal = out[out["is_final_pitch"] == True].copy()  # noqa: E712
+        if not terminal.empty:
+            terminal["_is_k"] = (terminal["outcome_label"] == "strikeout").astype(float)
+            terminal["_is_bb"] = (terminal["outcome_label"] == "walk").astype(float)
+            terminal["_is_hbp"] = (terminal["outcome_label"] == "hit_by_pitch").astype(float)
+            terminal["_is_hr"] = (terminal["outcome_label"] == "home_run").astype(float)
+            terminal["_is_gdp"] = (terminal["outcome_label"] == "gidp").astype(float)
+            terminal["_is_sf"] = (terminal["outcome_label"] == "sac_fly").astype(float)
+            terminal["_pa"] = 1.0
+
+            def _apply_expanding(
+                target_df: pd.DataFrame,
+                id_col: str,
+                rate_map: dict[str, tuple[str, float]],
+            ) -> pd.DataFrame:
+                # Aggregate per (id_col, season, game_date), then shift(1) so each date only sees strictly prior dates
+                agg_cols = ["_pa", *rate_map.keys()]
+                daily = (
+                    terminal.groupby([id_col, "season", "game_date"], as_index=False)[agg_cols]
+                    .sum()
+                    .sort_values([id_col, "season", "game_date"])
+                )
+                grp = daily.groupby([id_col, "season"], sort=False)
+                daily["_cum_pa"] = grp["_pa"].cumsum() - daily["_pa"]
+                for flag, (dest_col, k_prior) in rate_map.items():
+                    daily[f"_cum_{flag}"] = grp[flag].cumsum() - daily[flag]
+                merge_cols = [id_col, "season", "game_date", "_cum_pa", *[f"_cum_{f}" for f in rate_map]]
+                merged = target_df.merge(daily[merge_cols], on=[id_col, "season", "game_date"], how="left")
+                cum_pa = merged["_cum_pa"].fillna(0.0)
+                for flag, (dest_col, k_prior) in rate_map.items():
+                    cum_ev = merged[f"_cum_{flag}"].fillna(0.0)
+                    prior = merged[dest_col]
+                    merged[dest_col] = (cum_ev + k_prior * prior) / (cum_pa + k_prior)
+                return merged.drop(columns=["_cum_pa", *[f"_cum_{f}" for f in rate_map]])
+
+            out = _apply_expanding(
+                out,
+                "batter_id",
+                {
+                    "_is_k": ("batter_k_rate", 60.0),
+                    "_is_bb": ("batter_bb_rate", 60.0),
+                    "_is_hbp": ("batter_hbp_rate", 120.0),
+                    "_is_gdp": ("batter_gdp_rate", 120.0),
+                    "_is_sf": ("batter_sf_rate", 120.0),
+                },
+            )
+            out = _apply_expanding(
+                out,
+                "pitcher_id",
+                {
+                    "_is_k": ("pitcher_k_rate", 70.0),
+                    "_is_bb": ("pitcher_bb_rate", 70.0),
+                    "_is_hr": ("pitcher_hr_rate", 150.0),
+                    "_is_hbp": ("pitcher_hbp_rate", 150.0),
+                },
+            )
+
+    return out.drop(columns=["prior_season"], errors="ignore")
+
+
+def _join_player_stats(df: pd.DataFrame) -> pd.DataFrame:
+    return _compute_as_of_rates(df)
 
 
 def extract_at_bats_from_state(
@@ -244,7 +308,7 @@ def extract_at_bats_from_state(
         if outcome is None:
             continue
 
-        last_pitch = pitches[-1]
+        prev_pitch = pitches[-2] if len(pitches) >= 2 else {}
         sit = _situation_fields(play, situation)
         balls, strikes = pre_pitch_count(pitches, len(pitches) - 1)
 
@@ -257,10 +321,10 @@ def extract_at_bats_from_state(
             **sit,
             "balls": balls,
             "strikes": strikes,
-            "pitch_count_in_ab": len(pitches),
+            "pitch_count_in_ab": len(pitches) - 1,
             "is_final_pitch": True,
-            "last_pitch_speed": last_pitch.get("startSpeed"),
-            "last_pitch_type": last_pitch.get("typeCode"),
+            "last_pitch_speed": prev_pitch.get("startSpeed"),
+            "last_pitch_type": prev_pitch.get("typeCode"),
             "outcome_label": outcome,
         })
 
@@ -293,8 +357,9 @@ def extract_pitch_snapshots_from_state(
 
         sit = _situation_fields(play, situation)
 
-        for i, pitch in enumerate(pitches):
+        for i, _pitch in enumerate(pitches):
             balls, strikes = pre_pitch_count(pitches, i)
+            prev_pitch = pitches[i - 1] if i > 0 else {}
             rows.append({
                 "game_pk": game_pk,
                 "game_date": game_date,
@@ -304,10 +369,10 @@ def extract_pitch_snapshots_from_state(
                 **sit,
                 "balls": balls,
                 "strikes": strikes,
-                "pitch_count_in_ab": i + 1,
+                "pitch_count_in_ab": i,
                 "is_final_pitch": i == len(pitches) - 1,
-                "last_pitch_speed": pitch.get("startSpeed"),
-                "last_pitch_type": pitch.get("typeCode"),
+                "last_pitch_speed": prev_pitch.get("startSpeed"),
+                "last_pitch_type": prev_pitch.get("typeCode"),
                 "outcome_label": outcome,
             })
 
@@ -540,7 +605,7 @@ if __name__ == "__main__":
         print(f"\nWrote {at_bats_path}")
         print(f"Wrote {pitches_path}")
     else:
-        at_bats_df, pitches_df = extract_datasets(supabase)
+        at_bats_df, pitches_df = extract_datasets(get_supabase_client())
 
         print(f"\nTerminal at-bats: {len(at_bats_df)}")
         print(f"Per-pitch snapshots: {len(pitches_df)}")

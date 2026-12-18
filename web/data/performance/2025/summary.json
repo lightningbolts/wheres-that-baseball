@@ -1,0 +1,3688 @@
+{
+  "season": 2025,
+  "scoringVersion": "v1.0",
+  "generatedAt": "2026-12-18T03:51:15.147Z",
+  "gameCount": 2430,
+  "teams": [
+    {
+      "teamId": 147,
+      "teamAbbrev": "NYY",
+      "teamName": "New York Yankees",
+      "games": 162,
+      "wins": 94,
+      "losses": 68,
+      "avgOverall": 52.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 53,
+        "pitching": 51.7,
+        "discipline": 56.3,
+        "defense": 50,
+        "baserunning": 48.8,
+        "clutch": 56.2
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 12,
+        "C": 124,
+        "D": 26,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 778133,
+        "gameDate": "2025-04-29",
+        "opponentAbbrev": "BAL",
+        "score": 71.9,
+        "grade": "B",
+        "result": "W 15-3"
+      },
+      "worstGame": {
+        "gamePk": 776398,
+        "gameDate": "2025-09-09",
+        "opponentAbbrev": "DET",
+        "score": 33.9,
+        "grade": "D",
+        "result": "L 2-12"
+      },
+      "recentForm": [
+        64.8,
+        44.3,
+        60.2,
+        62.3,
+        51.8,
+        64.8,
+        55.8,
+        56.4,
+        61.9,
+        49.2
+      ]
+    },
+    {
+      "teamId": 119,
+      "teamAbbrev": "LAD",
+      "teamName": "Los Angeles Dodgers",
+      "games": 162,
+      "wins": 93,
+      "losses": 69,
+      "avgOverall": 52.5,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 52.1,
+        "pitching": 52.2,
+        "discipline": 53.4,
+        "defense": 50.6,
+        "baserunning": 47.5,
+        "clutch": 57.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 1,
+        "B": 4,
+        "C": 137,
+        "D": 19,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 777946,
+        "gameDate": "2025-05-15",
+        "opponentAbbrev": "ATH",
+        "score": 75.1,
+        "grade": "A",
+        "result": "W 19-2"
+      },
+      "worstGame": {
+        "gamePk": 778345,
+        "gameDate": "2025-04-12",
+        "opponentAbbrev": "CHC",
+        "score": 24.6,
+        "grade": "F",
+        "result": "L 0-16"
+      },
+      "recentForm": [
+        51.5,
+        57.1,
+        56.9,
+        46.5,
+        46.9,
+        52,
+        64.7,
+        47.5,
+        54.4,
+        59.7
+      ]
+    },
+    {
+      "teamId": 112,
+      "teamAbbrev": "CHC",
+      "teamName": "Chicago Cubs",
+      "games": 162,
+      "wins": 92,
+      "losses": 70,
+      "avgOverall": 52.2,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 51,
+        "pitching": 51.4,
+        "discipline": 53.2,
+        "defense": 52.4,
+        "baserunning": 50.6,
+        "clutch": 57.3
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 1,
+        "B": 9,
+        "C": 114,
+        "D": 37,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 778345,
+        "gameDate": "2025-04-12",
+        "opponentAbbrev": "LAD",
+        "score": 77,
+        "grade": "A",
+        "result": "W 16-0"
+      },
+      "worstGame": {
+        "gamePk": 777153,
+        "gameDate": "2025-07-11",
+        "opponentAbbrev": "NYY",
+        "score": 28.8,
+        "grade": "F",
+        "result": "L 0-11"
+      },
+      "recentForm": [
+        46.9,
+        44.6,
+        46.4,
+        47.3,
+        46.4,
+        62.2,
+        50.9,
+        72,
+        62,
+        54.3
+      ]
+    },
+    {
+      "teamId": 158,
+      "teamAbbrev": "MIL",
+      "teamName": "Milwaukee Brewers",
+      "games": 162,
+      "wins": 97,
+      "losses": 65,
+      "avgOverall": 52.2,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 50.4,
+        "pitching": 52.7,
+        "discipline": 52.6,
+        "defense": 51.2,
+        "baserunning": 49,
+        "clutch": 58
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 7,
+        "C": 127,
+        "D": 28,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 778239,
+        "gameDate": "2025-04-20",
+        "opponentAbbrev": "ATH",
+        "score": 74.6,
+        "grade": "B",
+        "result": "W 14-1"
+      },
+      "worstGame": {
+        "gamePk": 778504,
+        "gameDate": "2025-03-31",
+        "opponentAbbrev": "KC",
+        "score": 34.8,
+        "grade": "D",
+        "result": "L 1-11"
+      },
+      "recentForm": [
+        58.7,
+        43.2,
+        55.5,
+        45.3,
+        47.5,
+        36.7,
+        55.7,
+        45.7,
+        45.4,
+        58.6
+      ]
+    },
+    {
+      "teamId": 143,
+      "teamAbbrev": "PHI",
+      "teamName": "Philadelphia Phillies",
+      "games": 162,
+      "wins": 96,
+      "losses": 66,
+      "avgOverall": 52,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 50.9,
+        "pitching": 52.8,
+        "discipline": 51,
+        "defense": 49.9,
+        "baserunning": 49.1,
+        "clutch": 57.5
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 7,
+        "C": 123,
+        "D": 32,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 776662,
+        "gameDate": "2025-08-20",
+        "opponentAbbrev": "SEA",
+        "score": 74,
+        "grade": "B",
+        "result": "W 11-2"
+      },
+      "worstGame": {
+        "gamePk": 776765,
+        "gameDate": "2025-08-13",
+        "opponentAbbrev": "CIN",
+        "score": 32.7,
+        "grade": "D",
+        "result": "L 0-8"
+      },
+      "recentForm": [
+        36.6,
+        59.5,
+        45.6,
+        41.9,
+        48.9,
+        71.8,
+        47.5,
+        52.7,
+        37.1,
+        49.8
+      ]
+    },
+    {
+      "teamId": 121,
+      "teamAbbrev": "NYM",
+      "teamName": "New York Mets",
+      "games": 162,
+      "wins": 83,
+      "losses": 79,
+      "avgOverall": 52,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 50.8,
+        "pitching": 50.6,
+        "discipline": 55.8,
+        "defense": 49.2,
+        "baserunning": 51.6,
+        "clutch": 57.2
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 7,
+        "C": 127,
+        "D": 28,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 776678,
+        "gameDate": "2025-08-19",
+        "opponentAbbrev": "WSH",
+        "score": 70.2,
+        "grade": "B",
+        "result": "W 8-1"
+      },
+      "worstGame": {
+        "gamePk": 776947,
+        "gameDate": "2025-07-29",
+        "opponentAbbrev": "SD",
+        "score": 33.3,
+        "grade": "D",
+        "result": "L 1-7"
+      },
+      "recentForm": [
+        57.3,
+        61.8,
+        50.4,
+        48.8,
+        54.3,
+        39.7,
+        59,
+        46.3,
+        60.6,
+        45.7
+      ]
+    },
+    {
+      "teamId": 136,
+      "teamAbbrev": "SEA",
+      "teamName": "Seattle Mariners",
+      "games": 162,
+      "wins": 90,
+      "losses": 72,
+      "avgOverall": 51.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 50.2,
+        "pitching": 51.6,
+        "discipline": 51.5,
+        "defense": 51.1,
+        "baserunning": 50.5,
+        "clutch": 57.5
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 7,
+        "C": 123,
+        "D": 31,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 776317,
+        "gameDate": "2025-09-14",
+        "opponentAbbrev": "LAA",
+        "score": 71.7,
+        "grade": "B",
+        "result": "W 11-2"
+      },
+      "worstGame": {
+        "gamePk": 776662,
+        "gameDate": "2025-08-20",
+        "opponentAbbrev": "PHI",
+        "score": 28.3,
+        "grade": "F",
+        "result": "L 2-11"
+      },
+      "recentForm": [
+        51,
+        59,
+        56.5,
+        52.4,
+        54.5,
+        69.7,
+        57.5,
+        52.8,
+        46.9,
+        40.4
+      ]
+    },
+    {
+      "teamId": 141,
+      "teamAbbrev": "TOR",
+      "teamName": "Toronto Blue Jays",
+      "games": 162,
+      "wins": 94,
+      "losses": 68,
+      "avgOverall": 51.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 51.2,
+        "pitching": 50.7,
+        "discipline": 52.6,
+        "defense": 49.8,
+        "baserunning": 46.9,
+        "clutch": 59.1
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 2,
+        "B": 8,
+        "C": 115,
+        "D": 34,
+        "F": 3
+      },
+      "bestGame": {
+        "gamePk": 776836,
+        "gameDate": "2025-08-06",
+        "opponentAbbrev": "COL",
+        "score": 75.7,
+        "grade": "A",
+        "result": "W 20-1"
+      },
+      "worstGame": {
+        "gamePk": 776260,
+        "gameDate": "2025-09-19",
+        "opponentAbbrev": "KC",
+        "score": 25.6,
+        "grade": "F",
+        "result": "L 1-20"
+      },
+      "recentForm": [
+        41.5,
+        25.6,
+        47,
+        53.9,
+        43.1,
+        38.3,
+        60.4,
+        54.4,
+        54.5,
+        70.8
+      ]
+    },
+    {
+      "teamId": 111,
+      "teamAbbrev": "BOS",
+      "teamName": "Boston Red Sox",
+      "games": 162,
+      "wins": 89,
+      "losses": 73,
+      "avgOverall": 51.6,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 51.1,
+        "pitching": 51,
+        "discipline": 52.5,
+        "defense": 47.9,
+        "baserunning": 49.1,
+        "clutch": 58.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 11,
+        "C": 117,
+        "D": 34,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 777323,
+        "gameDate": "2025-06-28",
+        "opponentAbbrev": "TOR",
+        "score": 71.9,
+        "grade": "B",
+        "result": "W 15-1"
+      },
+      "worstGame": {
+        "gamePk": 778328,
+        "gameDate": "2025-04-14",
+        "opponentAbbrev": "TB",
+        "score": 31.4,
+        "grade": "D",
+        "result": "L 1-16"
+      },
+      "recentForm": [
+        48.8,
+        58.3,
+        55.1,
+        46.4,
+        53.6,
+        60.7,
+        42.5,
+        55,
+        46,
+        54.8
+      ]
+    },
+    {
+      "teamId": 116,
+      "teamAbbrev": "DET",
+      "teamName": "Detroit Tigers",
+      "games": 162,
+      "wins": 87,
+      "losses": 75,
+      "avgOverall": 51.1,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 49.9,
+        "pitching": 51.3,
+        "discipline": 51.6,
+        "defense": 50.6,
+        "baserunning": 46.9,
+        "clutch": 56.4
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 10,
+        "C": 112,
+        "D": 40,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 776692,
+        "gameDate": "2025-08-18",
+        "opponentAbbrev": "HOU",
+        "score": 73.7,
+        "grade": "B",
+        "result": "W 10-0"
+      },
+      "worstGame": {
+        "gamePk": 777562,
+        "gameDate": "2025-06-11",
+        "opponentAbbrev": "BAL",
+        "score": 31.7,
+        "grade": "D",
+        "result": "L 1-10"
+      },
+      "recentForm": [
+        45.5,
+        36.5,
+        47.8,
+        44.7,
+        44.7,
+        41,
+        54.3,
+        48.6,
+        49.7,
+        46.3
+      ]
+    },
+    {
+      "teamId": 135,
+      "teamAbbrev": "SD",
+      "teamName": "San Diego Padres",
+      "games": 162,
+      "wins": 90,
+      "losses": 72,
+      "avgOverall": 51,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.9,
+        "pitching": 52.8,
+        "discipline": 50,
+        "defense": 51.6,
+        "baserunning": 48.1,
+        "clutch": 57.6
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 130,
+        "D": 27,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 777976,
+        "gameDate": "2025-05-10",
+        "opponentAbbrev": "COL",
+        "score": 74.7,
+        "grade": "B",
+        "result": "W 21-0"
+      },
+      "worstGame": {
+        "gamePk": 777837,
+        "gameDate": "2025-05-21",
+        "opponentAbbrev": "TOR",
+        "score": 26.8,
+        "grade": "F",
+        "result": "L 0-14"
+      },
+      "recentForm": [
+        41.4,
+        48.3,
+        57.8,
+        49.4,
+        50.8,
+        59.4,
+        40.8,
+        53.4,
+        58.4,
+        59.3
+      ]
+    },
+    {
+      "teamId": 144,
+      "teamAbbrev": "ATL",
+      "teamName": "Atlanta Braves",
+      "games": 162,
+      "wins": 76,
+      "losses": 86,
+      "avgOverall": 50.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.9,
+        "pitching": 50.4,
+        "discipline": 52.8,
+        "defense": 50.9,
+        "baserunning": 47.2,
+        "clutch": 57.3
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 5,
+        "C": 126,
+        "D": 30,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 778464,
+        "gameDate": "2025-04-04",
+        "opponentAbbrev": "MIA",
+        "score": 71.7,
+        "grade": "B",
+        "result": "W 10-0"
+      },
+      "worstGame": {
+        "gamePk": 776428,
+        "gameDate": "2025-09-07",
+        "opponentAbbrev": "SEA",
+        "score": 28.2,
+        "grade": "F",
+        "result": "L 2-18"
+      },
+      "recentForm": [
+        61.9,
+        65.6,
+        53.3,
+        57,
+        62.4,
+        54.1,
+        52.6,
+        41.6,
+        45.5,
+        55.1
+      ]
+    },
+    {
+      "teamId": 140,
+      "teamAbbrev": "TEX",
+      "teamName": "Texas Rangers",
+      "games": 162,
+      "wins": 81,
+      "losses": 81,
+      "avgOverall": 50.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47,
+        "pitching": 52.8,
+        "discipline": 50.9,
+        "defense": 53,
+        "baserunning": 49.3,
+        "clutch": 55.4
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 9,
+        "C": 114,
+        "D": 37,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 776563,
+        "gameDate": "2025-08-27",
+        "opponentAbbrev": "LAA",
+        "score": 74.2,
+        "grade": "B",
+        "result": "W 20-3"
+      },
+      "worstGame": {
+        "gamePk": 776432,
+        "gameDate": "2025-09-06",
+        "opponentAbbrev": "HOU",
+        "score": 28.3,
+        "grade": "F",
+        "result": "L 0-11"
+      },
+      "recentForm": [
+        45.6,
+        44,
+        46.7,
+        48.1,
+        40.9,
+        53.8,
+        36.9,
+        56.7,
+        46.3,
+        46.8
+      ]
+    },
+    {
+      "teamId": 109,
+      "teamAbbrev": "AZ",
+      "teamName": "Arizona Diamondbacks",
+      "games": 162,
+      "wins": 80,
+      "losses": 82,
+      "avgOverall": 50.8,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 51.6,
+        "pitching": 48.5,
+        "discipline": 52.1,
+        "defense": 49.6,
+        "baserunning": 48,
+        "clutch": 56
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 6,
+        "C": 121,
+        "D": 35,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 777897,
+        "gameDate": "2025-05-16",
+        "opponentAbbrev": "COL",
+        "score": 67.9,
+        "grade": "B",
+        "result": "W 8-0"
+      },
+      "worstGame": {
+        "gamePk": 776609,
+        "gameDate": "2025-08-24",
+        "opponentAbbrev": "CIN",
+        "score": 34.7,
+        "grade": "D",
+        "result": "L 1-6"
+      },
+      "recentForm": [
+        45.8,
+        39.2,
+        52.7,
+        59.2,
+        52.2,
+        50.1,
+        35,
+        48.3,
+        44.5,
+        42.6
+      ]
+    },
+    {
+      "teamId": 139,
+      "teamAbbrev": "TB",
+      "teamName": "Tampa Bay Rays",
+      "games": 162,
+      "wins": 77,
+      "losses": 85,
+      "avgOverall": 50.8,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.4,
+        "pitching": 51.6,
+        "discipline": 50,
+        "defense": 50.9,
+        "baserunning": 51.3,
+        "clutch": 56
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 7,
+        "C": 118,
+        "D": 37,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 778328,
+        "gameDate": "2025-04-14",
+        "opponentAbbrev": "BOS",
+        "score": 73.2,
+        "grade": "B",
+        "result": "W 16-1"
+      },
+      "worstGame": {
+        "gamePk": 776145,
+        "gameDate": "2025-09-28",
+        "opponentAbbrev": "TOR",
+        "score": 36,
+        "grade": "D",
+        "result": "L 4-13"
+      },
+      "recentForm": [
+        58.4,
+        42.6,
+        39.9,
+        54,
+        37.1,
+        56.3,
+        48.2,
+        48.9,
+        44.2,
+        36
+      ]
+    },
+    {
+      "teamId": 118,
+      "teamAbbrev": "KC",
+      "teamName": "Kansas City Royals",
+      "games": 162,
+      "wins": 82,
+      "losses": 80,
+      "avgOverall": 50.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.5,
+        "pitching": 51.2,
+        "discipline": 52.4,
+        "defense": 51.9,
+        "baserunning": 47.1,
+        "clutch": 56.8
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 1,
+        "B": 4,
+        "C": 120,
+        "D": 37,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 776260,
+        "gameDate": "2025-09-19",
+        "opponentAbbrev": "TOR",
+        "score": 76.3,
+        "grade": "A",
+        "result": "W 20-1"
+      },
+      "worstGame": {
+        "gamePk": 778375,
+        "gameDate": "2025-04-11",
+        "opponentAbbrev": "CLE",
+        "score": 35.1,
+        "grade": "D",
+        "result": "L 0-7"
+      },
+      "recentForm": [
+        46.4,
+        76.3,
+        50.9,
+        46.9,
+        62.9,
+        43,
+        58.9,
+        46,
+        53.1,
+        65.7
+      ]
+    },
+    {
+      "teamId": 117,
+      "teamAbbrev": "HOU",
+      "teamName": "Houston Astros",
+      "games": 162,
+      "wins": 87,
+      "losses": 75,
+      "avgOverall": 50.5,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48,
+        "pitching": 52.3,
+        "discipline": 49.4,
+        "defense": 50.7,
+        "baserunning": 47,
+        "clutch": 55.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 8,
+        "C": 117,
+        "D": 35,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 777235,
+        "gameDate": "2025-07-04",
+        "opponentAbbrev": "LAD",
+        "score": 70.5,
+        "grade": "B",
+        "result": "W 18-1"
+      },
+      "worstGame": {
+        "gamePk": 776705,
+        "gameDate": "2025-08-17",
+        "opponentAbbrev": "BAL",
+        "score": 28.9,
+        "grade": "F",
+        "result": "L 0-12"
+      },
+      "recentForm": [
+        53.2,
+        39.8,
+        48.9,
+        48.7,
+        37.5,
+        37.2,
+        55.6,
+        45.2,
+        60.1,
+        57.3
+      ]
+    },
+    {
+      "teamId": 113,
+      "teamAbbrev": "CIN",
+      "teamName": "Cincinnati Reds",
+      "games": 162,
+      "wins": 83,
+      "losses": 79,
+      "avgOverall": 50.4,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.1,
+        "pitching": 51.6,
+        "discipline": 50,
+        "defense": 49.9,
+        "baserunning": 48,
+        "clutch": 55.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 111,
+        "D": 47,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 778250,
+        "gameDate": "2025-04-20",
+        "opponentAbbrev": "BAL",
+        "score": 72.2,
+        "grade": "B",
+        "result": "W 24-2"
+      },
+      "worstGame": {
+        "gamePk": 776847,
+        "gameDate": "2025-08-06",
+        "opponentAbbrev": "CHC",
+        "score": 35.1,
+        "grade": "D",
+        "result": "L 1-6"
+      },
+      "recentForm": [
+        51.5,
+        55.1,
+        58,
+        47.3,
+        47.2,
+        51.8,
+        54.8,
+        56,
+        52.2,
+        47
+      ]
+    },
+    {
+      "teamId": 137,
+      "teamAbbrev": "SF",
+      "teamName": "San Francisco Giants",
+      "games": 162,
+      "wins": 81,
+      "losses": 81,
+      "avgOverall": 50.3,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.9,
+        "pitching": 51.2,
+        "discipline": 50.8,
+        "defense": 48.4,
+        "baserunning": 46.5,
+        "clutch": 57.1
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 129,
+        "D": 30,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 777058,
+        "gameDate": "2025-07-22",
+        "opponentAbbrev": "ATL",
+        "score": 65.6,
+        "grade": "B",
+        "result": "W 9-0"
+      },
+      "worstGame": {
+        "gamePk": 777163,
+        "gameDate": "2025-07-09",
+        "opponentAbbrev": "PHI",
+        "score": 24.4,
+        "grade": "F",
+        "result": "L 0-13"
+      },
+      "recentForm": [
+        46.8,
+        48.9,
+        47.9,
+        49.9,
+        50.1,
+        46.3,
+        54.4,
+        58.7,
+        48.8,
+        57.9
+      ]
+    },
+    {
+      "teamId": 146,
+      "teamAbbrev": "MIA",
+      "teamName": "Miami Marlins",
+      "games": 162,
+      "wins": 79,
+      "losses": 83,
+      "avgOverall": 50.1,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48.4,
+        "pitching": 48.7,
+        "discipline": 52,
+        "defense": 49.6,
+        "baserunning": 48.5,
+        "clutch": 57.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 120,
+        "D": 37,
+        "F": 3
+      },
+      "bestGame": {
+        "gamePk": 777129,
+        "gameDate": "2025-07-13",
+        "opponentAbbrev": "BAL",
+        "score": 71.7,
+        "grade": "B",
+        "result": "W 11-1"
+      },
+      "worstGame": {
+        "gamePk": 778154,
+        "gameDate": "2025-04-26",
+        "opponentAbbrev": "SEA",
+        "score": 25.3,
+        "grade": "F",
+        "result": "L 0-14"
+      },
+      "recentForm": [
+        56,
+        59.9,
+        52.2,
+        58,
+        51.2,
+        29.5,
+        47,
+        53.9,
+        38.9,
+        59
+      ]
+    },
+    {
+      "teamId": 133,
+      "teamAbbrev": "ATH",
+      "teamName": "Athletics",
+      "games": 162,
+      "wins": 76,
+      "losses": 86,
+      "avgOverall": 50,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 50.4,
+        "pitching": 47.9,
+        "discipline": 50.1,
+        "defense": 49.4,
+        "baserunning": 46.8,
+        "clutch": 56.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 10,
+        "C": 109,
+        "D": 41,
+        "F": 2
+      },
+      "bestGame": {
+        "gamePk": 777007,
+        "gameDate": "2025-07-25",
+        "opponentAbbrev": "HOU",
+        "score": 73,
+        "grade": "B",
+        "result": "W 15-3"
+      },
+      "worstGame": {
+        "gamePk": 778239,
+        "gameDate": "2025-04-20",
+        "opponentAbbrev": "MIL",
+        "score": 26.6,
+        "grade": "F",
+        "result": "L 1-14"
+      },
+      "recentForm": [
+        53.1,
+        49.9,
+        41.7,
+        33,
+        57.3,
+        61.8,
+        45.5,
+        54.2,
+        45.3,
+        36.7
+      ]
+    },
+    {
+      "teamId": 134,
+      "teamAbbrev": "PIT",
+      "teamName": "Pittsburgh Pirates",
+      "games": 162,
+      "wins": 71,
+      "losses": 91,
+      "avgOverall": 49.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 44.7,
+        "pitching": 52.1,
+        "discipline": 51.6,
+        "defense": 50.8,
+        "baserunning": 47.9,
+        "clutch": 54.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 111,
+        "D": 46,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 776637,
+        "gameDate": "2025-08-22",
+        "opponentAbbrev": "COL",
+        "score": 72.6,
+        "grade": "B",
+        "result": "W 9-0"
+      },
+      "worstGame": {
+        "gamePk": 776771,
+        "gameDate": "2025-08-12",
+        "opponentAbbrev": "MIL",
+        "score": 25.4,
+        "grade": "F",
+        "result": "L 0-14"
+      },
+      "recentForm": [
+        43.1,
+        52.3,
+        58.3,
+        67.5,
+        55.4,
+        51.8,
+        40.5,
+        60.9,
+        58.3,
+        43.8
+      ]
+    },
+    {
+      "teamId": 142,
+      "teamAbbrev": "MIN",
+      "teamName": "Minnesota Twins",
+      "games": 162,
+      "wins": 70,
+      "losses": 92,
+      "avgOverall": 49.6,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 48,
+        "pitching": 49.7,
+        "discipline": 51.4,
+        "defense": 48,
+        "baserunning": 48.1,
+        "clutch": 54.2
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 8,
+        "C": 110,
+        "D": 43,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 778028,
+        "gameDate": "2025-05-06",
+        "opponentAbbrev": "BAL",
+        "score": 67.5,
+        "grade": "B",
+        "result": "W 9-1"
+      },
+      "worstGame": {
+        "gamePk": 776774,
+        "gameDate": "2025-08-12",
+        "opponentAbbrev": "NYY",
+        "score": 29.3,
+        "grade": "F",
+        "result": "L 1-9"
+      },
+      "recentForm": [
+        40.9,
+        36,
+        39.5,
+        56.8,
+        54,
+        47.8,
+        58.2,
+        45.8,
+        58.6,
+        47.4
+      ]
+    },
+    {
+      "teamId": 138,
+      "teamAbbrev": "STL",
+      "teamName": "St. Louis Cardinals",
+      "games": 162,
+      "wins": 78,
+      "losses": 84,
+      "avgOverall": 49.6,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.5,
+        "pitching": 48.8,
+        "discipline": 51.4,
+        "defense": 49.3,
+        "baserunning": 47.4,
+        "clutch": 57
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 113,
+        "D": 45,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 778517,
+        "gameDate": "2025-03-30",
+        "opponentAbbrev": "MIN",
+        "score": 66.4,
+        "grade": "B",
+        "result": "W 9-2"
+      },
+      "worstGame": {
+        "gamePk": 778107,
+        "gameDate": "2025-05-01",
+        "opponentAbbrev": "CIN",
+        "score": 31.9,
+        "grade": "D",
+        "result": "L 1-9"
+      },
+      "recentForm": [
+        44.3,
+        58.1,
+        44.4,
+        54.5,
+        49.8,
+        62.8,
+        43.2,
+        32.9,
+        39.8,
+        48.1
+      ]
+    },
+    {
+      "teamId": 114,
+      "teamAbbrev": "CLE",
+      "teamName": "Cleveland Guardians",
+      "games": 162,
+      "wins": 88,
+      "losses": 74,
+      "avgOverall": 49.5,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 46.2,
+        "pitching": 51.7,
+        "discipline": 47.7,
+        "defense": 49.3,
+        "baserunning": 49,
+        "clutch": 55.4
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 115,
+        "D": 44,
+        "F": 1
+      },
+      "bestGame": {
+        "gamePk": 777839,
+        "gameDate": "2025-09-20",
+        "opponentAbbrev": "MIN",
+        "score": 67.8,
+        "grade": "B",
+        "result": "W 6-0"
+      },
+      "worstGame": {
+        "gamePk": 776601,
+        "gameDate": "2025-08-25",
+        "opponentAbbrev": "TB",
+        "score": 27,
+        "grade": "F",
+        "result": "L 0-9"
+      },
+      "recentForm": [
+        60,
+        60,
+        67.8,
+        39.5,
+        55.2,
+        58.5,
+        46,
+        44.2,
+        53.5,
+        57.7
+      ]
+    },
+    {
+      "teamId": 110,
+      "teamAbbrev": "BAL",
+      "teamName": "Baltimore Orioles",
+      "games": 162,
+      "wins": 75,
+      "losses": 87,
+      "avgOverall": 49.3,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.5,
+        "pitching": 48.6,
+        "discipline": 51.4,
+        "defense": 48.7,
+        "baserunning": 48.1,
+        "clutch": 54.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 1,
+        "B": 7,
+        "C": 107,
+        "D": 47,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 776999,
+        "gameDate": "2025-07-26",
+        "opponentAbbrev": "COL",
+        "score": 79.6,
+        "grade": "A",
+        "result": "W 18-0"
+      },
+      "worstGame": {
+        "gamePk": 778250,
+        "gameDate": "2025-04-20",
+        "opponentAbbrev": "CIN",
+        "score": 30.7,
+        "grade": "D",
+        "result": "L 2-24"
+      },
+      "recentForm": [
+        33.4,
+        53.6,
+        39.1,
+        38.5,
+        56.2,
+        41,
+        55.8,
+        43.6,
+        43.3,
+        48.2
+      ]
+    },
+    {
+      "teamId": 145,
+      "teamAbbrev": "CWS",
+      "teamName": "Chicago White Sox",
+      "games": 162,
+      "wins": 60,
+      "losses": 102,
+      "avgOverall": 48.9,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 46.3,
+        "pitching": 48.7,
+        "discipline": 51,
+        "defense": 49,
+        "baserunning": 47.8,
+        "clutch": 54.9
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 4,
+        "C": 114,
+        "D": 44,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 776143,
+        "gameDate": "2025-09-28",
+        "opponentAbbrev": "WSH",
+        "score": 69.6,
+        "grade": "B",
+        "result": "W 8-0"
+      },
+      "worstGame": {
+        "gamePk": 778283,
+        "gameDate": "2025-04-17",
+        "opponentAbbrev": "ATH",
+        "score": 33.6,
+        "grade": "D",
+        "result": "L 0-8"
+      },
+      "recentForm": [
+        44.6,
+        51.3,
+        45.8,
+        46.3,
+        45.5,
+        34.7,
+        45,
+        50.8,
+        47.8,
+        69.6
+      ]
+    },
+    {
+      "teamId": 108,
+      "teamAbbrev": "LAA",
+      "teamName": "Los Angeles Angels",
+      "games": 162,
+      "wins": 72,
+      "losses": 90,
+      "avgOverall": 48.7,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.6,
+        "pitching": 46.6,
+        "discipline": 51.2,
+        "defense": 49.6,
+        "baserunning": 47.3,
+        "clutch": 54.7
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 2,
+        "C": 107,
+        "D": 53,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 778382,
+        "gameDate": "2025-04-10",
+        "opponentAbbrev": "TB",
+        "score": 67.9,
+        "grade": "B",
+        "result": "W 11-1"
+      },
+      "worstGame": {
+        "gamePk": 777180,
+        "gameDate": "2025-07-08",
+        "opponentAbbrev": "TEX",
+        "score": 31.4,
+        "grade": "D",
+        "result": "L 1-13"
+      },
+      "recentForm": [
+        42.1,
+        50.9,
+        57.5,
+        45.8,
+        42.8,
+        53.8,
+        44.8,
+        56.9,
+        42.1,
+        42.3
+      ]
+    },
+    {
+      "teamId": 120,
+      "teamAbbrev": "WSH",
+      "teamName": "Washington Nationals",
+      "games": 162,
+      "wins": 66,
+      "losses": 96,
+      "avgOverall": 48.3,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 47.4,
+        "pitching": 45.6,
+        "discipline": 51.4,
+        "defense": 48.2,
+        "baserunning": 47.7,
+        "clutch": 54.5
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 3,
+        "C": 105,
+        "D": 54,
+        "F": 0
+      },
+      "bestGame": {
+        "gamePk": 776793,
+        "gameDate": "2025-08-10",
+        "opponentAbbrev": "SF",
+        "score": 68.7,
+        "grade": "B",
+        "result": "W 8-0"
+      },
+      "worstGame": {
+        "gamePk": 776143,
+        "gameDate": "2025-09-28",
+        "opponentAbbrev": "CWS",
+        "score": 31.7,
+        "grade": "D",
+        "result": "L 0-8"
+      },
+      "recentForm": [
+        44.4,
+        42.5,
+        44.2,
+        49.5,
+        43.4,
+        48.4,
+        52.3,
+        53.6,
+        57.3,
+        31.7
+      ]
+    },
+    {
+      "teamId": 115,
+      "teamAbbrev": "COL",
+      "teamName": "Colorado Rockies",
+      "games": 162,
+      "wins": 43,
+      "losses": 119,
+      "avgOverall": 45.6,
+      "overallGrade": "C",
+      "categoryAverages": {
+        "offense": 45.7,
+        "pitching": 41.9,
+        "discipline": 46.9,
+        "defense": 47.3,
+        "baserunning": 46,
+        "clutch": 52.8
+      },
+      "gradeCounts": {
+        "A+": 0,
+        "A": 0,
+        "B": 0,
+        "C": 88,
+        "D": 69,
+        "F": 5
+      },
+      "bestGame": {
+        "gamePk": 778423,
+        "gameDate": "2025-04-06",
+        "opponentAbbrev": "ATH",
+        "score": 64,
+        "grade": "C",
+        "result": "W 12-5"
+      },
+      "worstGame": {
+        "gamePk": 776999,
+        "gameDate": "2025-07-26",
+        "opponentAbbrev": "BAL",
+        "score": 20.6,
+        "grade": "F",
+        "result": "L 0-18"
+      },
+      "recentForm": [
+        50.1,
+        52.4,
+        42.6,
+        53.1,
+        51.8,
+        35.6,
+        43.2,
+        39,
+        52.4,
+        41.1
+      ]
+    }
+  ],
+  "topGames": [
+    {
+      "gamePk": 776999,
+      "gameDate": "2025-07-26",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 110,
+      "homeAbbrev": "BAL",
+      "awayRuns": 0,
+      "homeRuns": 18,
+      "awayOverall": 20.6,
+      "awayGrade": "F",
+      "homeOverall": 79.6,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 20.1,
+        "pitching": 9.3,
+        "discipline": 40.7,
+        "defense": 34.3,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 95.1,
+        "pitching": 68.4,
+        "discipline": 72.1,
+        "defense": 69.8,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 778345,
+      "gameDate": "2025-04-12",
+      "awayId": 112,
+      "awayAbbrev": "CHC",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 16,
+      "homeRuns": 0,
+      "awayOverall": 77,
+      "awayGrade": "A",
+      "homeOverall": 24.6,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 95.7,
+        "pitching": 66.6,
+        "discipline": 64.3,
+        "defense": 59.6,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 24.4,
+        "pitching": 9.9,
+        "discipline": 38,
+        "defense": 31.9,
+        "baserunning": 54.3,
+        "clutch": 26.8
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776260,
+      "gameDate": "2025-09-19",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 118,
+      "homeAbbrev": "KC",
+      "awayRuns": 1,
+      "homeRuns": 20,
+      "awayOverall": 25.6,
+      "awayGrade": "F",
+      "homeOverall": 76.3,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 29.4,
+        "pitching": 9.6,
+        "discipline": 56.8,
+        "defense": 31.1,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 100,
+        "pitching": 58.3,
+        "discipline": 63.6,
+        "defense": 65.8,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 776836,
+      "gameDate": "2025-08-06",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 115,
+      "homeAbbrev": "COL",
+      "awayRuns": 20,
+      "homeRuns": 1,
+      "awayOverall": 75.7,
+      "awayGrade": "A",
+      "homeOverall": 25,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 100,
+        "pitching": 69.9,
+        "discipline": 59,
+        "defense": 37.1,
+        "baserunning": 45,
+        "clutch": 99.5
+      },
+      "homeCats": {
+        "offense": 25.9,
+        "pitching": 9.7,
+        "discipline": 35.5,
+        "defense": 36.2,
+        "baserunning": 54.3,
+        "clutch": 26.8
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 777727,
+      "gameDate": "2025-05-29",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 141,
+      "homeAbbrev": "TOR",
+      "awayRuns": 0,
+      "homeRuns": 12,
+      "awayOverall": 29.1,
+      "awayGrade": "F",
+      "homeOverall": 75.2,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 26.3,
+        "pitching": 15.3,
+        "discipline": 39.9,
+        "defense": 42.5,
+        "baserunning": 45,
+        "clutch": 41.2
+      },
+      "homeCats": {
+        "offense": 86.5,
+        "pitching": 74.4,
+        "discipline": 71.6,
+        "defense": 59.9,
+        "baserunning": 54.3,
+        "clutch": 75.3
+      },
+      "competitiveness": 3
+    },
+    {
+      "gamePk": 777946,
+      "gameDate": "2025-05-15",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 2,
+      "homeRuns": 19,
+      "awayOverall": 31,
+      "awayGrade": "D",
+      "homeOverall": 75.1,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 35.4,
+        "pitching": 7.5,
+        "discipline": 50.4,
+        "defense": 39.9,
+        "baserunning": 45,
+        "clutch": 43.7
+      },
+      "homeCats": {
+        "offense": 95.4,
+        "pitching": 58.9,
+        "discipline": 64.9,
+        "defense": 74.4,
+        "baserunning": 63.6,
+        "clutch": 84.8
+      },
+      "competitiveness": 16
+    },
+    {
+      "gamePk": 777976,
+      "gameDate": "2025-05-10",
+      "awayId": 135,
+      "awayAbbrev": "SD",
+      "homeId": 115,
+      "homeAbbrev": "COL",
+      "awayRuns": 21,
+      "homeRuns": 0,
+      "awayOverall": 74.7,
+      "awayGrade": "B",
+      "homeOverall": 29,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 99.5,
+        "pitching": 64.9,
+        "discipline": 60.1,
+        "defense": 66.1,
+        "baserunning": 45,
+        "clutch": 74.8
+      },
+      "homeCats": {
+        "offense": 28.4,
+        "pitching": 6.9,
+        "discipline": 59.1,
+        "defense": 29.9,
+        "baserunning": 45,
+        "clutch": 43.2
+      },
+      "competitiveness": 3
+    },
+    {
+      "gamePk": 778239,
+      "gameDate": "2025-04-20",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 1,
+      "homeRuns": 14,
+      "awayOverall": 26.6,
+      "awayGrade": "F",
+      "homeOverall": 74.6,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 29.2,
+        "pitching": 14.2,
+        "discipline": 62.7,
+        "defense": 13.2,
+        "baserunning": 45,
+        "clutch": 5.8
+      },
+      "homeCats": {
+        "offense": 82.5,
+        "pitching": 73,
+        "discipline": 51.1,
+        "defense": 62.4,
+        "baserunning": 100,
+        "clutch": 90.4
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776563,
+      "gameDate": "2025-08-27",
+      "awayId": 108,
+      "awayAbbrev": "LAA",
+      "homeId": 140,
+      "homeAbbrev": "TEX",
+      "awayRuns": 3,
+      "homeRuns": 20,
+      "awayOverall": 35.1,
+      "awayGrade": "D",
+      "homeOverall": 74.2,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 50.4,
+        "pitching": 11,
+        "discipline": 57.5,
+        "defense": 25.4,
+        "baserunning": 54.3,
+        "clutch": 28.1
+      },
+      "homeCats": {
+        "offense": 97.9,
+        "pitching": 56.6,
+        "discipline": 63.6,
+        "defense": 61.2,
+        "baserunning": 45,
+        "clutch": 99.5
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 776662,
+      "gameDate": "2025-08-20",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 143,
+      "homeAbbrev": "PHI",
+      "awayRuns": 2,
+      "homeRuns": 11,
+      "awayOverall": 28.3,
+      "awayGrade": "F",
+      "homeOverall": 74,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 39.5,
+        "pitching": 21.6,
+        "discipline": 39.3,
+        "defense": 26.2,
+        "baserunning": 28.6,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 85.2,
+        "pitching": 70.8,
+        "discipline": 64.4,
+        "defense": 41,
+        "baserunning": 82.1,
+        "clutch": 93.1
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 776692,
+      "gameDate": "2025-08-18",
+      "awayId": 117,
+      "awayAbbrev": "HOU",
+      "homeId": 116,
+      "homeAbbrev": "DET",
+      "awayRuns": 0,
+      "homeRuns": 10,
+      "awayOverall": 35,
+      "awayGrade": "D",
+      "homeOverall": 73.7,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 29,
+        "pitching": 24.9,
+        "discipline": 40.7,
+        "defense": 56,
+        "baserunning": 54.3,
+        "clutch": 43.9
+      },
+      "homeCats": {
+        "offense": 84.9,
+        "pitching": 70.1,
+        "discipline": 66.1,
+        "defense": 58.9,
+        "baserunning": 63.6,
+        "clutch": 81.9
+      },
+      "competitiveness": 12
+    },
+    {
+      "gamePk": 778328,
+      "gameDate": "2025-04-14",
+      "awayId": 111,
+      "awayAbbrev": "BOS",
+      "homeId": 139,
+      "homeAbbrev": "TB",
+      "awayRuns": 1,
+      "homeRuns": 16,
+      "awayOverall": 31.4,
+      "awayGrade": "D",
+      "homeOverall": 73.2,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 31.1,
+        "pitching": 15,
+        "discipline": 50.3,
+        "defense": 36.2,
+        "baserunning": 45,
+        "clutch": 41.2
+      },
+      "homeCats": {
+        "offense": 91.3,
+        "pitching": 71.9,
+        "discipline": 58.8,
+        "defense": 55.7,
+        "baserunning": 54.3,
+        "clutch": 71.4
+      },
+      "competitiveness": 3
+    },
+    {
+      "gamePk": 777693,
+      "gameDate": "2025-05-31",
+      "awayId": 139,
+      "awayAbbrev": "TB",
+      "homeId": 117,
+      "homeAbbrev": "HOU",
+      "awayRuns": 16,
+      "homeRuns": 3,
+      "awayOverall": 73.1,
+      "awayGrade": "B",
+      "homeOverall": 34.8,
+      "homeGrade": "D",
+      "awayCats": {
+        "offense": 100,
+        "pitching": 49.3,
+        "discipline": 65.2,
+        "defense": 60.5,
+        "baserunning": 54.3,
+        "clutch": 97.2
+      },
+      "homeCats": {
+        "offense": 46.8,
+        "pitching": 16,
+        "discipline": 48.4,
+        "defense": 37.5,
+        "baserunning": 45,
+        "clutch": 26.8
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 776771,
+      "gameDate": "2025-08-12",
+      "awayId": 134,
+      "awayAbbrev": "PIT",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 0,
+      "homeRuns": 14,
+      "awayOverall": 25.4,
+      "awayGrade": "F",
+      "homeOverall": 73.1,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 24.8,
+        "pitching": 16,
+        "discipline": 34.4,
+        "defense": 25.1,
+        "baserunning": 45,
+        "clutch": 32.3
+      },
+      "homeCats": {
+        "offense": 92.8,
+        "pitching": 68.8,
+        "discipline": 63.3,
+        "defense": 52.3,
+        "baserunning": 45,
+        "clutch": 76.8
+      },
+      "competitiveness": 6
+    },
+    {
+      "gamePk": 777007,
+      "gameDate": "2025-07-25",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 117,
+      "homeAbbrev": "HOU",
+      "awayRuns": 15,
+      "homeRuns": 3,
+      "awayOverall": 73,
+      "awayGrade": "B",
+      "homeOverall": 35.1,
+      "homeGrade": "D",
+      "awayCats": {
+        "offense": 96.5,
+        "pitching": 56.3,
+        "discipline": 66.4,
+        "defense": 65.4,
+        "baserunning": 45,
+        "clutch": 84
+      },
+      "homeCats": {
+        "offense": 44.2,
+        "pitching": 15.6,
+        "discipline": 46.1,
+        "defense": 45.7,
+        "baserunning": 45,
+        "clutch": 33.9
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776637,
+      "gameDate": "2025-08-22",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 134,
+      "homeAbbrev": "PIT",
+      "awayRuns": 0,
+      "homeRuns": 9,
+      "awayOverall": 31.4,
+      "awayGrade": "D",
+      "homeOverall": 72.6,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 25.2,
+        "pitching": 29.5,
+        "discipline": 32.3,
+        "defense": 43.8,
+        "baserunning": 28.6,
+        "clutch": 43.2
+      },
+      "homeCats": {
+        "offense": 84.6,
+        "pitching": 71.8,
+        "discipline": 71.2,
+        "defense": 65.4,
+        "baserunning": 28.6,
+        "clutch": 70.7
+      },
+      "competitiveness": 3
+    },
+    {
+      "gamePk": 776872,
+      "gameDate": "2025-08-04",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 115,
+      "homeAbbrev": "COL",
+      "awayRuns": 15,
+      "homeRuns": 1,
+      "awayOverall": 72.5,
+      "awayGrade": "B",
+      "homeOverall": 28.1,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 95.3,
+        "pitching": 59.5,
+        "discipline": 55,
+        "defense": 58.8,
+        "baserunning": 45,
+        "clutch": 97.1
+      },
+      "homeCats": {
+        "offense": 35.2,
+        "pitching": 11.5,
+        "discipline": 35.8,
+        "defense": 33.8,
+        "baserunning": 45,
+        "clutch": 30.4
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 778250,
+      "gameDate": "2025-04-20",
+      "awayId": 113,
+      "awayAbbrev": "CIN",
+      "homeId": 110,
+      "homeAbbrev": "BAL",
+      "awayRuns": 24,
+      "homeRuns": 2,
+      "awayOverall": 72.2,
+      "awayGrade": "B",
+      "homeOverall": 30.7,
+      "homeGrade": "D",
+      "awayCats": {
+        "offense": 95.6,
+        "pitching": 57.6,
+        "discipline": 61.1,
+        "defense": 43.7,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 42.7,
+        "pitching": 8.8,
+        "discipline": 50.5,
+        "defense": 30.6,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 777837,
+      "gameDate": "2025-05-21",
+      "awayId": 135,
+      "awayAbbrev": "SD",
+      "homeId": 141,
+      "homeAbbrev": "TOR",
+      "awayRuns": 0,
+      "homeRuns": 14,
+      "awayOverall": 26.8,
+      "awayGrade": "F",
+      "homeOverall": 72.2,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 30.9,
+        "pitching": 22.7,
+        "discipline": 35.5,
+        "defense": 15.3,
+        "baserunning": 45,
+        "clutch": 15.9
+      },
+      "homeCats": {
+        "offense": 80.1,
+        "pitching": 71.6,
+        "discipline": 65.8,
+        "defense": 44.3,
+        "baserunning": 54.3,
+        "clutch": 97.2
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 777698,
+      "gameDate": "2025-05-31",
+      "awayId": 147,
+      "awayAbbrev": "NYY",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 2,
+      "homeRuns": 18,
+      "awayOverall": 34.9,
+      "awayGrade": "D",
+      "homeOverall": 72.2,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 48.6,
+        "pitching": 5.9,
+        "discipline": 58.4,
+        "defense": 42.2,
+        "baserunning": 45,
+        "clutch": 32.8
+      },
+      "homeCats": {
+        "offense": 100,
+        "pitching": 54,
+        "discipline": 59.1,
+        "defense": 63.8,
+        "baserunning": 45,
+        "clutch": 84.8
+      },
+      "competitiveness": 15
+    }
+  ],
+  "bottomGames": [
+    {
+      "gamePk": 776999,
+      "gameDate": "2025-07-26",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 110,
+      "homeAbbrev": "BAL",
+      "awayRuns": 0,
+      "homeRuns": 18,
+      "awayOverall": 20.6,
+      "awayGrade": "F",
+      "homeOverall": 79.6,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 20.1,
+        "pitching": 9.3,
+        "discipline": 40.7,
+        "defense": 34.3,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 95.1,
+        "pitching": 68.4,
+        "discipline": 72.1,
+        "defense": 69.8,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 777163,
+      "gameDate": "2025-07-09",
+      "awayId": 143,
+      "awayAbbrev": "PHI",
+      "homeId": 137,
+      "homeAbbrev": "SF",
+      "awayRuns": 13,
+      "homeRuns": 0,
+      "awayOverall": 71.3,
+      "awayGrade": "B",
+      "homeOverall": 24.4,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 81.2,
+        "pitching": 67.3,
+        "discipline": 54.5,
+        "defense": 63.7,
+        "baserunning": 63.6,
+        "clutch": 90.2
+      },
+      "homeCats": {
+        "offense": 23.6,
+        "pitching": 25,
+        "discipline": 43.1,
+        "defense": 10.8,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 778345,
+      "gameDate": "2025-04-12",
+      "awayId": 112,
+      "awayAbbrev": "CHC",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 16,
+      "homeRuns": 0,
+      "awayOverall": 77,
+      "awayGrade": "A",
+      "homeOverall": 24.6,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 95.7,
+        "pitching": 66.6,
+        "discipline": 64.3,
+        "defense": 59.6,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "homeCats": {
+        "offense": 24.4,
+        "pitching": 9.9,
+        "discipline": 38,
+        "defense": 31.9,
+        "baserunning": 54.3,
+        "clutch": 26.8
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776836,
+      "gameDate": "2025-08-06",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 115,
+      "homeAbbrev": "COL",
+      "awayRuns": 20,
+      "homeRuns": 1,
+      "awayOverall": 75.7,
+      "awayGrade": "A",
+      "homeOverall": 25,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 100,
+        "pitching": 69.9,
+        "discipline": 59,
+        "defense": 37.1,
+        "baserunning": 45,
+        "clutch": 99.5
+      },
+      "homeCats": {
+        "offense": 25.9,
+        "pitching": 9.7,
+        "discipline": 35.5,
+        "defense": 36.2,
+        "baserunning": 54.3,
+        "clutch": 26.8
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 778154,
+      "gameDate": "2025-04-26",
+      "awayId": 146,
+      "awayAbbrev": "MIA",
+      "homeId": 136,
+      "homeAbbrev": "SEA",
+      "awayRuns": 0,
+      "homeRuns": 14,
+      "awayOverall": 25.3,
+      "awayGrade": "F",
+      "homeOverall": 70.8,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 23.2,
+        "pitching": 13.7,
+        "discipline": 41.5,
+        "defense": 33.9,
+        "baserunning": 45,
+        "clutch": 23.5
+      },
+      "homeCats": {
+        "offense": 91,
+        "pitching": 65.9,
+        "discipline": 56.5,
+        "defense": 53,
+        "baserunning": 45,
+        "clutch": 77
+      },
+      "competitiveness": 9
+    },
+    {
+      "gamePk": 776771,
+      "gameDate": "2025-08-12",
+      "awayId": 134,
+      "awayAbbrev": "PIT",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 0,
+      "homeRuns": 14,
+      "awayOverall": 25.4,
+      "awayGrade": "F",
+      "homeOverall": 73.1,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 24.8,
+        "pitching": 16,
+        "discipline": 34.4,
+        "defense": 25.1,
+        "baserunning": 45,
+        "clutch": 32.3
+      },
+      "homeCats": {
+        "offense": 92.8,
+        "pitching": 68.8,
+        "discipline": 63.3,
+        "defense": 52.3,
+        "baserunning": 45,
+        "clutch": 76.8
+      },
+      "competitiveness": 6
+    },
+    {
+      "gamePk": 776260,
+      "gameDate": "2025-09-19",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 118,
+      "homeAbbrev": "KC",
+      "awayRuns": 1,
+      "homeRuns": 20,
+      "awayOverall": 25.6,
+      "awayGrade": "F",
+      "homeOverall": 76.3,
+      "homeGrade": "A",
+      "awayCats": {
+        "offense": 29.4,
+        "pitching": 9.6,
+        "discipline": 56.8,
+        "defense": 31.1,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 100,
+        "pitching": 58.3,
+        "discipline": 63.6,
+        "defense": 65.8,
+        "baserunning": 54.3,
+        "clutch": 100
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 778239,
+      "gameDate": "2025-04-20",
+      "awayId": 133,
+      "awayAbbrev": "ATH",
+      "homeId": 158,
+      "homeAbbrev": "MIL",
+      "awayRuns": 1,
+      "homeRuns": 14,
+      "awayOverall": 26.6,
+      "awayGrade": "F",
+      "homeOverall": 74.6,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 29.2,
+        "pitching": 14.2,
+        "discipline": 62.7,
+        "defense": 13.2,
+        "baserunning": 45,
+        "clutch": 5.8
+      },
+      "homeCats": {
+        "offense": 82.5,
+        "pitching": 73,
+        "discipline": 51.1,
+        "defense": 62.4,
+        "baserunning": 100,
+        "clutch": 90.4
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 777837,
+      "gameDate": "2025-05-21",
+      "awayId": 135,
+      "awayAbbrev": "SD",
+      "homeId": 141,
+      "homeAbbrev": "TOR",
+      "awayRuns": 0,
+      "homeRuns": 14,
+      "awayOverall": 26.8,
+      "awayGrade": "F",
+      "homeOverall": 72.2,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 30.9,
+        "pitching": 22.7,
+        "discipline": 35.5,
+        "defense": 15.3,
+        "baserunning": 45,
+        "clutch": 15.9
+      },
+      "homeCats": {
+        "offense": 80.1,
+        "pitching": 71.6,
+        "discipline": 65.8,
+        "defense": 44.3,
+        "baserunning": 54.3,
+        "clutch": 97.2
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776601,
+      "gameDate": "2025-08-25",
+      "awayId": 139,
+      "awayAbbrev": "TB",
+      "homeId": 114,
+      "homeAbbrev": "CLE",
+      "awayRuns": 9,
+      "homeRuns": 0,
+      "awayOverall": 71.3,
+      "awayGrade": "B",
+      "homeOverall": 27,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 75.8,
+        "pitching": 77,
+        "discipline": 51.9,
+        "defense": 62.8,
+        "baserunning": 54.3,
+        "clutch": 87.1
+      },
+      "homeCats": {
+        "offense": 19.8,
+        "pitching": 29.4,
+        "discipline": 37.3,
+        "defense": 38.4,
+        "baserunning": 45,
+        "clutch": 5.8
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 777323,
+      "gameDate": "2025-06-28",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 111,
+      "homeAbbrev": "BOS",
+      "awayRuns": 1,
+      "homeRuns": 15,
+      "awayOverall": 27.2,
+      "awayGrade": "F",
+      "homeOverall": 71.9,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 31.4,
+        "pitching": 14.3,
+        "discipline": 41.3,
+        "defense": 27.4,
+        "baserunning": 45,
+        "clutch": 23.5
+      },
+      "homeCats": {
+        "offense": 95.7,
+        "pitching": 60.3,
+        "discipline": 66.7,
+        "defense": 44.5,
+        "baserunning": 63.6,
+        "clutch": 74.9
+      },
+      "competitiveness": 9
+    },
+    {
+      "gamePk": 778464,
+      "gameDate": "2025-04-04",
+      "awayId": 146,
+      "awayAbbrev": "MIA",
+      "homeId": 144,
+      "homeAbbrev": "ATL",
+      "awayRuns": 0,
+      "homeRuns": 10,
+      "awayOverall": 27.4,
+      "awayGrade": "F",
+      "homeOverall": 71.7,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 20.7,
+        "pitching": 31.5,
+        "discipline": 38.6,
+        "defense": 37.4,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 72.8,
+        "pitching": 76.2,
+        "discipline": 62.3,
+        "defense": 56.8,
+        "baserunning": 45,
+        "clutch": 97.2
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776380,
+      "gameDate": "2025-09-10",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 0,
+      "homeRuns": 9,
+      "awayOverall": 28,
+      "awayGrade": "F",
+      "homeOverall": 69.5,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 24.7,
+        "pitching": 32.1,
+        "discipline": 35.2,
+        "defense": 24.2,
+        "baserunning": 54.3,
+        "clutch": 5.8
+      },
+      "homeCats": {
+        "offense": 67.4,
+        "pitching": 75.4,
+        "discipline": 67.2,
+        "defense": 59.9,
+        "baserunning": 45,
+        "clutch": 83.7
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776872,
+      "gameDate": "2025-08-04",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 115,
+      "homeAbbrev": "COL",
+      "awayRuns": 15,
+      "homeRuns": 1,
+      "awayOverall": 72.5,
+      "awayGrade": "B",
+      "homeOverall": 28.1,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 95.3,
+        "pitching": 59.5,
+        "discipline": 55,
+        "defense": 58.8,
+        "baserunning": 45,
+        "clutch": 97.1
+      },
+      "homeCats": {
+        "offense": 35.2,
+        "pitching": 11.5,
+        "discipline": 35.8,
+        "defense": 33.8,
+        "baserunning": 45,
+        "clutch": 30.4
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776428,
+      "gameDate": "2025-09-07",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 144,
+      "homeAbbrev": "ATL",
+      "awayRuns": 18,
+      "homeRuns": 2,
+      "awayOverall": 70.6,
+      "awayGrade": "B",
+      "homeOverall": 28.2,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 93.2,
+        "pitching": 57.1,
+        "discipline": 55,
+        "defense": 49.2,
+        "baserunning": 63.6,
+        "clutch": 91.5
+      },
+      "homeCats": {
+        "offense": 35.3,
+        "pitching": 12.5,
+        "discipline": 44.7,
+        "defense": 37.6,
+        "baserunning": 28.6,
+        "clutch": 19.5
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776662,
+      "gameDate": "2025-08-20",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 143,
+      "homeAbbrev": "PHI",
+      "awayRuns": 2,
+      "homeRuns": 11,
+      "awayOverall": 28.3,
+      "awayGrade": "F",
+      "homeOverall": 74,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 39.5,
+        "pitching": 21.6,
+        "discipline": 39.3,
+        "defense": 26.2,
+        "baserunning": 28.6,
+        "clutch": 0
+      },
+      "homeCats": {
+        "offense": 85.2,
+        "pitching": 70.8,
+        "discipline": 64.4,
+        "defense": 41,
+        "baserunning": 82.1,
+        "clutch": 93.1
+      },
+      "competitiveness": 22
+    },
+    {
+      "gamePk": 776432,
+      "gameDate": "2025-09-06",
+      "awayId": 117,
+      "awayAbbrev": "HOU",
+      "homeId": 140,
+      "homeAbbrev": "TEX",
+      "awayRuns": 11,
+      "homeRuns": 0,
+      "awayOverall": 66.6,
+      "awayGrade": "B",
+      "homeOverall": 28.3,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 74.9,
+        "pitching": 68.3,
+        "discipline": 43.7,
+        "defense": 50,
+        "baserunning": 45,
+        "clutch": 98.4
+      },
+      "homeCats": {
+        "offense": 25.4,
+        "pitching": 32.8,
+        "discipline": 44.9,
+        "defense": 18.5,
+        "baserunning": 45,
+        "clutch": 0
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 777775,
+      "gameDate": "2025-05-25",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 139,
+      "homeAbbrev": "TB",
+      "awayRuns": 0,
+      "homeRuns": 13,
+      "awayOverall": 28.7,
+      "awayGrade": "F",
+      "homeOverall": 69.7,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 22.6,
+        "pitching": 19.5,
+        "discipline": 54.3,
+        "defense": 42.5,
+        "baserunning": 45,
+        "clutch": 14.6
+      },
+      "homeCats": {
+        "offense": 81.1,
+        "pitching": 67.6,
+        "discipline": 48.4,
+        "defense": 63.7,
+        "baserunning": 72.9,
+        "clutch": 77.7
+      },
+      "competitiveness": 12
+    },
+    {
+      "gamePk": 777153,
+      "gameDate": "2025-07-11",
+      "awayId": 112,
+      "awayAbbrev": "CHC",
+      "homeId": 147,
+      "homeAbbrev": "NYY",
+      "awayRuns": 0,
+      "homeRuns": 11,
+      "awayOverall": 28.8,
+      "awayGrade": "F",
+      "homeOverall": 70.7,
+      "homeGrade": "B",
+      "awayCats": {
+        "offense": 26.3,
+        "pitching": 24.9,
+        "discipline": 40.1,
+        "defense": 41.3,
+        "baserunning": 54.3,
+        "clutch": 5.8
+      },
+      "homeCats": {
+        "offense": 81.8,
+        "pitching": 68.9,
+        "discipline": 60.7,
+        "defense": 56.3,
+        "baserunning": 45,
+        "clutch": 85.5
+      },
+      "competitiveness": 15
+    },
+    {
+      "gamePk": 776705,
+      "gameDate": "2025-08-17",
+      "awayId": 110,
+      "awayAbbrev": "BAL",
+      "homeId": 117,
+      "homeAbbrev": "HOU",
+      "awayRuns": 12,
+      "homeRuns": 0,
+      "awayOverall": 67.9,
+      "awayGrade": "B",
+      "homeOverall": 28.9,
+      "homeGrade": "F",
+      "awayCats": {
+        "offense": 69.9,
+        "pitching": 72,
+        "discipline": 50.6,
+        "defense": 55.3,
+        "baserunning": 45,
+        "clutch": 99.6
+      },
+      "homeCats": {
+        "offense": 25.6,
+        "pitching": 23.8,
+        "discipline": 30.2,
+        "defense": 49.5,
+        "baserunning": 45,
+        "clutch": 23.7
+      },
+      "competitiveness": 15
+    }
+  ],
+  "mostCompetitiveGames": [
+    {
+      "gamePk": 778481,
+      "gameDate": "2025-04-02",
+      "awayId": 121,
+      "awayAbbrev": "NYM",
+      "homeId": 146,
+      "homeAbbrev": "MIA",
+      "awayRuns": 6,
+      "homeRuns": 5,
+      "awayOverall": 49.9,
+      "awayGrade": "C",
+      "homeOverall": 48.1,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 51.4,
+        "pitching": 49.6,
+        "discipline": 49.8,
+        "defense": 34.9,
+        "baserunning": 45,
+        "clutch": 64.1
+      },
+      "homeCats": {
+        "offense": 45.8,
+        "pitching": 47.4,
+        "discipline": 53.8,
+        "defense": 54.3,
+        "baserunning": 37.9,
+        "clutch": 47.4
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778443,
+      "gameDate": "2025-04-06",
+      "awayId": 138,
+      "awayAbbrev": "STL",
+      "homeId": 111,
+      "homeAbbrev": "BOS",
+      "awayRuns": 4,
+      "homeRuns": 5,
+      "awayOverall": 49.4,
+      "awayGrade": "C",
+      "homeOverall": 54,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 48.6,
+        "pitching": 49.2,
+        "discipline": 47.3,
+        "defense": 46.9,
+        "baserunning": 45,
+        "clutch": 60.5
+      },
+      "homeCats": {
+        "offense": 50.6,
+        "pitching": 52.1,
+        "discipline": 57.6,
+        "defense": 47.7,
+        "baserunning": 63.6,
+        "clutch": 66
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778377,
+      "gameDate": "2025-04-10",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 111,
+      "homeAbbrev": "BOS",
+      "awayRuns": 3,
+      "homeRuns": 4,
+      "awayOverall": 45,
+      "awayGrade": "C",
+      "homeOverall": 46.4,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 38.6,
+        "pitching": 54.3,
+        "discipline": 39.6,
+        "defense": 33.3,
+        "baserunning": 54.3,
+        "clutch": 51.6
+      },
+      "homeCats": {
+        "offense": 41.1,
+        "pitching": 58.7,
+        "discipline": 37.1,
+        "defense": 36.2,
+        "baserunning": 40,
+        "clutch": 52.3
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778215,
+      "gameDate": "2025-04-22",
+      "awayId": 115,
+      "awayAbbrev": "COL",
+      "homeId": 118,
+      "homeAbbrev": "KC",
+      "awayRuns": 3,
+      "homeRuns": 4,
+      "awayOverall": 47.4,
+      "awayGrade": "C",
+      "homeOverall": 52.9,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 35.9,
+        "pitching": 47,
+        "discipline": 58.4,
+        "defense": 57.7,
+        "baserunning": 45,
+        "clutch": 57
+      },
+      "homeCats": {
+        "offense": 48,
+        "pitching": 53.6,
+        "discipline": 52.5,
+        "defense": 63.9,
+        "baserunning": 47.1,
+        "clutch": 58.3
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778220,
+      "gameDate": "2025-04-22",
+      "awayId": 119,
+      "awayAbbrev": "LAD",
+      "homeId": 112,
+      "homeAbbrev": "CHC",
+      "awayRuns": 10,
+      "homeRuns": 11,
+      "awayOverall": 50.1,
+      "awayGrade": "C",
+      "homeOverall": 59.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 69.3,
+        "pitching": 29.2,
+        "discipline": 59.2,
+        "defense": 30.9,
+        "baserunning": 45,
+        "clutch": 63.4
+      },
+      "homeCats": {
+        "offense": 84.1,
+        "pitching": 34.4,
+        "discipline": 65.5,
+        "defense": 48.6,
+        "baserunning": 65.7,
+        "clutch": 61.8
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778199,
+      "gameDate": "2025-04-23",
+      "awayId": 139,
+      "awayAbbrev": "TB",
+      "homeId": 109,
+      "homeAbbrev": "AZ",
+      "awayRuns": 7,
+      "homeRuns": 6,
+      "awayOverall": 54.2,
+      "awayGrade": "C",
+      "homeOverall": 49,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 62.3,
+        "pitching": 38.3,
+        "discipline": 54.4,
+        "defense": 57.6,
+        "baserunning": 45,
+        "clutch": 78.2
+      },
+      "homeCats": {
+        "offense": 55.2,
+        "pitching": 43.5,
+        "discipline": 53.7,
+        "defense": 51.5,
+        "baserunning": 45,
+        "clutch": 39.8
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778162,
+      "gameDate": "2025-04-26",
+      "awayId": 144,
+      "awayAbbrev": "ATL",
+      "homeId": 109,
+      "homeAbbrev": "AZ",
+      "awayRuns": 8,
+      "homeRuns": 7,
+      "awayOverall": 56.8,
+      "awayGrade": "C",
+      "homeOverall": 46.9,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 61.7,
+        "pitching": 37.4,
+        "discipline": 54.1,
+        "defense": 76.7,
+        "baserunning": 63.6,
+        "clutch": 81.1
+      },
+      "homeCats": {
+        "offense": 60.4,
+        "pitching": 32.4,
+        "discipline": 56.4,
+        "defense": 53.6,
+        "baserunning": 45,
+        "clutch": 29.5
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778108,
+      "gameDate": "2025-05-01",
+      "awayId": 142,
+      "awayAbbrev": "MIN",
+      "homeId": 114,
+      "homeAbbrev": "CLE",
+      "awayRuns": 3,
+      "homeRuns": 4,
+      "awayOverall": 51.1,
+      "awayGrade": "C",
+      "homeOverall": 46.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 47.4,
+        "pitching": 50.9,
+        "discipline": 53.3,
+        "defense": 58.9,
+        "baserunning": 28.6,
+        "clutch": 63.4
+      },
+      "homeCats": {
+        "offense": 43.9,
+        "pitching": 47.5,
+        "discipline": 43.8,
+        "defense": 51,
+        "baserunning": 37.9,
+        "clutch": 57.2
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778038,
+      "gameDate": "2025-05-05",
+      "awayId": 136,
+      "awayAbbrev": "SEA",
+      "homeId": 133,
+      "homeAbbrev": "ATH",
+      "awayRuns": 6,
+      "homeRuns": 7,
+      "awayOverall": 44.1,
+      "awayGrade": "D",
+      "homeOverall": 55.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 46.3,
+        "pitching": 37.6,
+        "discipline": 43.1,
+        "defense": 38.5,
+        "baserunning": 54.3,
+        "clutch": 59.3
+      },
+      "homeCats": {
+        "offense": 57.3,
+        "pitching": 46,
+        "discipline": 66.2,
+        "defense": 57,
+        "baserunning": 45,
+        "clutch": 68.6
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778003,
+      "gameDate": "2025-05-08",
+      "awayId": 113,
+      "awayAbbrev": "CIN",
+      "homeId": 144,
+      "homeAbbrev": "ATL",
+      "awayRuns": 4,
+      "homeRuns": 5,
+      "awayOverall": 50.7,
+      "awayGrade": "C",
+      "homeOverall": 49.9,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 50.2,
+        "pitching": 53.6,
+        "discipline": 53.1,
+        "defense": 37.5,
+        "baserunning": 37.9,
+        "clutch": 59
+      },
+      "homeCats": {
+        "offense": 45.4,
+        "pitching": 52.8,
+        "discipline": 42.4,
+        "defense": 52.4,
+        "baserunning": 54.3,
+        "clutch": 61.6
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 778005,
+      "gameDate": "2025-05-08",
+      "awayId": 143,
+      "awayAbbrev": "PHI",
+      "homeId": 139,
+      "homeAbbrev": "TB",
+      "awayRuns": 7,
+      "homeRuns": 6,
+      "awayOverall": 51.8,
+      "awayGrade": "C",
+      "homeOverall": 48.3,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 56.2,
+        "pitching": 44.7,
+        "discipline": 50.4,
+        "defense": 45,
+        "baserunning": 54.3,
+        "clutch": 67.9
+      },
+      "homeCats": {
+        "offense": 55.5,
+        "pitching": 40.5,
+        "discipline": 53.4,
+        "defense": 53.1,
+        "baserunning": 23.6,
+        "clutch": 50.2
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777940,
+      "gameDate": "2025-05-13",
+      "awayId": 111,
+      "awayAbbrev": "BOS",
+      "homeId": 116,
+      "homeAbbrev": "DET",
+      "awayRuns": 9,
+      "homeRuns": 10,
+      "awayOverall": 51.2,
+      "awayGrade": "C",
+      "homeOverall": 52.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 67.1,
+        "pitching": 36.8,
+        "discipline": 46.9,
+        "defense": 39.2,
+        "baserunning": 45,
+        "clutch": 68.6
+      },
+      "homeCats": {
+        "offense": 67.2,
+        "pitching": 41,
+        "discipline": 47.3,
+        "defense": 44.8,
+        "baserunning": 54.3,
+        "clutch": 59.3
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777838,
+      "gameDate": "2025-05-20",
+      "awayId": 109,
+      "awayAbbrev": "AZ",
+      "homeId": 119,
+      "homeAbbrev": "LAD",
+      "awayRuns": 3,
+      "homeRuns": 4,
+      "awayOverall": 49.6,
+      "awayGrade": "C",
+      "homeOverall": 55,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 43.4,
+        "pitching": 50.8,
+        "discipline": 46.7,
+        "defense": 58.2,
+        "baserunning": 54.3,
+        "clutch": 58.3
+      },
+      "homeCats": {
+        "offense": 50.4,
+        "pitching": 58.1,
+        "discipline": 55.3,
+        "defense": 55.6,
+        "baserunning": 54.3,
+        "clutch": 58.3
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777816,
+      "gameDate": "2025-05-22",
+      "awayId": 135,
+      "awayAbbrev": "SD",
+      "homeId": 141,
+      "homeAbbrev": "TOR",
+      "awayRuns": 6,
+      "homeRuns": 7,
+      "awayOverall": 45.4,
+      "awayGrade": "C",
+      "homeOverall": 53.2,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 50.9,
+        "pitching": 39.8,
+        "discipline": 43.8,
+        "defense": 43.4,
+        "baserunning": 28.6,
+        "clutch": 58.3
+      },
+      "homeCats": {
+        "offense": 54.6,
+        "pitching": 47.4,
+        "discipline": 51.9,
+        "defense": 60.2,
+        "baserunning": 54.3,
+        "clutch": 61.1
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777806,
+      "gameDate": "2025-05-23",
+      "awayId": 158,
+      "awayAbbrev": "MIL",
+      "homeId": 134,
+      "homeAbbrev": "PIT",
+      "awayRuns": 5,
+      "homeRuns": 6,
+      "awayOverall": 45.1,
+      "awayGrade": "C",
+      "homeOverall": 52.6,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 48.4,
+        "pitching": 40.1,
+        "discipline": 43.6,
+        "defense": 28.7,
+        "baserunning": 47.1,
+        "clutch": 67.4
+      },
+      "homeCats": {
+        "offense": 58,
+        "pitching": 52.2,
+        "discipline": 53.3,
+        "defense": 32,
+        "baserunning": 37.9,
+        "clutch": 64.9
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777642,
+      "gameDate": "2025-06-05",
+      "awayId": 118,
+      "awayAbbrev": "KC",
+      "homeId": 138,
+      "homeAbbrev": "STL",
+      "awayRuns": 5,
+      "homeRuns": 6,
+      "awayOverall": 47.1,
+      "awayGrade": "C",
+      "homeOverall": 51.4,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 51,
+        "pitching": 41.3,
+        "discipline": 50.5,
+        "defense": 51.7,
+        "baserunning": 54.3,
+        "clutch": 39.2
+      },
+      "homeCats": {
+        "offense": 49.3,
+        "pitching": 43,
+        "discipline": 58.4,
+        "defense": 54.3,
+        "baserunning": 45,
+        "clutch": 72.9
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777581,
+      "gameDate": "2025-06-09",
+      "awayId": 141,
+      "awayAbbrev": "TOR",
+      "homeId": 138,
+      "homeAbbrev": "STL",
+      "awayRuns": 5,
+      "homeRuns": 4,
+      "awayOverall": 55,
+      "awayGrade": "C",
+      "homeOverall": 45.7,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 63.2,
+        "pitching": 50.9,
+        "discipline": 52,
+        "defense": 52.5,
+        "baserunning": 45,
+        "clutch": 54.6
+      },
+      "homeCats": {
+        "offense": 42.5,
+        "pitching": 40.4,
+        "discipline": 46.3,
+        "defense": 53.2,
+        "baserunning": 45,
+        "clutch": 62.7
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777415,
+      "gameDate": "2025-06-21",
+      "awayId": 113,
+      "awayAbbrev": "CIN",
+      "homeId": 138,
+      "homeAbbrev": "STL",
+      "awayRuns": 5,
+      "homeRuns": 6,
+      "awayOverall": 51.1,
+      "awayGrade": "C",
+      "homeOverall": 50.3,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 53.6,
+        "pitching": 43.7,
+        "discipline": 54.8,
+        "defense": 63.1,
+        "baserunning": 54.3,
+        "clutch": 46.8
+      },
+      "homeCats": {
+        "offense": 52.1,
+        "pitching": 50.4,
+        "discipline": 49.1,
+        "defense": 39.8,
+        "baserunning": 45,
+        "clutch": 59.5
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777380,
+      "gameDate": "2025-06-24",
+      "awayId": 140,
+      "awayAbbrev": "TEX",
+      "homeId": 110,
+      "homeAbbrev": "BAL",
+      "awayRuns": 6,
+      "homeRuns": 5,
+      "awayOverall": 52.4,
+      "awayGrade": "C",
+      "homeOverall": 49.6,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 47.6,
+        "pitching": 47.2,
+        "discipline": 46.7,
+        "defense": 73.2,
+        "baserunning": 91.4,
+        "clutch": 50.2
+      },
+      "homeCats": {
+        "offense": 47.4,
+        "pitching": 47.5,
+        "discipline": 56.7,
+        "defense": 38.4,
+        "baserunning": 45,
+        "clutch": 65.8
+      },
+      "competitiveness": 88
+    },
+    {
+      "gamePk": 777318,
+      "gameDate": "2025-06-28",
+      "awayId": 146,
+      "awayAbbrev": "MIA",
+      "homeId": 109,
+      "homeAbbrev": "AZ",
+      "awayRuns": 8,
+      "homeRuns": 7,
+      "awayOverall": 55.8,
+      "awayGrade": "C",
+      "homeOverall": 49.9,
+      "homeGrade": "C",
+      "awayCats": {
+        "offense": 58.2,
+        "pitching": 44.3,
+        "discipline": 63.1,
+        "defense": 40,
+        "baserunning": 72.9,
+        "clutch": 79.1
+      },
+      "homeCats": {
+        "offense": 55.3,
+        "pitching": 47.7,
+        "discipline": 62.5,
+        "defense": 39.4,
+        "baserunning": 28.6,
+        "clutch": 42.1
+      },
+      "competitiveness": 88
+    }
+  ],
+  "categoryLeaders": {
+    "offense": [
+      {
+        "teamId": 147,
+        "teamAbbrev": "NYY",
+        "teamName": "New York Yankees",
+        "avgScore": 53
+      },
+      {
+        "teamId": 119,
+        "teamAbbrev": "LAD",
+        "teamName": "Los Angeles Dodgers",
+        "avgScore": 52.1
+      },
+      {
+        "teamId": 109,
+        "teamAbbrev": "AZ",
+        "teamName": "Arizona Diamondbacks",
+        "avgScore": 51.6
+      },
+      {
+        "teamId": 141,
+        "teamAbbrev": "TOR",
+        "teamName": "Toronto Blue Jays",
+        "avgScore": 51.2
+      },
+      {
+        "teamId": 111,
+        "teamAbbrev": "BOS",
+        "teamName": "Boston Red Sox",
+        "avgScore": 51.1
+      }
+    ],
+    "pitching": [
+      {
+        "teamId": 143,
+        "teamAbbrev": "PHI",
+        "teamName": "Philadelphia Phillies",
+        "avgScore": 52.8
+      },
+      {
+        "teamId": 135,
+        "teamAbbrev": "SD",
+        "teamName": "San Diego Padres",
+        "avgScore": 52.8
+      },
+      {
+        "teamId": 140,
+        "teamAbbrev": "TEX",
+        "teamName": "Texas Rangers",
+        "avgScore": 52.8
+      },
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 52.7
+      },
+      {
+        "teamId": 117,
+        "teamAbbrev": "HOU",
+        "teamName": "Houston Astros",
+        "avgScore": 52.3
+      }
+    ],
+    "discipline": [
+      {
+        "teamId": 147,
+        "teamAbbrev": "NYY",
+        "teamName": "New York Yankees",
+        "avgScore": 56.3
+      },
+      {
+        "teamId": 121,
+        "teamAbbrev": "NYM",
+        "teamName": "New York Mets",
+        "avgScore": 55.8
+      },
+      {
+        "teamId": 119,
+        "teamAbbrev": "LAD",
+        "teamName": "Los Angeles Dodgers",
+        "avgScore": 53.4
+      },
+      {
+        "teamId": 112,
+        "teamAbbrev": "CHC",
+        "teamName": "Chicago Cubs",
+        "avgScore": 53.2
+      },
+      {
+        "teamId": 144,
+        "teamAbbrev": "ATL",
+        "teamName": "Atlanta Braves",
+        "avgScore": 52.8
+      }
+    ],
+    "defense": [
+      {
+        "teamId": 140,
+        "teamAbbrev": "TEX",
+        "teamName": "Texas Rangers",
+        "avgScore": 53
+      },
+      {
+        "teamId": 112,
+        "teamAbbrev": "CHC",
+        "teamName": "Chicago Cubs",
+        "avgScore": 52.4
+      },
+      {
+        "teamId": 118,
+        "teamAbbrev": "KC",
+        "teamName": "Kansas City Royals",
+        "avgScore": 51.9
+      },
+      {
+        "teamId": 135,
+        "teamAbbrev": "SD",
+        "teamName": "San Diego Padres",
+        "avgScore": 51.6
+      },
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 51.2
+      }
+    ],
+    "baserunning": [
+      {
+        "teamId": 121,
+        "teamAbbrev": "NYM",
+        "teamName": "New York Mets",
+        "avgScore": 51.6
+      },
+      {
+        "teamId": 139,
+        "teamAbbrev": "TB",
+        "teamName": "Tampa Bay Rays",
+        "avgScore": 51.3
+      },
+      {
+        "teamId": 112,
+        "teamAbbrev": "CHC",
+        "teamName": "Chicago Cubs",
+        "avgScore": 50.6
+      },
+      {
+        "teamId": 136,
+        "teamAbbrev": "SEA",
+        "teamName": "Seattle Mariners",
+        "avgScore": 50.5
+      },
+      {
+        "teamId": 140,
+        "teamAbbrev": "TEX",
+        "teamName": "Texas Rangers",
+        "avgScore": 49.3
+      }
+    ],
+    "clutch": [
+      {
+        "teamId": 141,
+        "teamAbbrev": "TOR",
+        "teamName": "Toronto Blue Jays",
+        "avgScore": 59.1
+      },
+      {
+        "teamId": 111,
+        "teamAbbrev": "BOS",
+        "teamName": "Boston Red Sox",
+        "avgScore": 58.9
+      },
+      {
+        "teamId": 158,
+        "teamAbbrev": "MIL",
+        "teamName": "Milwaukee Brewers",
+        "avgScore": 58
+      },
+      {
+        "teamId": 119,
+        "teamAbbrev": "LAD",
+        "teamName": "Los Angeles Dodgers",
+        "avgScore": 57.7
+      },
+      {
+        "teamId": 146,
+        "teamAbbrev": "MIA",
+        "teamName": "Miami Marlins",
+        "avgScore": 57.7
+      }
+    ]
+  }
+}

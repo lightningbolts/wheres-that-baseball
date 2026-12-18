@@ -155,10 +155,17 @@ export function normalizeOutcomeProbabilities(
 ): OutcomeProbabilities {
   const base = { ...DEFAULT_OUTCOME_PROBABILITIES };
   if (!probs) return base;
+  let total = 0;
   for (const key of OUTCOME_DISPLAY_ORDER) {
     const value = probs[key];
-    if (typeof value === "number" && Number.isFinite(value)) {
+    if (typeof value === "number" && Number.isFinite(value) && value > 0) {
       base[key] = value;
+      total += value;
+    }
+  }
+  if (total > 0 && Math.abs(total - 1) > 1e-6) {
+    for (const key of OUTCOME_DISPLAY_ORDER) {
+      base[key] = base[key] / total;
     }
   }
   return base;

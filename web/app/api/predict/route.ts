@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 /** Render free cold starts can take ~60s on first request. */
 export const maxDuration = 60;
 
-const PREDICT_TIMEOUT_MS = 90_000;
+const PREDICT_TIMEOUT_MS = 50_000;
 
 function mlEngineBaseUrl(): string | null {
   const url = process.env.ML_ENGINE_URL?.trim();
