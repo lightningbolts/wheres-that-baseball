@@ -8,14 +8,22 @@ import (
 	"mlb-ingestor/internal/mlb"
 )
 
-// MockPredictor produces count-aware probability distributions for UI
-// development. It mirrors the web clientPredictor priors so mock odds stay
-// coherent when the ML engine is offline.
-type MockPredictor struct{}
+// MockPredictor produces count-aware probability distributions without the
+// ML engine. With a MatchupModel it uses the same fitted count table and
+// log5 + platoon matchup as the web clientPredictor; without one it falls back
+// to the built-in league-average count table.
+type MockPredictor struct {
+	matchup *MatchupModel
+}
 
-// NewMockPredictor creates a deterministic mock predictor.
+// NewMockPredictor creates a deterministic count-only predictor.
 func NewMockPredictor() *MockPredictor {
 	return &MockPredictor{}
+}
+
+// NewMatchupPredictor creates a predictor that uses the log5 + platoon model.
+func NewMatchupPredictor(model *MatchupModel) *MockPredictor {
+	return &MockPredictor{matchup: model}
 }
 
 // Predict returns count-prior probabilities adjusted by base/out state.
@@ -24,7 +32,14 @@ func (m *MockPredictor) Predict(ctx context.Context, state mlb.GameState) (Predi
 		return PredictionResult{}, err
 	}
 
-	weights := baseWeights(state)
+	var weights map[string]float64
+	if m.matchup != nil {
+		weights = matchupWeights(m.matchup.CountWeights(
+			ctx, state.Balls, state.Strikes, state.BatterID, state.PitcherID, state.BatterHand, state.PitcherHand,
+		))
+	} else {
+		weights = baseWeights(state)
+	}
 	applySituation(weights, state)
 	applyPitchDrift(weights, state)
 	zeroImpossible(weights, state)
@@ -81,6 +96,22 @@ func countKey(balls, strikes int) string {
 		strikes = 2
 	}
 	return fmt.Sprintf("%d-%d", balls, strikes)
+}
+
+func matchupWeights(v []float64) map[string]float64 {
+	return map[string]float64{
+		OutcomeStrikeout:  v[mStrikeout],
+		OutcomeWalk:       v[mWalk],
+		OutcomeHitByPitch: v[mHitByPitch],
+		OutcomeSingle:     v[mSingle],
+		OutcomeDouble:     v[mDouble],
+		OutcomeTriple:     v[mTriple],
+		OutcomeHomeRun:    v[mHomeRun],
+		OutcomeFieldOut:   v[mOut],
+		OutcomeGIDP:       0,
+		OutcomeSacFly:     0,
+		OutcomeSacBunt:    0,
+	}
 }
 
 func baseWeights(state mlb.GameState) map[string]float64 {

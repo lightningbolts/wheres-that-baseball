@@ -63,9 +63,26 @@ npm run typecheck
 npm run test
 ```
 
+## Matchup model (no server needed)
+
+Live odds come from a log5 + platoon matchup model that runs inside the site and
+the ingestor; neither needs ml-engine.
+
+- `web/data/matchup/rates.json` — shrunk per-player outcome rates (this season to
+  date + last season), rebuilt daily by `npm run build-matchup-rates` in the
+  daily GitHub Action.
+- `web/data/matchup/params.json` — shrinkage, platoon factors and the count table,
+  fitted and backtested by `ml-engine/matchup/fit_matchup.py`
+  (results in `ml-engine/matchup/backtest.json`).
+- `GET /api/matchup/odds?batterId=&pitcherId=&batSide=` — one matchup; the live
+  odds panel multiplies it into the count table.
+
+Backtest (Jul–Sep 2026, every pitch, log loss): old count table 1.484, fitted count
+table 1.462, count table × matchup 1.442.
+
 ## Full stack (predictions)
 
-### 1. ml-engine
+### 1. ml-engine (optional)
 
 ```bash
 cd ml-engine
@@ -98,11 +115,10 @@ Models and parquet data under `ml-engine/models/` and `ml-engine/data/` are giti
 ```bash
 cd ingestor
 cp .env.example .env          # DATABASE_URL and/or SUPABASE_SERVICE_ROLE_KEY
-# ML_ENGINE_URL=http://127.0.0.1:8765
 go run ./cmd/ingestor
 ```
 
-By default it auto-discovers live games from the MLB schedule, polls every few seconds, and persists predictions to Supabase. Set `USE_MOCK_PREDICTOR=true` to skip ml-engine.
+By default it auto-discovers live games from the MLB schedule, polls every few seconds, and persists predictions to Supabase using the in-process matchup model (`MATCHUP_DATA`, default `../web/data/matchup`; a directory or an http(s) base URL). Set `PREDICTOR_BACKEND=ml` to call ml-engine instead.
 
 ### 3. Supabase
 

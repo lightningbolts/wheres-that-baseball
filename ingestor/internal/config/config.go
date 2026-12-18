@@ -47,8 +47,13 @@ type Config struct {
 	// HTTPRetryBaseDelay is the starting delay for exponential backoff.
 	HTTPRetryBaseDelay time.Duration
 
-	// PredictorBackend selects inference: "mock" (heuristic) or "ml" (ml-engine HTTP).
+	// PredictorBackend selects inference: "matchup" (log5 + platoon, in-process),
+	// "ml" (ml-engine HTTP) or "mock" (league-average count table).
 	PredictorBackend string
+
+	// MatchupData is a directory or http(s) base URL holding the matchup
+	// model's params.json and rates.json (default ../web/data/matchup).
+	MatchupData string
 
 	// MLEngineURL is the base URL for the ml-engine serve.py process (e.g. http://127.0.0.1:8765).
 	MLEngineURL string
@@ -73,6 +78,7 @@ func Load() (*Config, error) {
 		HTTPRetryBaseDelay: durationFromEnv("HTTP_RETRY_BASE_DELAY", 500*time.Millisecond),
 		MLEngineURL:        strings.TrimRight(strings.TrimSpace(envOrDefault("ML_ENGINE_URL", "http://127.0.0.1:8765")), "/"),
 		MLEngineTimeout:    durationFromEnv("ML_ENGINE_TIMEOUT", 2*time.Second),
+		MatchupData:        envOrDefault("MATCHUP_DATA", "../web/data/matchup"),
 	}
 
 	cfg.PredictorBackend = strings.ToLower(strings.TrimSpace(envOrDefault("PREDICTOR_BACKEND", "")))
@@ -80,7 +86,9 @@ func Load() (*Config, error) {
 		if boolFromEnv("USE_MOCK_PREDICTOR", false) {
 			cfg.PredictorBackend = "mock"
 		} else {
-			cfg.PredictorBackend = "ml"
+			// In-process log5 + platoon model: no ml-engine server needed, and it
+			// backtests better than the GBM (ml-engine/matchup/compare_gbm.py).
+			cfg.PredictorBackend = "matchup"
 		}
 	}
 

@@ -1,0 +1,17 @@
+{
+  "test_pas": 85868,
+  "test_pitches": 334550,
+  "pa_start": {
+    "league rates": 1.489052338206614,
+    "log5": 1.4685971660698898,
+    "log5 + platoon": 1.4681613726759506
+  },
+  "every_pitch": {
+    "old hard-coded count table": 1.4837138058650883,
+    "fitted count table": 1.461911999593289,
+    "fitted count table x matchup^0.6": 1.44509463726284,
+    "fitted count table x matchup^0.8": 1.4427767239189244,
+    "fitted count table x matchup^1.0": 1.442082577209935,
+    "fitted count table x matchup^1.2": 1.4430216682148023
+  }
+}

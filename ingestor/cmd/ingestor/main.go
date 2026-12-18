@@ -123,7 +123,7 @@ func run(logger *slog.Logger) error {
 		BaseDelay:  cfg.HTTPRetryBaseDelay,
 	})
 
-	pred, err := predictor.NewFromConfig(cfg.PredictorBackend, cfg.MLEngineURL, cfg.MLEngineTimeout)
+	pred, err := predictor.NewFromConfig(cfg.PredictorBackend, cfg.MLEngineURL, cfg.MLEngineTimeout, cfg.MatchupData)
 	if err != nil {
 		return fmt.Errorf("init predictor: %w", err)
 	}
