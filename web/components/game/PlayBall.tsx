@@ -55,7 +55,7 @@ export function PlayBall() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <AppNav />
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-10">
         <header className="mb-6">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Play Ball</h1>
           <p className="mt-1 max-w-2xl text-sm text-secondary">
