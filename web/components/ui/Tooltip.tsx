@@ -22,7 +22,8 @@ const SIDE_CLASSES: Record<TooltipSide, string> = {
 };
 
 /**
- * Lightweight accessible hover/focus tooltip with zero external dependencies.
+ * Lightweight hover-only tooltip with zero external dependencies.
+ * Dismisses immediately on click so it never overlaps open menus.
  */
 export function Tooltip({
   label,
@@ -39,8 +40,7 @@ export function Tooltip({
       className={cn("relative inline-flex", className)}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      onClick={() => setOpen(false)}
     >
       <span aria-describedby={open ? id : undefined} className="inline-flex">
         {children}
