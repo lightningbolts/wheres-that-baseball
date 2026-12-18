@@ -410,7 +410,7 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
             <Skeleton className="h-72 w-full rounded-xl" />
           </div>
         ) : error ? (
-          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-500">
+          <div className="rounded-xl border border-rose-700/30 bg-rose-500/10 p-6 text-sm text-rose-900 dark:text-rose-300">
             {error}
           </div>
         ) : view === "teams" ? (

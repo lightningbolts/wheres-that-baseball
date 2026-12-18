@@ -8,9 +8,9 @@ import type { SearchEntityKind, SearchResponse } from "@/lib/search/types";
 import { cn } from "@/lib/utils";
 
 const KIND_BADGE: Record<SearchEntityKind, string> = {
-  play: "bg-amber-500/15 text-amber-500 border-amber-500/30",
-  player: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30",
-  team: "bg-sky-500/15 text-sky-500 border-sky-500/30",
+  play: "bg-amber-500/15 text-amber-900 border-amber-700/30 dark:text-amber-300 dark:border-amber-500/30",
+  player: "bg-emerald-500/15 text-emerald-900 border-emerald-700/30 dark:text-emerald-300 dark:border-emerald-500/30",
+  team: "bg-sky-500/15 text-sky-900 border-sky-700/30 dark:text-sky-300 dark:border-sky-500/30",
   game: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
   page: "bg-slate-500/15 text-slate-400 border-slate-500/30",
 };
@@ -196,7 +196,7 @@ export function SearchCommand() {
                           {item.kind}
                         </span>
                         {item.isLive ? (
-                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-semibold text-rose-500">
+                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-semibold text-rose-900 dark:text-rose-300">
                             LIVE
                           </span>
                         ) : null}
