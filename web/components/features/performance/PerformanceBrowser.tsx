@@ -48,19 +48,19 @@ function fmtSigned(v: number, digits = 2): string {
 }
 
 function scoreColor(score: number): string {
-  if (score >= 75) return "text-emerald-500";
-  if (score >= 60) return "text-sky-500";
+  if (score >= 75) return "font-semibold text-emerald-800 dark:text-emerald-400";
+  if (score >= 60) return "font-medium text-sky-800 dark:text-sky-400";
   if (score >= 45) return "text-foreground";
-  if (score >= 30) return "text-amber-500";
-  return "text-rose-500";
+  if (score >= 30) return "font-medium text-amber-800 dark:text-amber-400";
+  return "font-semibold text-rose-800 dark:text-rose-400";
 }
 
 function barColor(score: number): string {
-  if (score >= 75) return "bg-emerald-500";
-  if (score >= 60) return "bg-sky-500";
-  if (score >= 45) return "bg-slate-400 dark:bg-slate-500";
-  if (score >= 30) return "bg-amber-500";
-  return "bg-rose-500";
+  if (score >= 75) return "bg-emerald-600 dark:bg-emerald-500";
+  if (score >= 60) return "bg-sky-600 dark:bg-sky-500";
+  if (score >= 45) return "bg-zinc-500 dark:bg-zinc-400";
+  if (score >= 30) return "bg-amber-600 dark:bg-amber-500";
+  return "bg-rose-600 dark:bg-rose-500";
 }
 
 function TrendBars({ scores }: { scores: number[] }) {
@@ -299,9 +299,9 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
             </div>
             <p className="mt-1 text-secondary">
               <strong className="text-foreground">50.0</strong> = league avg ·{" "}
-              <strong className="text-emerald-500">65+</strong> = +1 SD ·{" "}
-              <strong className="text-emerald-500">80+</strong> = elite (+2 SD) ·{" "}
-              <strong className="text-rose-500">&lt;35</strong> = −1 SD.
+              <strong className="text-emerald-800 dark:text-emerald-400">65+</strong> = +1 SD ·{" "}
+              <strong className="text-emerald-800 dark:text-emerald-400">80+</strong> = elite (+2 SD) ·{" "}
+              <strong className="text-rose-800 dark:text-rose-400">&lt;35</strong> = −1 SD.
             </p>
           </div>
           <div>
@@ -327,8 +327,8 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
               Verified Signal (2025–26)
             </div>
             <p className="mt-1 font-mono text-[11px] text-secondary">
-              In-season Win% r=<strong className="text-emerald-500">0.89</strong> · YoY 25→26 r=
-              <strong className="text-emerald-500">0.64</strong>
+              In-season Win% r=<strong className="text-emerald-800 dark:text-emerald-400">0.89</strong> · YoY 25→26 r=
+              <strong className="text-emerald-800 dark:text-emerald-400">0.64</strong>
             </p>
           </div>
         </section>
@@ -460,11 +460,14 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
                       className="border-b border-border/60 transition-colors hover:bg-hover last:border-b-0"
                     >
                       <td className="px-3 py-2.5">
-                        <div className="flex items-center gap-2 font-medium text-foreground">
-                          <span className="w-4 font-mono text-[10px] text-muted">{i + 1}</span>
+                        <Link
+                          href={`/performance/team/${t.teamId}?season=${season}`}
+                          className="flex items-center gap-2 font-medium text-foreground hover:underline"
+                        >
+                          <span className="w-4 font-mono text-[10px] text-secondary">{i + 1}</span>
                           <TeamLogo teamId={t.teamId} size={20} />
                           <span>{t.teamName}</span>
-                        </div>
+                        </Link>
                       </td>
                       <td className="px-2 py-2.5 text-right font-mono tabular-nums text-secondary">
                         {t.wins}-{t.losses}
@@ -491,10 +494,10 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
                       <td className={cn("px-2 py-2.5 text-right font-mono tabular-nums", scoreColor(t.expectedScore))}>
                         {t.expectedScore.toFixed(1)}
                       </td>
-                      <td className={cn("px-2 py-2.5 text-right font-mono tabular-nums", t.totalRunValue >= 0 ? "text-emerald-500" : "text-rose-500")}>
+                      <td className={cn("px-2 py-2.5 text-right font-mono tabular-nums", t.totalRunValue >= 0 ? "font-medium text-emerald-800 dark:text-emerald-400" : "font-medium text-rose-800 dark:text-rose-400")}>
                         {fmtSigned(t.totalRunValue, 1)}
                       </td>
-                      <td className="px-2 py-2.5 text-right font-mono tabular-nums text-secondary">
+                      <td className="px-2 py-2.5 text-right font-mono tabular-nums text-foreground">
                         {fmtSigned(t.luckDeltaPerGame, 2)}
                       </td>
                       <td className={cn("px-2 py-2.5 text-right font-mono tabular-nums", scoreColor(t.aspects.offense))}>
@@ -584,10 +587,10 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
                     >
                       <td className="px-3 py-2">
                         <Link
-                          href={`/players/${p.playerId}`}
+                          href={`/performance/player/${p.playerId}?season=${season}`}
                           className="flex items-center gap-2 font-medium text-foreground hover:underline"
                         >
-                          <span className="w-5 font-mono text-[10px] text-muted">{i + 1}</span>
+                          <span className="w-5 font-mono text-[10px] text-secondary">{i + 1}</span>
                           <span>{p.playerName}</span>
                         </Link>
                       </td>
@@ -613,10 +616,10 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
                       <td className={cn("px-2 py-2 text-right font-mono tabular-nums", scoreColor(p.expectedScore))}>
                         {p.expectedScore.toFixed(1)}
                       </td>
-                      <td className={cn("px-2 py-2 text-right font-mono tabular-nums", p.combinedRunValue >= 0 ? "text-emerald-500" : "text-rose-500")}>
+                      <td className={cn("px-2 py-2 text-right font-mono tabular-nums", p.combinedRunValue >= 0 ? "font-medium text-emerald-800 dark:text-emerald-400" : "font-medium text-rose-800 dark:text-rose-400")}>
                         {fmtSigned(p.combinedRunValue, 1)}
                       </td>
-                      <td className="px-2 py-2 text-right font-mono tabular-nums text-secondary">
+                      <td className="px-2 py-2 text-right font-mono tabular-nums text-foreground">
                         {fmtSigned(p.luckDelta, 1)}
                       </td>
                       <td className={cn("px-2 py-2 text-right font-mono tabular-nums", scoreColor(asp1 ?? 50))}>
