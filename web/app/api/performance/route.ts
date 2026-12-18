@@ -4,6 +4,7 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 
 import { publicApiCacheHeaders } from "@/lib/apiCacheHeaders";
+import { readDataJson } from "@/lib/dataFile";
 import {
   computeRollingRatings,
   extractGameRatingsFromRawFeed,
@@ -12,6 +13,10 @@ import {
   type GameRatingsResult,
   type RollingRatingPoint,
 } from "@/lib/performance/ratings";
+import type {
+  SeasonPlayerRatingSummary,
+  SeasonTeamRatingSummary,
+} from "@/lib/performance/seasonRatings";
 import {
   listAvailablePerformanceSeasons,
   loadSeasonPerformanceGames,
@@ -50,11 +55,26 @@ async function loadGameRatings(gamePk: number): Promise<GameRatingsResult | null
   }
 }
 
+interface SeasonCalibratedFile {
+  season: number;
+  generatedAt: string;
+  gameCount: number;
+  teams: SeasonTeamRatingSummary[];
+  players: SeasonPlayerRatingSummary[];
+}
+
+function loadSeasonCalibratedRatings(season: number): SeasonCalibratedFile | null {
+  return readDataJson<SeasonCalibratedFile>(
+    path.join(process.cwd(), "data", "performance", String(season), "ratings.json"),
+  );
+}
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const seasonParam = searchParams.get("season");
   const teamIdParam = searchParams.get("teamId");
   const gamePkParam = searchParams.get("gamePk");
+  const playerIdParam = searchParams.get("playerId");
   const includeGames = searchParams.get("includeGames") === "1";
 
   const availableSeasons = listAvailablePerformanceSeasons();
@@ -148,14 +168,28 @@ export async function GET(request: Request) {
     rollingRatings = computeRollingRatings(entries, [5, 10, 20]);
   }
 
+  const calibrated = loadSeasonCalibratedRatings(season);
+  const parsedPlayerId = playerIdParam ? Number.parseInt(playerIdParam, 10) : NaN;
+  const playerRating =
+    calibrated && Number.isFinite(parsedPlayerId)
+      ? calibrated.players.find((p) => p.playerId === parsedPlayerId) ?? null
+      : undefined;
+
   return NextResponse.json(
     {
       report,
       availableSeasons,
       games,
+      ...(calibrated
+        ? {
+            calibratedTeams: calibrated.teams,
+            players: calibrated.players,
+          }
+        : {}),
+      ...(playerRating !== undefined ? { playerRating } : {}),
       ...(rollingRatings ? { rollingRatings } : {}),
       ...(ratings !== undefined ? { ratings } : {}),
     },
-    { headers: publicApiCacheHeaders(300, ["season", "teamId", "includeGames", "gamePk"]) },
+    { headers: publicApiCacheHeaders(300, ["season", "teamId", "includeGames", "gamePk", "playerId"]) },
   );
 }

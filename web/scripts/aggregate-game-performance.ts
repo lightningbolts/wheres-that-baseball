@@ -1,16 +1,19 @@
 /**
- * Aggregate per-game categorized performance across all cached MLB raw feeds
- * into compact season JSON files under web/data/performance/{season}/.
+ * Aggregate per-game categorized performance AND calibrated v2.0 SofaScore
+ * team + player 0–100 ratings across all cached MLB raw feeds into compact
+ * season JSON files under web/data/performance/{season}/.
  *
  * Usage:
- *   npx tsx scripts/aggregate-game-performance.ts --seasons=2025,2026
+ *   npm run aggregate-game-performance -- --seasons=2025,2026
  */
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { extractGamePerformanceFromRawFeed } from "../lib/performance/extractGame";
+import { extractGameRatingsFromRawFeed, type GameRatingsResult } from "../lib/performance/ratings";
+import { buildSeasonCalibratedRatings } from "../lib/performance/seasonRatings";
 import { writeSeasonPerformanceStore } from "../lib/performance/store";
 import type { GamePerformanceRecord } from "../lib/performance/types";
 
@@ -41,6 +44,16 @@ function main() {
   console.log(`Scanning ${files.length} raw MLB feeds in ${FEEDS_DIR}...`);
 
   const bySeason = new Map<number, GamePerformanceRecord[]>();
+  const ratingsBySeason = new Map<
+    number,
+    Array<{
+      gamePk: number;
+      gameDate: string;
+      awayRuns: number;
+      homeRuns: number;
+      ratings: GameRatingsResult;
+    }>
+  >();
   let skipped = 0;
 
   for (let i = 0; i < files.length; i += 1) {
@@ -59,6 +72,19 @@ function main() {
       const list = bySeason.get(record.season) ?? [];
       list.push(record);
       bySeason.set(record.season, list);
+
+      const gameRatings = extractGameRatingsFromRawFeed(raw);
+      if (gameRatings) {
+        const rList = ratingsBySeason.get(record.season) ?? [];
+        rList.push({
+          gamePk: record.gamePk,
+          gameDate: record.gameDate,
+          awayRuns: record.away.runsFor,
+          homeRuns: record.home.runsFor,
+          ratings: gameRatings,
+        });
+        ratingsBySeason.set(record.season, rList);
+      }
     } catch {
       skipped += 1;
     }
@@ -70,8 +96,24 @@ function main() {
 
   for (const [season, records] of [...bySeason.entries()].sort((a, b) => a[0] - b[0])) {
     const res = writeSeasonPerformanceStore(season, records);
+    const rList = ratingsBySeason.get(season) ?? [];
+    const calibrated = buildSeasonCalibratedRatings(rList);
+    const outDir = join(WEB_ROOT, "data", "performance", String(season));
+    mkdirSync(outDir, { recursive: true });
+    const ratingsPath = join(outDir, "ratings.json");
+    writeFileSync(
+      ratingsPath,
+      JSON.stringify({
+        season,
+        generatedAt: new Date().toISOString(),
+        gameCount: rList.length,
+        teams: calibrated.teams,
+        players: calibrated.players,
+      }),
+      "utf8",
+    );
     console.log(
-      `Season ${season}: wrote ${res.gameCount} games -> ${res.summaryPath} & ${res.gamesPath}`,
+      `Season ${season}: wrote ${res.gameCount} games, ${calibrated.teams.length} calibrated teams, ${calibrated.players.length} players -> ${ratingsPath}`,
     );
   }
 
