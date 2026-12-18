@@ -150,6 +150,18 @@ export interface GameMlAccuracy {
   modelVersion: string;
 }
 
+import type { RatingAspectId, TeamGameRating } from "./ratings";
+
+export interface CompactTeamRating {
+  overallScore: number;
+  actualScore: number;
+  expectedScore: number;
+  actualRunValue: number;
+  expectedRunValue: number;
+  combinedRunValue: number;
+  aspects: Record<RatingAspectId, number>;
+}
+
 export interface GamePerformanceRecord {
   gamePk: number;
   gameDate: string;
@@ -161,6 +173,8 @@ export interface GamePerformanceRecord {
   scoreDiff: number;
   /** Competitiveness score 0-100 based on closeness & late-inning drama. */
   competitiveness: number;
+  awayRating?: TeamGameRating;
+  homeRating?: TeamGameRating;
   mlAccuracy?: GameMlAccuracy | null;
 }
 
@@ -209,6 +223,8 @@ export interface CompactGamePerformanceEntry {
   homeGrade: PerformanceGrade;
   awayCats: Record<PerformanceCategoryId, number>;
   homeCats: Record<PerformanceCategoryId, number>;
+  awayRating?: CompactTeamRating;
+  homeRating?: CompactTeamRating;
   competitiveness: number;
 }
 

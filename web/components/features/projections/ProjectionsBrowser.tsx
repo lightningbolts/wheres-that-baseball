@@ -5,7 +5,17 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
 import { TeamLogo } from "@/components/ui/TeamLogo";
-import type { AwardOdds, HitterProjection, PitcherProjection, SeasonProjection, TeamProjection } from "@/lib/game/franchise/seasonProjection";
+import {
+  computeHitterRating,
+  computePitcherRating,
+  computeTeamRating,
+  type AwardOdds,
+  type HitterProjection,
+  type PitcherProjection,
+  type ProjectedRating,
+  type SeasonProjection,
+  type TeamProjection,
+} from "@/lib/game/franchise/seasonProjection";
 import { mlbPlayerHeadshotUrl } from "@/lib/mlb/cardPitchers";
 import { getTeamById, MLB_TEAMS } from "@/lib/mlb/teams";
 import { cn } from "@/lib/utils";
@@ -23,6 +33,68 @@ const TABS: Array<[ProjTab, string]> = [
 ];
 
 const abbr = (id: number) => getTeamById(id)?.abbrev ?? "FA";
+
+function getTeamRating(t: TeamProjection): ProjectedRating {
+  return t.rating ?? computeTeamRating(t.rs, t.ra);
+}
+
+function getHitterRating(h: HitterProjection): ProjectedRating {
+  return (
+    h.rating ??
+    computeHitterRating({
+      woba: h.woba.mean,
+      war: h.war.mean,
+      pa: h.line.pa || h.pa.mean,
+      bsr: h.line.sb * 0.2 - h.line.cs * 0.4,
+    })
+  );
+}
+
+function getPitcherRating(p: PitcherProjection): ProjectedRating {
+  const bf = Math.max(1, p.line.bf || p.ip.mean * 4.2);
+  return (
+    p.rating ??
+    computePitcherRating({
+      era: p.era.mean,
+      fip: p.fip.mean,
+      kPct: p.line.k / bf,
+      bbPct: p.line.bb / bf,
+      war: p.war.mean,
+      ip: p.ip.mean,
+    })
+  );
+}
+
+function formatRatingTooltip(r: ProjectedRating, kind: "team" | "hitter" | "pitcher"): string {
+  const rv = `${r.runValue >= 0 ? "+" : ""}${r.runValue.toFixed(1)} RV`;
+  if (kind === "hitter") {
+    return `Rating ${r.overall.toFixed(1)} (50 = avg) · OFF ${r.offense?.toFixed(1) ?? "–"} / FLD ${r.fielding?.toFixed(1) ?? "–"} / BSR ${r.baserunning?.toFixed(1) ?? "–"} · ${rv}`;
+  }
+  if (kind === "pitcher") {
+    return `Rating ${r.overall.toFixed(1)} (50 = avg) · LOC ${r.location?.toFixed(1) ?? "–"} / STF ${r.stuff?.toFixed(1) ?? "–"} / PIT ${r.pitching?.toFixed(1) ?? "–"} · ${rv}`;
+  }
+  return `Rating ${r.overall.toFixed(1)} (50 = avg) · Run Diff ${rv}`;
+}
+
+function RatingBadge({ rating, kind }: { rating: ProjectedRating; kind: "team" | "hitter" | "pitcher" }) {
+  const v = rating.overall;
+  const tone =
+    v >= 70
+      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+      : v >= 58
+        ? "bg-sky-500/15 text-sky-700 dark:text-sky-300"
+        : v >= 45
+          ? "bg-surface-elevated text-foreground"
+          : "bg-rose-500/15 text-rose-700 dark:text-rose-300";
+  return (
+    <span
+      title={formatRatingTooltip(rating, kind)}
+      className={cn("inline-flex min-w-[2.25rem] items-center justify-center rounded px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums", tone)}
+    >
+      {Math.round(v)}
+    </span>
+  );
+}
 
 function Headshot({ id, name }: { id: number; name: string }) {
   return (
@@ -251,6 +323,7 @@ function Standings({ data }: { data: SeasonProjection }) {
             <thead>
               <tr className="text-[10px] uppercase tracking-wide text-subtle">
                 <th className="px-3 py-1.5 text-left font-medium">Team</th>
+                <th className="px-1.5 text-center font-medium" title="SofaScore-style 0–100 rating (50 = league average)">Rtg</th>
                 <th className="px-1.5 text-right font-medium">W</th>
                 <th className="px-1.5 text-right font-medium">L</th>
                 <th className="hidden px-1.5 text-right font-medium sm:table-cell">80%</th>
@@ -269,6 +342,9 @@ function Standings({ data }: { data: SeasonProjection }) {
                         <span className="font-medium">{abbr(t.id)}</span>
                       </RowToggle>
                     </td>
+                    <td className="px-1.5 text-center">
+                      <RatingBadge rating={getTeamRating(t)} kind="team" />
+                    </td>
                     <td className="px-1.5 text-right font-mono tabular-nums">{fmt1(t.wins.mean)}</td>
                     <td className="px-1.5 text-right font-mono tabular-nums text-muted">{fmt1(162 - t.wins.mean)}</td>
                     <td className="hidden px-1.5 text-right font-mono text-xs tabular-nums text-muted sm:table-cell">
@@ -280,7 +356,7 @@ function Standings({ data }: { data: SeasonProjection }) {
                   </tr>
                   {open === t.id ? (
                     <tr className="border-t border-border">
-                      <td colSpan={7}>
+                      <td colSpan={8}>
                         <TeamDetail t={t} />
                       </td>
                     </tr>
@@ -489,6 +565,7 @@ function Hitters({ data }: { data: SeasonProjection }) {
           <thead>
             <tr className="text-[10px] uppercase tracking-wide text-subtle">
               <th className="px-3 py-2 text-left font-medium">Player</th>
+              <th className="px-1.5 text-center font-medium" title="SofaScore-style 0–100 rating (50 = league average)">Rtg</th>
               {HIT_COLS.map(([k, label]) => (
                 <th key={k} className="px-1.5 text-right font-medium">
                   <button type="button" onClick={() => setSort(k)} className={cn("uppercase underline-offset-2", sort === k ? "font-bold underline" : "opacity-75 hover:opacity-100")}>
@@ -516,6 +593,9 @@ function Hitters({ data }: { data: SeasonProjection }) {
                       </span>
                     </RowToggle>
                   </td>
+                  <td className="px-1.5 text-center">
+                    <RatingBadge rating={getHitterRating(h)} kind="hitter" />
+                  </td>
                   {HIT_COLS.map(([k, , f]) => (
                     <td key={k} className={cn("px-1.5 text-right font-mono tabular-nums", k === sort ? "text-foreground" : "text-secondary", k === "war" && "font-medium")}>
                       {f(h)}
@@ -524,7 +604,7 @@ function Hitters({ data }: { data: SeasonProjection }) {
                 </tr>
                 {open === h.id ? (
                   <tr className="border-t border-border">
-                    <td colSpan={HIT_COLS.length + 1}>
+                    <td colSpan={HIT_COLS.length + 2}>
                       <HitterDetail h={h} sims={data.sims} />
                     </td>
                   </tr>
@@ -666,6 +746,7 @@ function Pitchers({ data }: { data: SeasonProjection }) {
           <thead>
             <tr className="text-[10px] uppercase tracking-wide text-subtle">
               <th className="px-3 py-2 text-left font-medium">Pitcher</th>
+              <th className="px-1.5 text-center font-medium" title="SofaScore-style 0–100 rating (50 = league average)">Rtg</th>
               {PIT_COLS.map(([k, label]) => (
                 <th key={k} className="px-1.5 text-right font-medium">
                   <button type="button" onClick={() => setSort(k)} className={cn("uppercase underline-offset-2", sort === k ? "font-bold underline" : "opacity-75 hover:opacity-100")}>
@@ -693,6 +774,9 @@ function Pitchers({ data }: { data: SeasonProjection }) {
                       </span>
                     </RowToggle>
                   </td>
+                  <td className="px-1.5 text-center">
+                    <RatingBadge rating={getPitcherRating(p)} kind="pitcher" />
+                  </td>
                   {PIT_COLS.map(([k, , f]) => (
                     <td key={k} className={cn("px-1.5 text-right font-mono tabular-nums", k === sort ? "text-foreground" : "text-secondary", k === "war" && "font-medium")}>
                       {f(p)}
@@ -701,7 +785,7 @@ function Pitchers({ data }: { data: SeasonProjection }) {
                 </tr>
                 {open === p.id ? (
                   <tr className="border-t border-border">
-                    <td colSpan={PIT_COLS.length + 1}>
+                    <td colSpan={PIT_COLS.length + 2}>
                       <PitcherDetail p={p} sims={data.sims} />
                     </td>
                   </tr>
