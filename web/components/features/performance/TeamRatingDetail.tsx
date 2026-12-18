@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
-import { gradeBadgeClass } from "@/components/features/performance/GamePerformancePanel";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import {
   ASPECT_META,
   fmtSigned,
+  gradeBadgeClass,
   runValueTextClass,
   scoreBarClass,
   scoreTextClass,
