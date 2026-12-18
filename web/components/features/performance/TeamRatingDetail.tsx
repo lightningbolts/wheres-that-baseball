@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { AppNav } from "@/components/features/AppNav";
-import { gradeBadgeClass } from "@/components/features/performance/GamePerformancePanel";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import {
   ASPECT_META,
   fmtSigned,
+  gradeBadgeClass,
   runValueTextClass,
   scoreBarClass,
   scoreTextClass,
@@ -258,7 +258,7 @@ export function TeamRatingDetail({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] border-collapse text-xs">
               <thead>
-                <tr className="border-b border-border bg-surface-elevated text-left text-[11px] font-semibold uppercase tracking-wide text-secondary">
+                <tr className="border-b text-left text-[11px] font-semibold uppercase tracking-wide">
                   <th className="px-4 py-2.5">Player</th>
                   <th className="px-2 py-2.5 text-right">G</th>
                   <th className="px-2 py-2.5 text-right">{rosterTab === "hitters" ? "PA" : "BF"}</th>

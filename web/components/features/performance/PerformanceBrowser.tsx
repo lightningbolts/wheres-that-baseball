@@ -410,14 +410,14 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
             <Skeleton className="h-72 w-full rounded-xl" />
           </div>
         ) : error ? (
-          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-500">
+          <div className="rounded-xl border border-rose-700/30 bg-rose-500/10 p-6 text-sm text-rose-900 dark:text-rose-300">
             {error}
           </div>
         ) : view === "teams" ? (
           <div className="overflow-x-auto rounded-xl border border-border bg-surface">
             <table className="w-full min-w-[900px] border-collapse text-xs">
               <thead>
-                <tr className="border-b border-border bg-surface-elevated text-left text-[11px] font-semibold uppercase tracking-wide text-muted">
+                <tr className="border-b text-left text-[11px] font-semibold uppercase tracking-wide">
                   <th className="px-3 py-2.5">Team</th>
                   <th className="px-2 py-2.5 text-right">W-L</th>
                   {(
@@ -440,8 +440,8 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
                         type="button"
                         onClick={() => setTeamSort(key)}
                         className={cn(
-                          "hover:text-foreground",
-                          teamSort === key && "text-foreground underline",
+                          "hover:opacity-100 opacity-90",
+                          teamSort === key && "opacity-100 underline underline-offset-2",
                         )}
                       >
                         {label}
@@ -533,7 +533,7 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
           <div className="overflow-x-auto rounded-xl border border-border bg-surface">
             <table className="w-full min-w-[860px] border-collapse text-xs">
               <thead>
-                <tr className="border-b border-border bg-surface-elevated text-left text-[11px] font-semibold uppercase tracking-wide text-muted">
+                <tr className="border-b text-left text-[11px] font-semibold uppercase tracking-wide">
                   <th className="px-3 py-2.5">Player</th>
                   <th className="px-2 py-2.5">Tm</th>
                   <th className="px-2 py-2.5 text-right">{view === "hitters" ? "PA" : "BF"}</th>
@@ -564,8 +564,8 @@ export function PerformanceBrowser({ initialSeason }: { initialSeason?: number }
                         type="button"
                         onClick={() => setPlayerSort(key)}
                         className={cn(
-                          "hover:text-foreground",
-                          playerSort === key && "text-foreground underline",
+                          "hover:opacity-100 opacity-90",
+                          playerSort === key && "opacity-100 underline underline-offset-2",
                         )}
                       >
                         {label}

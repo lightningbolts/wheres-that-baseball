@@ -234,76 +234,82 @@ function DesktopGroupDropdown({
   group,
   pathname,
   open,
-  onToggle,
+  onOpen,
   onClose,
 }: {
   group: NavGroup;
   pathname: string;
   open: boolean;
-  onToggle: () => void;
+  onOpen: () => void;
   onClose: () => void;
 }) {
   const activeItem = group.items.find((item) => isLeafActive(pathname, item));
   const isActive = Boolean(activeItem);
 
   return (
-    <div className="relative">
-      <Tooltip label={group.label} description={group.description} side="bottom">
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-haspopup="menu"
-          aria-expanded={open}
-          className={cn(
-            "flex shrink-0 items-center gap-1 rounded-md px-3 py-1.5 text-sm transition-colors",
-            isActive || open
-              ? "bg-surface-elevated text-foreground"
-              : "text-secondary hover:bg-hover hover:text-foreground",
-          )}
-        >
-          <span>{group.label}</span>
-          {activeItem ? (
-            <span className="rounded bg-hover px-1.5 py-0.5 text-[10px] font-medium text-foreground/80">
-              {activeItem.shortLabel}
-            </span>
-          ) : null}
-          <ChevronDownIcon open={open} />
-        </button>
-      </Tooltip>
+    <div
+      className="relative"
+      onMouseEnter={onOpen}
+      onMouseLeave={onClose}
+    >
+      <button
+        type="button"
+        onClick={open ? onClose : onOpen}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className={cn(
+          "flex shrink-0 items-center gap-1 rounded-md px-3 py-1.5 text-sm transition-colors",
+          isActive || open
+            ? "bg-surface-elevated text-foreground"
+            : "text-secondary hover:bg-hover hover:text-foreground",
+        )}
+      >
+        <span>{group.label}</span>
+        {activeItem ? (
+          <span className="rounded bg-hover px-1.5 py-0.5 text-[10px] font-medium text-foreground/80">
+            {activeItem.shortLabel}
+          </span>
+        ) : null}
+        <ChevronDownIcon open={open} />
+      </button>
 
       {open ? (
         <div
           role="menu"
           aria-label={group.label}
-          className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-lg border border-border bg-surface-elevated p-1.5 shadow-xl"
+          className="absolute left-0 top-full z-50 w-64 pt-1.5"
         >
-          {group.items.map((item) => {
-            const active = isLeafActive(pathname, item);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                role="menuitem"
-                onClick={onClose}
-                className={cn(
-                  "block rounded-md px-3 py-2 transition-colors",
-                  active
-                    ? "bg-hover text-foreground"
-                    : "text-secondary hover:bg-hover hover:text-foreground",
-                )}
-              >
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span>{item.label}</span>
-                  {active ? (
-                    <span className="text-[10px] font-medium text-emerald-500">Active</span>
-                  ) : null}
-                </div>
-                <p className="mt-0.5 text-[11px] leading-snug text-muted">
-                  {item.description}
-                </p>
-              </Link>
-            );
-          })}
+          <div className="rounded-lg border border-border bg-surface-elevated p-1.5 shadow-xl">
+            {group.items.map((item) => {
+              const active = isLeafActive(pathname, item);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  role="menuitem"
+                  onClick={onClose}
+                  className={cn(
+                    "block rounded-md px-3 py-2 transition-colors",
+                    active
+                      ? "bg-hover text-foreground"
+                      : "text-secondary hover:bg-hover hover:text-foreground",
+                  )}
+                >
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span>{item.label}</span>
+                    {active ? (
+                      <span className="text-[10px] font-semibold text-emerald-800 dark:text-emerald-400">
+                        Active
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-secondary">
+                    {item.description}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       ) : null}
     </div>
@@ -371,7 +377,7 @@ export function AppNav({ compact = false }: { compact?: boolean }) {
                   group={group}
                   pathname={pathname}
                   open={openGroup === group.id}
-                  onToggle={() => setOpenGroup((prev) => (prev === group.id ? null : group.id))}
+                  onOpen={() => setOpenGroup(group.id)}
                   onClose={() => setOpenGroup(null)}
                 />
               ))}

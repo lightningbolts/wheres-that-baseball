@@ -35,6 +35,7 @@ const TEAM_ALIASES: Record<string, string> = {
 
 const STOP_WORDS = new Set([
   "in", "the", "a", "an", "of", "for", "on", "at", "to", "with", "from", "by", "and", "or",
+  "inning", "innings", "top", "bot", "bottom",
 ]);
 
 const EVENT_PATTERNS: Array<{ re: RegExp; eventType: string }> = [
@@ -44,7 +45,7 @@ const EVENT_PATTERNS: Array<{ re: RegExp; eventType: string }> = [
   { re: /\btriples?\b/i, eventType: "triple" },
   { re: /\bdoubles?\b/i, eventType: "double" },
   { re: /\bsingles?\b/i, eventType: "single" },
-  { re: /\bwalks?\b|\bbase\s+on\s+balls\b/i, eventType: "walk" },
+  { re: /\bwalk(?!\s*-?\s*offs?\b)s?\b|\bbase\s+on\s+balls\b/i, eventType: "walk" },
   { re: /\bstolen\s+bases?\b|\bsteals?\b/i, eventType: "stolen_base" },
   { re: /\bdouble\s+plays?\b|\bgidp\b/i, eventType: "double_play" },
   { re: /\berrors?\b/i, eventType: "field_error" },
@@ -76,8 +77,12 @@ export function parseSearchQuery(rawInput: string): ParsedSearchQuery {
     }
   }
 
+  // Half inning (top vs bottom)
+  if (/\b(?:bottom|bot)\b/i.test(lower)) parsed.halfInning = "bottom";
+  else if (/\btop\b/i.test(lower)) parsed.halfInning = "top";
+
   // Situational / natural-language modifiers
-  if (/\bwalk[-\s]?off\b/i.test(lower)) parsed.walkOff = true;
+  if (/\bwalk[-\s]?offs?\b/i.test(lower)) parsed.walkOff = true;
   if (/\bgrand\s+slams?\b/i.test(lower)) parsed.grandSlam = true;
   if (/\bbases\s+loaded\b/i.test(lower)) parsed.basesLoaded = true;
   if (/\brisp\b|\bscoring\s+position\b/i.test(lower)) parsed.risp = true;
@@ -116,10 +121,51 @@ export function parseSearchQuery(rawInput: string): ParsedSearchQuery {
     }
   }
 
+  // Remove tokens already captured by structured filters so e.g.
+  // "bottom of the 9th walkoff" matches purely on structure without failing literal text check.
+  const structuredTokens = new Set<string>();
+  if (parsed.season) structuredTokens.add(String(parsed.season));
+  if (parsed.inning) {
+    const n = parsed.inning;
+    structuredTokens.add(`${n}`);
+    structuredTokens.add(`${n}st`);
+    structuredTokens.add(`${n}nd`);
+    structuredTokens.add(`${n}rd`);
+    structuredTokens.add(`${n}th`);
+  }
+  if (parsed.walkOff) {
+    structuredTokens.add("walk-off");
+    structuredTokens.add("walk-offs");
+    structuredTokens.add("walkoff");
+    structuredTokens.add("walkoffs");
+    structuredTokens.add("walk");
+    structuredTokens.add("off");
+  }
+  if (parsed.grandSlam) {
+    structuredTokens.add("grand");
+    structuredTokens.add("slam");
+    structuredTokens.add("slams");
+  }
+  if (parsed.basesLoaded) {
+    structuredTokens.add("bases");
+    structuredTokens.add("loaded");
+  }
+  if (parsed.extraInnings) {
+    structuredTokens.add("extra");
+    structuredTokens.add("extras");
+  }
+  if (parsed.twoOuts) {
+    structuredTokens.add("two");
+    structuredTokens.add("out");
+    structuredTokens.add("outs");
+  }
+  if (parsed.risp) structuredTokens.add("risp");
+  if (parsed.liveOnly) structuredTokens.add("live");
+
   parsed.terms = lower
     .split(/[^a-z0-9+.-]+/)
     .map((t) => t.trim())
-    .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+    .filter((t) => t.length >= 2 && !STOP_WORDS.has(t) && !structuredTokens.has(t));
 
   return parsed;
 }

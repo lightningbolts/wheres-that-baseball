@@ -121,7 +121,7 @@ export function SearchPageClient({ initialQuery = "" }: { initialQuery?: string 
             className={cn(
               "h-11 rounded-lg border px-3 text-xs font-medium transition-colors",
               includeLive
-                ? "border-rose-500/40 bg-rose-500/15 text-rose-500"
+                ? "border-rose-700/40 bg-rose-500/15 text-rose-900 dark:border-rose-500/40 dark:text-rose-300"
                 : "border-border bg-surface text-secondary hover:text-foreground",
             )}
           >
@@ -137,7 +137,7 @@ export function SearchPageClient({ initialQuery = "" }: { initialQuery?: string 
               {intentChips.map((chip) => (
                 <span
                   key={chip}
-                  className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-500"
+                  className="rounded-full border border-emerald-700/35 bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-900 dark:border-emerald-500/30 dark:text-emerald-300"
                 >
                   {chip}
                 </span>
@@ -213,7 +213,7 @@ export function SearchPageClient({ initialQuery = "" }: { initialQuery?: string 
                       {item.kind}
                     </span>
                     {item.isLive ? (
-                      <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-rose-500">
+                      <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-rose-900 dark:text-rose-300">
                         LIVE
                       </span>
                     ) : null}

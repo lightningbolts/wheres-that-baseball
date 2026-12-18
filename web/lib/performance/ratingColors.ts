@@ -1,4 +1,21 @@
-import type { RatingAspectId } from "./ratings";
+import type { RatingAspectId, RatingGrade } from "./ratings";
+
+export function gradeBadgeClass(grade: RatingGrade): string {
+  switch (grade) {
+    case "A+":
+      return "border-emerald-700/35 bg-emerald-500/15 text-emerald-900 dark:border-emerald-500/40 dark:text-emerald-300";
+    case "A":
+      return "border-emerald-700/30 bg-emerald-500/12 text-emerald-800 dark:border-emerald-500/30 dark:text-emerald-300";
+    case "B":
+      return "border-sky-700/30 bg-sky-500/12 text-sky-900 dark:border-sky-500/30 dark:text-sky-300";
+    case "C":
+      return "border-border bg-surface-elevated text-foreground";
+    case "D":
+      return "border-amber-700/35 bg-amber-500/15 text-amber-900 dark:border-amber-500/30 dark:text-amber-300";
+    case "F":
+      return "border-rose-700/35 bg-rose-500/15 text-rose-900 dark:border-rose-500/30 dark:text-rose-300";
+  }
+}
 
 /** High-contrast WCAG-friendly text classes for both light and dark modes. */
 export function scoreTextClass(score: number): string {

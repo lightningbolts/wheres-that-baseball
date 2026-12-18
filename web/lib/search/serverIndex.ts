@@ -45,6 +45,24 @@ interface CalibratedPlayerItem {
   combinedRunValue: number;
 }
 
+interface CompactIndexedPlay {
+  g: number;
+  d: string;
+  a: string;
+  h: string;
+  i: number;
+  hf: "T" | "B";
+  e: string;
+  ev: string;
+  b: string;
+  bid: number;
+  p: string;
+  t: string;
+  o: string;
+  desc: string;
+  fl: number;
+}
+
 interface SeasonCalibratedFile {
   teams: CalibratedTeamItem[];
   players: CalibratedPlayerItem[];
@@ -120,6 +138,50 @@ function buildStaticDocuments(): SearchDocument[] {
           searchText: `${p.playerName} ${p.teamAbbrev} ${roleLabel} ${snippet}`.toLowerCase(),
         });
       }
+    }
+
+    // Index historical notable plays (walk-offs, grand slams, HRs, bases-loaded, extra innings, etc.)
+    const plays = readDataJson<CompactIndexedPlay[]>(
+      path.join(process.cwd(), "data", "search", `plays-${season}.json`),
+    ) ?? [];
+    for (let pi = 0; pi < plays.length; pi += 1) {
+      const p = plays[pi];
+      const isWalkOff = (p.fl & 1) !== 0;
+      const isGrandSlam = (p.fl & 2) !== 0;
+      const basesLoaded = (p.fl & 4) !== 0;
+      const risp = (p.fl & 8) !== 0;
+      const twoOuts = (p.fl & 16) !== 0;
+      const extraInnings = (p.fl & 32) !== 0;
+      const halfWord = p.hf === "T" ? "Top" : "Bot";
+      const halfFull = p.hf === "T" ? "top" : "bottom";
+      const tags = [p.t.toLowerCase(), p.o.toLowerCase(), p.e, String(season)];
+      if (isWalkOff) tags.push("walk-off", "walkoff");
+      if (isGrandSlam) tags.push("grand slam");
+      if (basesLoaded) tags.push("bases loaded");
+      if (risp) tags.push("risp");
+      if (twoOuts) tags.push("two outs");
+      if (extraInnings) tags.push("extra innings");
+      const labelPrefix = isWalkOff ? "Walk-off " : isGrandSlam ? "Grand Slam " : "";
+      docs.push({
+        id: `hist-play-${p.g}-${pi}`,
+        kind: "play",
+        title: `${labelPrefix}${p.ev} — ${p.b || p.t}`,
+        subtitle: `${halfWord} ${p.i} · ${p.a} @ ${p.h} · ${p.d}`,
+        snippet: p.desc,
+        href: `/games/${p.g}`,
+        season,
+        date: p.d,
+        gamePk: p.g,
+        teamAbbrev: p.t,
+        opponentAbbrev: p.o,
+        playerId: p.bid || undefined,
+        eventType: p.e,
+        inning: p.i,
+        halfInning: halfFull,
+        rating: isWalkOff ? 95 : isGrandSlam ? 92 : p.e === "home_run" ? 78 : 60,
+        tags,
+        searchText: `${labelPrefix}${p.ev} ${p.desc} ${p.b} ${p.p} ${p.a} ${p.h} ${halfWord} ${halfFull} ${p.i} ${tags.join(" ")}`.toLowerCase(),
+      });
     }
 
     // Index games (most recent / notable games stay crisp & fast)
@@ -268,6 +330,7 @@ export async function loadRealtimePlayDocuments(): Promise<{
               playerId: p.matchup?.batter?.id,
               eventType,
               inning,
+              halfInning: p.about?.halfInning === "top" ? "top" : "bottom",
               isLive,
               tags: [
                 batTeam.toLowerCase(),

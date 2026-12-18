@@ -42,6 +42,18 @@ export function scoreAndFilterDocuments(
 
   const scored: SearchResult[] = [];
 
+  const hasPlayFilter = Boolean(
+    parsed.eventType ||
+      parsed.inning ||
+      parsed.halfInning ||
+      parsed.extraInnings ||
+      parsed.walkOff ||
+      parsed.grandSlam ||
+      parsed.basesLoaded ||
+      parsed.risp ||
+      parsed.twoOuts,
+  );
+
   for (const doc of docs) {
     if (targetSeason && doc.season && doc.season !== targetSeason) continue;
     if (
@@ -54,18 +66,41 @@ export function scoreAndFilterDocuments(
     }
     if (requireLive && !doc.isLive) continue;
 
+    // If user entered a structured play query (e.g. "bottom of the 9th walkoff"),
+    // exclude non-play docs that don't have inning/walkoff metadata
+    if (hasPlayFilter && doc.kind !== "play") continue;
+
     // Structured natural-language filters on plays
     if (doc.kind === "play") {
       if (parsed.eventType && doc.eventType && !doc.eventType.includes(parsed.eventType)) {
         continue;
       }
-      if (parsed.inning && doc.inning && doc.inning !== parsed.inning) continue;
+      if (parsed.inning && doc.inning !== parsed.inning) continue;
+      if (parsed.halfInning && doc.halfInning && doc.halfInning !== parsed.halfInning) continue;
       if (parsed.extraInnings && (doc.inning ?? 0) < 10) continue;
-      if (parsed.walkOff && !doc.searchText.includes("walk-off") && !doc.searchText.includes("walk off")) {
+      if (
+        parsed.walkOff &&
+        !doc.tags.includes("walk-off") &&
+        !doc.searchText.includes("walk-off") &&
+        !doc.searchText.includes("walkoff") &&
+        !doc.searchText.includes("walk off")
+      ) {
         continue;
       }
-      if (parsed.grandSlam && !doc.searchText.includes("grand slam")) continue;
-      if (parsed.basesLoaded && !doc.searchText.includes("bases loaded")) continue;
+      if (parsed.grandSlam && !doc.tags.includes("grand slam") && !doc.searchText.includes("grand slam")) {
+        continue;
+      }
+      if (
+        parsed.basesLoaded &&
+        !doc.tags.includes("bases loaded") &&
+        !doc.searchText.includes("bases loaded")
+      ) {
+        continue;
+      }
+      if (parsed.risp && !doc.tags.includes("risp") && !doc.searchText.includes("risp")) continue;
+      if (parsed.twoOuts && !doc.tags.includes("two outs") && !doc.searchText.includes("2 outs")) {
+        continue;
+      }
     }
 
     const haystack = doc.searchText;
@@ -104,6 +139,7 @@ export function scoreAndFilterDocuments(
 
     // Mild boosts for exact natural-language intent matches
     if (parsed.kindHint === doc.kind) score += 2.5;
+    if (hasPlayFilter && doc.kind === "play") score += 4;
     if (doc.isLive) score += parsed.liveOnly ? 10 : 1.5;
     if (typeof doc.rating === "number") score += (doc.rating - 50) * 0.02;
     score *= KIND_WEIGHT[doc.kind];
