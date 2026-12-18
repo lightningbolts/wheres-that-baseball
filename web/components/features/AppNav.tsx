@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { WtbbMark } from "@/components/brand/WtbbMark";
+import { SearchCommand } from "@/components/features/search/SearchCommand";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { DONATE_URL, SITE_NAME, SITE_NAME_SHORT } from "@/lib/site";
@@ -399,6 +400,7 @@ export function AppNav({ compact = false }: { compact?: boolean }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            <SearchCommand />
             <DonateButton />
             <ThemeToggle />
           </div>
@@ -415,6 +417,7 @@ export function AppNav({ compact = false }: { compact?: boolean }) {
               <span>{SITE_NAME_SHORT}</span>
             </Link>
             <div className="flex shrink-0 items-center gap-1.5">
+              <SearchCommand />
               {!isGamePage ? <DonateButton /> : null}
               <ThemeToggle />
               {!isGamePage ? (
