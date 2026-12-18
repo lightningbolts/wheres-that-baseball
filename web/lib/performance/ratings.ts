@@ -222,6 +222,62 @@ export function buildAspectRating(
 }
 
 /**
+ * Standard MLB 3-year venue run park factors keyed by MLB Stats API venue ID.
+ * 1.00 = neutral, > 1.00 = hitter-friendly (e.g., Coors Field 1.14),
+ * < 1.00 = pitcher-friendly (e.g., T-Mobile Park 0.91).
+ */
+export const VENUE_PARK_FACTORS: Record<number, number> = {
+  1: 0.99,    // Angel Stadium
+  2: 0.99,    // Oriole Park at Camden Yards
+  3: 1.05,    // Fenway Park
+  4: 1.01,    // Rate Field
+  5: 0.98,    // Progressive Field
+  7: 1.02,    // Kauffman Stadium
+  10: 0.95,   // Oakland Coliseum
+  12: 0.95,   // Tropicana Field
+  14: 0.99,   // Rogers Centre
+  15: 1.02,   // Chase Field
+  17: 0.99,   // Wrigley Field
+  19: 1.14,   // Coors Field
+  22: 0.99,   // Dodger Stadium
+  31: 0.98,   // PNC Park
+  32: 0.99,   // American Family Field
+  680: 0.91,  // T-Mobile Park
+  2392: 1.0,  // Daikin Park (Minute Maid Park)
+  2394: 0.96, // Comerica Park
+  2395: 0.95, // Oracle Park
+  2529: 1.02, // Sutter Health Park
+  2602: 1.07, // Great American Ball Park
+  2680: 0.96, // Petco Park
+  2681: 1.03, // Citizens Bank Park
+  2889: 0.97, // Busch Stadium
+  3289: 0.96, // Citi Field
+  3309: 0.99, // Nationals Park
+  3312: 1.01, // Target Field
+  3313: 1.02, // Yankee Stadium
+  4169: 0.96, // loanDepot park
+  4705: 1.01, // Truist Park
+  5325: 1.03, // Globe Life Field
+};
+
+export function getParkFactor(venueId: number | null | undefined): number {
+  if (venueId == null || !Number.isFinite(venueId)) return 1.0;
+  return VENUE_PARK_FACTORS[venueId] ?? 1.0;
+}
+
+/**
+ * Park-adjust an offense-perspective run value using venue run factor:
+ * hitter-friendly parks (pf > 1) discount positive runs and amplify outs;
+ * pitcher-friendly parks (pf < 1) credit positive runs and cushion outs.
+ */
+export function applyParkFactor(runValue: number, parkFactor: number): number {
+  if (!Number.isFinite(runValue) || !Number.isFinite(parkFactor) || parkFactor <= 0 || parkFactor === 1) {
+    return roundRun(runValue);
+  }
+  return roundRun(runValue > 0 ? runValue / parkFactor : runValue * parkFactor);
+}
+
+/**
  * Standard MLB 24 base-out Run Expectancy matrix (RE24).
  * Indexed by base mask bitfield (1B=1, 2B=2, 3B=4) -> [0 outs, 1 out, 2 outs].
  */
@@ -832,6 +888,8 @@ export function extractGameRatingsFromRawFeed(feed: any): GameRatingsResult | nu
 
   const awayTeam = gameData?.teams?.away ?? {};
   const homeTeam = gameData?.teams?.home ?? {};
+  const venueId = Number(gameData?.venue?.id ?? 0);
+  const parkFactor = getParkFactor(venueId);
   const awayId = Number(awayTeam.id ?? 0);
   const homeId = Number(homeTeam.id ?? 0);
   const awayAbbrev = String(awayTeam.abbreviation ?? "AWY");
@@ -892,7 +950,8 @@ export function extractGameRatingsFromRawFeed(feed: any): GameRatingsResult | nu
 
     const re24Info = computePlayRe24Delta(play, currentOuts);
     currentOuts = re24Info.outsAfter >= 3 ? 3 : re24Info.outsAfter;
-    const actualRv = re24Info.re24;
+    const rawActualRv = re24Info.re24;
+    const actualRv = applyParkFactor(rawActualRv, parkFactor);
 
     // Pitch-level location, stuff, and BIP expected run value
     let playLocRv = 0;
@@ -914,7 +973,7 @@ export function extractGameRatingsFromRawFeed(feed: any): GameRatingsResult | nu
           hitData.coordinates,
           matchup?.batSide?.code,
         );
-        if (xrv != null) playExpBipRv = xrv;
+        if (xrv != null) playExpBipRv = applyParkFactor(xrv, parkFactor);
       }
     }
 
