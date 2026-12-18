@@ -174,7 +174,11 @@ function buildStaticDocuments(): SearchDocument[] {
         gamePk: p.g,
         teamAbbrev: p.t,
         opponentAbbrev: p.o,
+        awayAbbrev: p.a,
+        homeAbbrev: p.h,
         playerId: p.bid || undefined,
+        batterName: p.b,
+        pitcherName: p.p,
         eventType: p.e,
         inning: p.i,
         halfInning: halfFull,
@@ -189,6 +193,8 @@ function buildStaticDocuments(): SearchDocument[] {
       const title = `${g.awayAbbrev} ${g.awayRuns} @ ${g.homeAbbrev} ${g.homeRuns}`;
       const awayScore = g.awayRating?.overallScore ?? g.awayOverall;
       const homeScore = g.homeRating?.overallScore ?? g.homeOverall;
+      const winnerAbbrev = g.awayRuns > g.homeRuns ? g.awayAbbrev : g.homeRuns > g.awayRuns ? g.homeAbbrev : undefined;
+      const loserAbbrev = g.awayRuns > g.homeRuns ? g.homeAbbrev : g.homeRuns > g.awayRuns ? g.awayAbbrev : undefined;
       const snippet = `${g.gameDate} · ${g.awayAbbrev} ${awayScore.toFixed(1)} vs ${g.homeAbbrev} ${homeScore.toFixed(1)} · Comp ${g.competitiveness.toFixed(0)}`;
       docs.push({
         id: `game-${g.gamePk}`,
@@ -202,6 +208,10 @@ function buildStaticDocuments(): SearchDocument[] {
         gamePk: g.gamePk,
         teamAbbrev: g.homeAbbrev,
         opponentAbbrev: g.awayAbbrev,
+        awayAbbrev: g.awayAbbrev,
+        homeAbbrev: g.homeAbbrev,
+        winnerAbbrev,
+        loserAbbrev,
         rating: Math.max(awayScore, homeScore),
         tags: [g.awayAbbrev.toLowerCase(), g.homeAbbrev.toLowerCase(), "game", String(season), g.gameDate],
         searchText: `${title} ${snippet} ${g.awayAbbrev} ${g.homeAbbrev} ${g.gameDate}`.toLowerCase(),
@@ -327,7 +337,11 @@ export async function loadRealtimePlayDocuments(): Promise<{
               gamePk: g.gamePk,
               teamAbbrev: batTeam,
               opponentAbbrev: fldTeam,
+              awayAbbrev,
+              homeAbbrev,
               playerId: p.matchup?.batter?.id,
+              batterName,
+              pitcherName,
               eventType,
               inning,
               halfInning: p.about?.halfInning === "top" ? "top" : "bottom",

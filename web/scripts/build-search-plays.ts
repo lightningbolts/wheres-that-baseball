@@ -42,12 +42,14 @@ export interface CompactIndexedPlay {
 const INTERESTING_EVENTS = new Set([
   "home_run",
   "triple",
+  "double",
   "stolen_base_2b",
   "stolen_base_3b",
   "stolen_base_home",
   "triple_play",
   "grounded_into_double_play",
   "strikeout_double_play",
+  "field_error",
 ]);
 
 function main() {

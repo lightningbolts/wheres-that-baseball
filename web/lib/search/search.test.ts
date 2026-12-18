@@ -22,6 +22,19 @@ describe("parseSearchQuery", () => {
     expect(p.teamAbbrev).toBe("LAD");
     expect(p.kindHint).toBe("player");
   });
+
+  it("parses pitcher vs batter role queries and multi-team outcomes", () => {
+    const p1 = parseSearchQuery("Brian Woo gives up a double to Dillion Dingler");
+    expect(p1.eventType).toBe("double");
+    expect(p1.pitcherTerms).toEqual(["brian", "woo"]);
+    expect(p1.batterTerms).toEqual(["dillion", "dingler"]);
+
+    const p2 = parseSearchQuery("Yankees beat Red Sox 2026");
+    expect(p2.teams).toEqual(["NYY", "BOS"]);
+    expect(p2.winnerTeam).toBe("NYY");
+    expect(p2.loserTeam).toBe("BOS");
+    expect(p2.season).toBe(2026);
+  });
 });
 
 describe("scoreAndFilterDocuments", () => {
@@ -52,8 +65,9 @@ describe("scoreAndFilterDocuments", () => {
       opponentAbbrev: "BOS",
       eventType: "home_run",
       inning: 9,
+      halfInning: "bottom",
       isLive: true,
-      tags: ["nyy", "bos", "home_run", "live"],
+      tags: ["nyy", "bos", "home_run", "live", "walk-off", "grand slam", "bases loaded"],
       searchText: "aaron judge hits a walk-off grand slam home run with bases loaded bot 9 nyy bos live",
     },
   ];
@@ -71,5 +85,42 @@ describe("scoreAndFilterDocuments", () => {
     expect(res.results[0].id).toBe("player-2026-592450");
     expect(res.counts.player).toBeGreaterThanOrEqual(1);
     expect(res.counts.play).toBeGreaterThanOrEqual(1);
+  });
+
+  it("matches fuzzy typos on pitcher/batter role queries and exact double eventType", () => {
+    const docs: SearchDocument[] = [
+      {
+        id: "play-double",
+        kind: "play",
+        title: "Double — Dillon Dingler",
+        subtitle: "Top 4 · DET @ SEA · 2026-08-05",
+        snippet: "Dillon Dingler doubles on a line drive to left field.",
+        href: "/games/823106",
+        season: 2026,
+        eventType: "double",
+        batterName: "Dillon Dingler",
+        pitcherName: "Bryan Woo",
+        tags: ["det", "sea", "double"],
+        searchText: "double dillon dingler bryan woo det sea",
+      },
+      {
+        id: "play-dp",
+        kind: "play",
+        title: "Grounded Into DP — Dillon Dingler",
+        subtitle: "Top 6 · DET @ SEA · 2026-08-05",
+        snippet: "Dillon Dingler grounds into a double play.",
+        href: "/games/823106",
+        season: 2026,
+        eventType: "grounded_into_double_play",
+        batterName: "Dillon Dingler",
+        pitcherName: "Bryan Woo",
+        tags: ["det", "sea", "grounded_into_double_play"],
+        searchText: "grounded into double play dillon dingler bryan woo det sea",
+      },
+    ];
+    const parsed = parseSearchQuery("Brian Woo gives up a double to Dillion Dingler");
+    const res = scoreAndFilterDocuments(docs, parsed);
+    expect(res.results).toHaveLength(1);
+    expect(res.results[0].id).toBe("play-double");
   });
 });

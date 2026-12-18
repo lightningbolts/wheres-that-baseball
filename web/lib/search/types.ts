@@ -12,7 +12,13 @@ export interface SearchDocument {
   teamAbbrev?: string;
   teamId?: number;
   opponentAbbrev?: string;
+  awayAbbrev?: string;
+  homeAbbrev?: string;
+  winnerAbbrev?: string;
+  loserAbbrev?: string;
   playerId?: number;
+  batterName?: string;
+  pitcherName?: string;
   gamePk?: number;
   rating?: number;
   eventType?: string;
@@ -27,7 +33,17 @@ export interface ParsedSearchQuery {
   raw: string;
   terms: string[];
   season?: number;
+  /** Primary team (first mentioned). */
   teamAbbrev?: string;
+  /** All teams mentioned in order of appearance. */
+  teams: string[];
+  winnerTeam?: string;
+  loserTeam?: string;
+  awayTeam?: string;
+  homeTeam?: string;
+  /** Role-specific player tokens when query specifies pitcher vs batter (e.g. "X gives up a double to Y"). */
+  pitcherTerms?: string[];
+  batterTerms?: string[];
   eventType?: string;
   inning?: number;
   halfInning?: "top" | "bottom";

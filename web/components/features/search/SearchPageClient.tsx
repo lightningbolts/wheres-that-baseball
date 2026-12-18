@@ -74,9 +74,15 @@ export function SearchPageClient({ initialQuery = "" }: { initialQuery?: string 
 
   const parsed = data?.parsed;
   const intentChips: string[] = [];
-  if (parsed?.teamAbbrev) intentChips.push(`Team: ${parsed.teamAbbrev}`);
+  if (parsed?.teams?.length) intentChips.push(`Teams: ${parsed.teams.join(" vs ")}`);
+  if (parsed?.winnerTeam && parsed?.loserTeam) {
+    intentChips.push(`${parsed.winnerTeam} beat ${parsed.loserTeam}`);
+  }
+  if (parsed?.pitcherTerms?.length) intentChips.push(`Pitcher: ${parsed.pitcherTerms.join(" ")}`);
+  if (parsed?.batterTerms?.length) intentChips.push(`Batter: ${parsed.batterTerms.join(" ")}`);
   if (parsed?.season) intentChips.push(`Season: ${parsed.season}`);
   if (parsed?.eventType) intentChips.push(`Event: ${parsed.eventType}`);
+  if (parsed?.halfInning) intentChips.push(parsed.halfInning === "bottom" ? "Bottom" : "Top");
   if (parsed?.inning) intentChips.push(`Inning: ${parsed.inning}`);
   if (parsed?.extraInnings) intentChips.push("Extra Innings");
   if (parsed?.walkOff) intentChips.push("Walk-off");
