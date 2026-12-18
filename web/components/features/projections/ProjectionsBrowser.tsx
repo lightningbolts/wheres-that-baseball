@@ -143,7 +143,7 @@ export function ProjectionsBrowser({ initialTab = "standings" }: { initialTab?: 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <AppNav />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
         <SubNav />
         <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-foreground sm:text-3xl">{data?.season ?? 2027} Season Projections</h1>
         <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-muted sm:text-sm">

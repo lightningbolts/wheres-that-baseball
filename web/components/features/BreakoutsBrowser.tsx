@@ -557,7 +557,7 @@ export function BreakoutsBrowser({
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <AppNav />
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
         <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-subtle">
           <span className="text-foreground">Projections</span>
           <span className="text-faint">/</span>

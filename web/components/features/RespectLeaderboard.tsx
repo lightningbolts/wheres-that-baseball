@@ -167,7 +167,7 @@ export function RespectLeaderboard({
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <AppNav />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-3 py-6 sm:px-4 sm:py-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <StatTabs active="hitters" />
           <SeasonSelector
