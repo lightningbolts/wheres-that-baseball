@@ -20,17 +20,17 @@ import { cn } from "@/lib/utils";
 export function gradeBadgeClass(grade: PerformanceGrade): string {
   switch (grade) {
     case "A+":
-      return "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
+      return "border-emerald-700/35 bg-emerald-500/15 text-emerald-900 dark:border-emerald-500/40 dark:text-emerald-300";
     case "A":
-      return "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400";
+      return "border-emerald-700/30 bg-emerald-500/12 text-emerald-800 dark:border-emerald-500/30 dark:text-emerald-300";
     case "B":
-      return "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400";
+      return "border-sky-700/30 bg-sky-500/12 text-sky-900 dark:border-sky-500/30 dark:text-sky-300";
     case "C":
       return "border-border bg-surface-elevated text-foreground";
     case "D":
-      return "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400";
+      return "border-amber-700/35 bg-amber-500/15 text-amber-900 dark:border-amber-500/30 dark:text-amber-300";
     case "F":
-      return "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400";
+      return "border-rose-700/35 bg-rose-500/15 text-rose-900 dark:border-rose-500/30 dark:text-rose-300";
   }
 }
 
